@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReAct</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+        .trace {
+            flex: 1; overflow: auto; display: flex; flex-direction: column; gap: 8px;
+            max-height: 340px; padding-right: 4px;
+        }
+        .bubble {
+            padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+            font-size: 0.88rem; animation: fadeIn 0.35s ease;
+        }
+        .bubble.thought { border-color: rgba(138,43,226,0.4); background: rgba(138,43,226,0.1); }
+        .bubble.action { border-color: rgba(0,240,255,0.4); background: rgba(0,240,255,0.08); }
+        .bubble.obs { border-color: rgba(0,255,170,0.4); background: rgba(0,255,170,0.08); }
+        .bubble .k {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+            letter-spacing: 0.08em; margin-bottom: 4px; opacity: 0.8;
+        }
+        .pipeline {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+        }
+        .pipeline .n {
+            padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+        }
+        .pipeline .n.on { border-color: rgba(0,240,255,0.5); box-shadow: 0 0 16px rgba(0,240,255,0.15); color: var(--cyan); }
+        .pipeline .arrow { color: var(--muted); }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <a class="wiki-link" href="../../../../../../../wiki/concepts/behavioral-science/react-agent-architecture.md" target="_parent">[[react-agent-architecture]]</a>
+        <div class="tag">07 · REACT · 最小 Agent 闭环 (Ch3)</div>
+        <h2>Agent ≠ 单次补全：<span class="grad">Thought → Action → Obs</span></h2>
+        <p class="sub">ReAct 把推理轨迹与环境动作交错：想清楚再动手，动手后的观察再改计划。没有 Observation 接地，推理会空转成幻觉。</p>
+
+        <div class="lab">
+            <div class="glass panel stack grow">
+                <div class="pipeline" id="pipe">
+                    <div class="n" data-s="0">THOUGHT</div><span class="arrow">→</span>
+                    <div class="n" data-s="1">ACTION</div><span class="arrow">→</span>
+                    <div class="n" data-s="2">OBSERVE</div><span class="arrow">→</span>
+                    <div class="n" data-s="3">THOUGHT…</div>
+                </div>
+                <div class="trace" id="trace"></div>
+                <div class="row">
+                    <button class="btn" id="step">推进一步 ▸</button>
+                    <button class="btn ghost" id="reset">重置</button>
+                    <span class="chip" id="round">round 0</span>
+                </div>
+            </div>
+            <div class="stack grow">
+                <div class="glass panel stack" style="flex: 1; overflow-y: auto; padding: 14px 16px;">
+                    <h3 style="font-size:0.95rem; margin-bottom:4px; color:var(--cyan)">🔄 ReAct 范式原理与真伪智能体分水岭 (Yao et al., 2022)</h3>
+                    <div class="small" style="line-height:1.5; display:flex; flex-direction:column; gap:8px">
+                        <div>
+                            <strong>1. Chain-of-Thought (CoT) 的局限</strong>：
+                            CoT 是一种“静态黑盒推理”，模型在完全闭合的语言空间里进行计算。这适合解答固定的逻辑题或算术题，但在动态的、非确定性的真实世界任务中（如软件调试、数据库交互），CoT 无法获取实时系统反馈，容易产生“自信的幻觉”。
+                        </div>
+                        <div>
+                            <strong>2. ReAct (Reasoning + Acting) 的核心机制</strong>：
+                            ReAct 将模型的<strong>推理轨迹 (Reasoning Traces)</strong> 与<strong>外部动作 (Action)</strong> 动态交织。
+                            - <strong>Thought (思考)</strong>：生成当前意图，维持高层目标（Goal Preservation），确定子任务；
+                            - <strong>Action (动作)</strong>：调用外部 API 或工具（如 Bash 命令行、检索接口）；
+                            - <strong>Observation (观察)</strong>：外部环境返回的真实执行数据回注到上下文。
+                        </div>
+                        <div>
+                            <strong>3. 外部反馈落地 (Observation Grounding)</strong>：
+                            动作执行结果是模型与客观物理世界对齐的唯一纽带。没有 Observation 接地，模型推理会迅速“空转”。当 Observation 给出“No such file”时，Thought 会触发模型的主动纠偏与重新规划（Replanning）。
+                        </div>
+                    </div>
+                    <div class="insight small" style="margin-top:4px">
+                        <strong>培训金句</strong>：没有工具反馈闭环的「Agent」只是个带旁白的自动补全。智能体强度的天花板是由其 Observation 的质量决定的。
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="footer-hint">Yao et al. 2022 · ReAct: Synergizing Reasoning and Acting in LLMs</p>
+    </div>
+    <script>
+        const steps = [
+            { type: 'thought', k: 'THOUGHT', t: '需要找到 API base URL 的配置位置。先搜索关键词 baseURL / API_URL。' },
+            { type: 'action', k: 'ACTION', t: 'grep -R "API_URL|baseURL" --include="*.{ts,js,env*}" .' },
+            { type: 'obs', k: 'OBSERVATION', t: '命中 .env.example 与 src/config.ts。config 读取 process.env.API_URL。' },
+            { type: 'thought', k: 'THOUGHT', t: '已确认使用环境变量。下一步打开 config.ts 核对默认值与校验逻辑。' },
+            { type: 'action', k: 'ACTION', t: 'read_file src/config.ts' },
+            { type: 'obs', k: 'OBSERVATION', t: '若 API_URL 缺失则 throw。无 文件给出 https://api.example.com 示例。' },
+            { type: 'thought', k: 'THOUGHT', t: '信息足够。总结：base URL 由环境变量 API_URL 注入，示例见 .env.example。停止。' }
+        ];
+        let i = 0;
+        const trace = document.getElementById('trace');
+
+        function highlight() {
+            const phase = i === 0 ? -1 : (i - 1) % 3;
+            document.querySelectorAll('.pipeline .n').forEach((n, idx) => {
+                n.classList.toggle('on', idx === Math.min(phase, 3) || (i >= steps.length && idx === 3));
+            });
+        }
+
+        function step() {
+            if (i >= steps.length) return;
+            const s = steps[i++];
+            const el = document.createElement('div');
+            el.className = 'bubble ' + s.type;
+            el.innerHTML = `<div class="k">${s.k}</div>${s.t}`;
+            trace.appendChild(el);
+            trace.scrollTop = trace.scrollHeight;
+            document.getElementById('round').textContent = 'step ' + i + ' / ' + steps.length;
+            highlight();
+            if (i >= steps.length) document.getElementById('step').disabled = true;
+        }
+
+        document.getElementById('step').onclick = step;
+        document.getElementById('reset').onclick = () => {
+            i = 0; trace.innerHTML = '';
+            document.getElementById('step').disabled = false;
+            document.getElementById('round').textContent = 'round 0';
+            highlight();
+        };
+        highlight();
+    </script>
+</body>
+</html>

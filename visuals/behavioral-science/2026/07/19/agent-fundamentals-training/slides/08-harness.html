@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harness</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .lab { display: grid; grid-template-columns: 1.1fr 0.95fr; gap: 16px; flex: 1; min-height: 0; }
+        .arch {
+            display: grid; grid-template-rows: auto 1fr auto; gap: 12px; height: 100%;
+        }
+        .node {
+            padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03); text-align: center;
+            transition: 0.25s; cursor: pointer;
+        }
+        .node h3 { font-size: 1rem; margin-bottom: 4px; }
+        .node.on {
+            border-color: rgba(0,240,255,0.5);
+            box-shadow: 0 0 24px rgba(0,240,255,0.12);
+            background: rgba(0,240,255,0.07);
+        }
+        .mid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .arrow-down {
+            text-align: center; color: var(--muted);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+        }
+        .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .toggle-row .card { cursor: pointer; }
+        .toggle-row .card.active { border-color: rgba(0,240,255,0.45); }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <a class="wiki-link" href="../../../../../../../wiki/concepts/behavioral-science/agent-harness.md" target="_parent">[[agent-harness]] · [[compaction]]</a>
+        <div class="tag">09 · AGENT HARNESS · 编排装配线 (Ch3)</div>
+        <h2>长任务靠<span class="grad">装配线</span>，不靠更长窗口</h2>
+        <p class="sub">Harness = 围在模型外的编排、工具、验证与状态重置机制。点击节点看职责；对比 compact vs reset。</p>
+
+        <div class="lab">
+            <div class="arch">
+                <div class="node" data-k="orch" id="n-orch">
+                    <h3>Orchestrator / Harness</h3>
+                    <p class="small muted">会话生命周期 · 预算 · 调度</p>
+                </div>
+                <div>
+                    <div class="arrow-down">▼ spawns / coordinates</div>
+                    <div class="mid">
+                        <div class="node" data-k="worker" id="n-worker">
+                            <h3>Worker Agent</h3>
+                            <p class="small muted">写代码 / 调工具</p>
+                        </div>
+                        <div class="node" data-k="eval" id="n-eval">
+                            <h3>Evaluator</h3>
+                            <p class="small muted">独立验收 · 防自欺</p>
+                        </div>
+                        <div class="node" data-k="state" id="n-state">
+                            <h3>External State</h3>
+                            <p class="small muted">Repo · Notes · Tests</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="toggle-row">
+                    <div class="card clickable active" id="mode-compact">
+                        <h3 style="font-size:0.95rem;color:var(--amber)">Compaction</h3>
+                        <p>摘要历史 → 新窗续聊。保留语义线索，可能丢细节。</p>
+                    </div>
+                    <div class="card clickable" id="mode-reset">
+                        <h3 style="font-size:0.95rem;color:var(--cyan)">Context Reset</h3>
+                        <p>清空窗口 + 新实例。靠外置状态续命，治 rot 更狠。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="glass panel stack grow" id="info">
+                <div class="tag" style="margin:0">点击架构节点</div>
+                <p class="muted small">查看职责与培训要点…</p>
+            </div>
+        </div>
+        <p class="footer-hint">具体 3-Agent 分工属案例层 · 可随产品变</p>
+    </div>
+    <script>
+        const info = {
+            orch: {
+                t: 'Orchestrator / Harness (编排外骨骼)',
+                b: 'Orchestrator 是包裹在模型外部的控制层（软件 1.0）。它决定会话生命周期、监控 token 消耗、执行工具调用白名单、并调度何时执行 Compaction 或 Context Reset。它是长生命周期 Agent 的<strong>硬质保护壳</strong>，保证模型本身不脱轨。'
+            },
+            worker: {
+                t: 'Worker Agent (执行节点)',
+                b: '执行具体 ReAct 循环的底层智能体。它的职责局限于读取当前上下文、编辑文件和运行特定工具。在健全的架构中，Worker 必须是<strong>无状态且受约束的</strong>。它不需要全局架构野心，而是要对当前 sprint 契约负责。'
+            },
+            eval: {
+                t: 'Evaluator Agent (独立对抗评估)',
+                b: '受 GAN（生成对抗网络）启发设立的独立审计智能体。Generator 极易产生自我验证偏误（Self-Evaluation Leniency），对自己编写的代码盲目自信。独立的 Evaluator 必须通过运行测试、静态分析、甚至启动 Playwright 无头浏览器运行 UI 审计，扮演极度挑剔的“守门员”。'
+            },
+            state: {
+                t: 'External State (外部真相源)',
+                b: '窗口上下文会随时被清理，但代码库、临时笔记、测试覆盖率以及任务追踪器是<strong>持久的真相源</strong>。长程智能体的脊梁在于：将模型内部的记忆“卸载”到外部文件（如 NOTES.md 或任务清单），做到“窗口可死，状态永生”。'
+            }
+        };
+
+        const panel = document.getElementById('info');
+        function show(k) {
+            document.querySelectorAll('.node').forEach(n => n.classList.toggle('on', n.dataset.k === k));
+            const I = info[k];
+            panel.innerHTML = `<div class="tag" style="margin:0">${I.t.toUpperCase()}</div>
+                <p style="font-size:0.82rem; line-height:1.55">${I.b}</p>
+                <div class="insight small" style="margin-top:8px"><strong>培训要点</strong>：长程开发失败的根因，90% 在于 Harness 编排设计的缺陷（没有隔离自评、没有持久外置状态），而不是模型不够聪明。</div>`;
+        }
+        document.querySelectorAll('.node').forEach(n => n.addEventListener('click', () => show(n.dataset.k)));
+
+        const compact = document.getElementById('mode-compact');
+        const reset = document.getElementById('mode-reset');
+        function setMode(m) {
+            compact.classList.toggle('active', m === 'c');
+            reset.classList.toggle('active', m === 'r');
+            panel.innerHTML = m === 'c'
+                ? `<div class="tag" style="margin:0">COMPACTION (上下文压缩)</div>
+                   <p style="font-size:0.82rem; line-height:1.55">
+                       当上下文长度逼近临界点时，利用大模型对历史聊天轨迹进行结构化摘要，然后替换当前窗口。
+                       <br><strong>劣势</strong>：摘要过程不可避免地导致细节“蒸发”（如精细的报错堆栈、边缘 case 讨论发生漂移），且模型无法摆脱已累积的“上下文焦虑”。
+                   </p>
+                   <div class="insight warm small" style="margin-top:6px">只适用于短连贯任务；长任务下 Compaction 会因噪音残留导致推理能力逐渐恶化。</div>`
+                : `<div class="tag" style="margin:0">CONTEXT RESET (上下文重置)</div>
+                   <p style="font-size:0.82rem; line-height:1.55">
+                       主动掐断当前会话，销毁当前 Agent 实例。Orchestrator 启动一个<strong>全新的、零历史缓存的</strong> Agent 实例，仅将一个经过严格整理的“Sprint 状态备忘录”和“待办清单（task.md）”传入新窗口。
+                       <br><strong>优势</strong>：彻底治愈模型的 Context Rot 和 Context Anxiety，给模型一个清白、高精度的推理起点。
+                   </p>
+                   <div class="insight small" style="margin-top:6px">Reset 成功的底气来自“外部状态持久化”。如果状态全在脑子里，重置就是自杀；如果状态在文件里，重置就是重生。</div>`;
+        }
+        compact.onclick = () => setMode('c');
+        reset.onclick = () => setMode('r');
+        show('orch');
+    </script>
+</body>
+</html>

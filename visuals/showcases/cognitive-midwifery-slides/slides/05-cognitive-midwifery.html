@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body { overflow-y: auto; }
+        .slide { align-items: flex-start; justify-content: flex-start; padding: 40px 8% 40px; }
+        .socratic-container { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 15px; align-items: center; }
+        .logic-nodes { display: flex; flex-direction: column; gap: 12px; width: 100%; text-align: left; }
+        .node {
+            padding: 10px 16px; border: 1px solid var(--border-color); border-radius: 12px;
+            background: rgba(255,255,255,0.02); transition: 0.3s;
+            opacity: 0.4; filter: grayscale(1); transform-origin: left center;
+            font-size: 0.85rem; line-height: 1.4;
+        }
+        .node.active { opacity: 1; filter: none; transform: scale(1.02); border-color: var(--accent-cyan); background: rgba(0,240,255,0.05); }
+        .node.aporia { border-color: var(--accent-pink); background: rgba(255,0,127,0.1); animation: pulse 0.5s ease 2; }
+        .node.scaffold { border-color: var(--accent-purple); background: rgba(138,43,226,0.1); }
+        @keyframes pulse { 50% { transform: scale(1.03); } }
+
+        .geo-canvas { position: relative; width: 200px; height: 200px; display: flex; justify-content: center; align-items: center; margin: 0 auto; }
+        .geo-square {
+            border: 2px solid var(--text-primary); border-radius: 4px;
+            display: flex; justify-content: center; align-items: center;
+            font-family: 'JetBrains Mono'; font-size: 0.8rem; color: var(--text-secondary);
+            background: rgba(255,255,255,0.1); transition: 0.3s; text-align: center;
+        }
+        .geo-grid {
+            position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr; opacity: 0;
+        }
+        .geo-cell { position: relative; border: 1px dashed rgba(255,255,255,0.3); }
+        .geo-line { position: absolute; background: var(--accent-purple); opacity: 0; }
+        .geo-diamond {
+            position: absolute; width: 113px; height: 113px; top: 50%; left: 50%;
+            transform: translate(-50%, -50%) rotate(45deg) scale(0);
+            border: 3px solid var(--accent-cyan); background: rgba(0,240,255,0.15);
+            display: flex; justify-content: center; align-items: center; opacity: 0;
+        }
+        .geo-diamond span {
+            transform: rotate(-45deg); font-family: 'JetBrains Mono';
+            font-size: 1rem; color: var(--accent-cyan); font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <span class="section-tag">05. COGNITIVE MIDWIFERY</span>
+        <h2>制造<span style="color: var(--accent-pink)">困惑 (Aporia)</span></h2>
+        <p class="subtitle" style="margin-bottom: 25px;">
+            智能体不能仅仅给答案。基于柏拉图《美诺篇》的启发式导师逻辑：通过提问让用户的错误逻辑撞墙，制造"宕机 (Aporia)"。
+        </p>
+
+        <!-- Methodology Steps (5 steps matching the dialogue) -->
+        <div class="steps-row" style="margin-bottom: 25px;">
+            <div class="step-card" style="background: rgba(255,255,255,0.02); border-top: 3px solid var(--text-secondary);">
+                <strong style="color: #fff;">01. 基准设问</strong>
+                <span>确认用户理解基础概念</span>
+            </div>
+            <div class="step-card" style="background: rgba(255,255,255,0.02); border-top: 3px solid #ff6b6b;">
+                <strong style="color: #ff6b6b;">02. 诘问 (Elenchus)</strong>
+                <span>引出直觉谬误并逻辑归谬</span>
+            </div>
+            <div class="step-card" style="background: rgba(255,0,127,0.05); border-top: 3px solid var(--accent-pink);">
+                <strong style="color: var(--accent-pink);">03. 困惑 (Aporia)</strong>
+                <span>逻辑宕机，打破旧有认知</span>
+            </div>
+            <div class="step-card" style="background: rgba(138,43,226,0.05); border-top: 3px solid var(--accent-purple);">
+                <strong style="color: var(--accent-purple);">04. 支架 (Scaffolding)</strong>
+                <span>提供具身隐喻，降低维度</span>
+            </div>
+            <div class="step-card" style="background: rgba(0,240,255,0.05); border-top: 3px solid var(--accent-cyan);">
+                <strong style="color: var(--accent-cyan);">05. 觉醒 (Anamnesis)</strong>
+                <span>知识缝合，完成自我涌现</span>
+            </div>
+        </div>
+
+        <div class="glass-panel" style="text-align: center; max-width: 900px; width: 100%;">
+            <h3 style="margin-bottom: 10px; font-family: 'Noto Sans SC'; font-weight: 500;">苏格拉底提问：面积是 8 的正方形，边长应该是多少？</h3>
+
+            <div class="socratic-container">
+                <div class="logic-nodes" id="logic-track">
+                    <div class="node active" id="n1"><strong>1. 基准设问:</strong><br>边长2的正方形面积是4。如果面积是8，边长是多少？</div>
+                    <div class="node" id="n2"><strong>2. 直觉归谬 (Elenchus):</strong><br>男孩凭线性直觉猜"4"。苏格拉底推演：边长4面积是16，太大了。男孩改猜"3"，面积是9，仍错。</div>
+                    <div class="node" id="n3"><strong>3. 逻辑宕机 (Aporia):</strong><br>男孩绝望："向宙斯发誓，我不知道！" 此刻他被剥离了盲目的自信，真正做好了迎接真理的准备。</div>
+                    <div class="node" id="n4"><strong>4. 视觉支架 (Scaffolding):</strong><br>苏格拉底画出4个小正方形(总面积16)，并画出对角线将其切半。</div>
+                    <div class="node" id="n5"><strong>5. 觉醒 (Anamnesis):</strong><br>男孩顿悟：4个"半块"正好拼成面积为8的菱形，新边长正是原正方形的对角线！</div>
+                </div>
+
+                <div class="geo-canvas">
+                    <div class="geo-square" id="geo-main" style="width: 80px; height: 80px;">面积:4</div>
+                    <div class="geo-grid" id="geo-grid">
+                        <div class="geo-cell">
+                             <div class="geo-line" style="width: 141.4%; height: 2px; bottom: 0; left: 0; transform-origin: bottom left; transform: rotate(-45deg);"></div>
+                             <div class="geo-tri" id="tri-tl" style="position:absolute; inset:0; background: rgba(138,43,226,0.6); clip-path: polygon(100% 0, 100% 100%, 0 100%); opacity: 0;"></div>
+                        </div>
+                        <div class="geo-cell">
+                             <div class="geo-line" style="width: 141.4%; height: 2px; top: 0; left: 0; transform-origin: top left; transform: rotate(45deg);"></div>
+                             <div class="geo-tri" id="tri-tr" style="position:absolute; inset:0; background: rgba(138,43,226,0.6); clip-path: polygon(0 0, 100% 100%, 0 100%); opacity: 0;"></div>
+                        </div>
+                        <div class="geo-cell">
+                             <div class="geo-line" style="width: 141.4%; height: 2px; top: 0; left: 0; transform-origin: top left; transform: rotate(45deg);"></div>
+                             <div class="geo-tri" id="tri-bl" style="position:absolute; inset:0; background: rgba(138,43,226,0.6); clip-path: polygon(0 0, 100% 0, 100% 100%); opacity: 0;"></div>
+                        </div>
+                        <div class="geo-cell">
+                             <div class="geo-line" style="width: 141.4%; height: 2px; bottom: 0; left: 0; transform-origin: bottom left; transform: rotate(-45deg);"></div>
+                             <div class="geo-tri" id="tri-br" style="position:absolute; inset:0; background: rgba(138,43,226,0.6); clip-path: polygon(0 0, 100% 0, 0 100%); opacity: 0;"></div>
+                        </div>
+                    </div>
+                    <div class="geo-diamond" id="geo-diamond"><span>面积:8</span></div>
+
+                    <!-- 新增：消除空间分立注意力的动态画布标签层 (Spatial Scaffolding Labels) -->
+                    <div id="canvas-label-step1" style="position: absolute; bottom: -30px; color: var(--text-secondary); font-size: 0.8rem; font-family: 'JetBrains Mono'; opacity: 1; transition: 0.3s; background: rgba(10,15,30,0.8); padding: 2px 8px; border-radius: 4px;">边长 x = 2</div>
+                    
+                    <div id="canvas-label-step2" style="position: absolute; top: -30px; color: var(--accent-pink); font-size: 0.8rem; font-family: 'JetBrains Mono'; opacity: 0; transition: 0.3s; background: rgba(10,15,30,0.8); padding: 2px 8px; border-radius: 4px; font-weight: bold;">x = 4 (面积 16)</div>
+
+                    <div id="canvas-label-step3" style="position: absolute; color: var(--accent-pink); font-size: 1.1rem; font-weight: bold; opacity: 0; text-shadow: 0 0 10px rgba(255,0,127,0.8); pointer-events: none; z-index: 50; transition: 0.3s;">Aporia! (x = ?)</div>
+
+                    <div id="canvas-label-step4" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 20; transition: 0.3s;">
+                        <!-- For the 2x2 grid -->
+                        <span style="position: absolute; top: 15px; left: 15px; color: rgba(255,255,255,0.6); font-size: 0.7rem; font-family: 'JetBrains Mono';">面积:4</span>
+                        <span style="position: absolute; top: 15px; right: 15px; color: rgba(255,255,255,0.6); font-size: 0.7rem; font-family: 'JetBrains Mono';">面积:4</span>
+                        <span style="position: absolute; bottom: 15px; left: 15px; color: rgba(255,255,255,0.6); font-size: 0.7rem; font-family: 'JetBrains Mono';">面积:4</span>
+                        <span style="position: absolute; bottom: 15px; right: 15px; color: rgba(255,255,255,0.6); font-size: 0.7rem; font-family: 'JetBrains Mono';">面积:4</span>
+                        <!-- Diagonal markers -->
+                        <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(138,43,226,0.9); color: #fff; padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; font-family: 'JetBrains Mono'; border: 1px solid var(--accent-purple); box-shadow: 0 0 10px rgba(138,43,226,0.3);">对角切半面积 = 2</span>
+                    </div>
+
+                    <div id="canvas-label-step5" style="position: absolute; inset: 0; pointer-events: none; opacity: 0; z-index: 30; transition: 0.3s;">
+                        <!-- Highlight final equations -->
+                        <span style="position: absolute; top: -35px; left: 50%; transform: translateX(-50%); color: var(--accent-cyan); font-size: 0.85rem; font-family: 'JetBrains Mono'; font-weight: bold; background: rgba(10,15,30,0.85); padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(0,240,255,0.3); box-shadow: 0 0 15px rgba(0,240,255,0.2);">4 x 半面积(2) = 8</span>
+                        <span style="position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%); color: var(--accent-cyan); font-size: 0.85rem; font-family: 'JetBrains Mono'; font-weight: bold; background: rgba(10,15,30,0.85); padding: 3px 10px; border-radius: 6px; border: 1px solid rgba(0,240,255,0.3); box-shadow: 0 0 15px rgba(0,240,255,0.2);">新边长 x = √8 ≈ 2.83</span>
+                    </div>
+                </div>
+            </div>
+            <button class="next-btn" id="socratic-btn" style="margin-top: 25px;">推进认知流 (Step Forward)</button>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+        const btn = document.getElementById('socratic-btn');
+
+        btn.addEventListener('click', () => {
+            currentStep++;
+            if (currentStep > totalSteps) {
+                currentStep = 1;
+                document.querySelectorAll('.node').forEach(n => { n.className = 'node'; n.style.borderColor = ''; });
+                document.getElementById('n1').className = 'node active';
+                btn.innerText = "推进认知流 (Step Forward)";
+                btn.style.borderColor = "var(--text-primary)"; btn.style.color = "var(--text-primary)";
+                gsap.killTweensOf(['#geo-main','#geo-grid','.geo-line','#geo-diamond','.geo-tri','.geo-cell','.geo-canvas']);
+                gsap.to('#geo-main', {width:80, height:80, borderColor:'var(--text-primary)', backgroundColor:'rgba(255,255,255,0.1)', duration:0.5});
+                document.getElementById('geo-main').innerText = "面积:4";
+                gsap.to('#geo-grid', {opacity:0, duration:0.2});
+                gsap.to('.geo-cell', {borderColor:'dashed rgba(255,255,255,0.3)', duration:0.2});
+                gsap.to('.geo-line', {opacity:0, duration:0.2});
+                gsap.to('.geo-tri', {opacity:0, x:0, y:0, duration:0.2});
+                gsap.to('#geo-diamond', {opacity:0, scale:0, duration:0.2});
+                
+                // Hide dynamic labels, show step 1
+                gsap.to('#canvas-label-step1', {opacity:1, duration:0.3});
+                gsap.to(['#canvas-label-step2', '#canvas-label-step3', '#canvas-label-step4', '#canvas-label-step5'], {opacity:0, duration:0.2});
+                return;
+            }
+            const targetNode = document.getElementById('n' + currentStep);
+            targetNode.classList.add('active');
+
+            if (currentStep === 2) {
+                targetNode.style.borderColor = 'var(--accent-pink)';
+                gsap.to('#canvas-label-step1', {opacity:0, duration:0.2});
+                gsap.to('#canvas-label-step2', {opacity:1, duration:0.3});
+                
+                const tl = gsap.timeline();
+                tl.to('#geo-main', {width:160, height:160, borderColor:'var(--accent-pink)', backgroundColor:'rgba(255,0,127,0.1)', duration:0.6, ease:"back.out(1.5)"})
+                  .call(() => { 
+                      document.getElementById('geo-main').innerHTML = "边长:4<br>面积:16<br><span style='font-size:0.8rem'>(太大了)</span>"; 
+                      document.getElementById('canvas-label-step2').innerText = "x = 4 (面积 16 - 太大!)";
+                  })
+                  .to('#geo-main', {width:120, height:120, duration:0.5, delay:1.0})
+                  .call(() => { 
+                      document.getElementById('geo-main').innerHTML = "边长:3<br>面积:9<br><span style='font-size:0.8rem'>(仍偏大)</span>"; 
+                      document.getElementById('canvas-label-step2').innerText = "x = 3 (面积 9 - 仍偏大!)";
+                  });
+            } else if (currentStep === 3) {
+                targetNode.classList.add('aporia'); targetNode.style.borderColor = 'var(--accent-pink)';
+                btn.innerText = "逻辑崩溃 (Aporia)... 请求视觉支架";
+                btn.style.borderColor = "var(--accent-pink)"; btn.style.color = "var(--accent-pink)";
+                document.getElementById('geo-main').innerHTML = "我不知道！";
+                
+                gsap.to('#canvas-label-step2', {opacity:0, duration:0.2});
+                gsap.to('#canvas-label-step3', {opacity:1, scale:1.1, duration:0.3});
+                
+                gsap.to('#geo-main', {backgroundColor:'rgba(255,0,127,0.3)', duration:0.2});
+                gsap.to('.geo-canvas', {x:5, y:-5, duration:0.05, yoyo:true, repeat:7});
+            } else if (currentStep === 4) {
+                document.getElementById('n3').classList.remove('aporia');
+                targetNode.classList.add('scaffold'); targetNode.style.borderColor = 'var(--accent-purple)';
+                btn.innerText = "提供几何支架"; btn.style.borderColor = "var(--accent-purple)"; btn.style.color = "var(--accent-purple)";
+                document.getElementById('geo-main').innerText = "";
+                
+                gsap.to('#canvas-label-step3', {opacity:0, duration:0.2});
+                gsap.to('#canvas-label-step4', {opacity:1, duration:0.5});
+                
+                gsap.to('#geo-main', {width:160, height:160, borderColor:'rgba(255,255,255,0.1)', backgroundColor:'transparent', duration:0.5});
+                gsap.to('#geo-grid', {opacity:1, duration:0.5});
+                gsap.to('.geo-line', {opacity:1, duration:0.5, stagger:0.15, delay:0.3});
+            } else if (currentStep === 5) {
+                targetNode.style.borderColor = 'var(--accent-cyan)';
+                btn.innerText = "重新演示 (Reset)"; btn.style.borderColor = "var(--accent-cyan)"; btn.style.color = "var(--accent-cyan)";
+                
+                gsap.to('#canvas-label-step4', {opacity:0, duration:0.2});
+                gsap.to('#canvas-label-step5', {opacity:1, duration:0.5});
+                
+                gsap.to('#geo-main', {borderColor:'transparent', duration:0.5});
+                gsap.to('.geo-cell', {borderColor:'transparent', duration:0.5});
+                gsap.to('.geo-tri', {opacity:1, duration:0.5});
+                const tl = gsap.timeline();
+                tl.to('#tri-tl', {x:-15, y:-15, duration:0.6, ease:"power2.out"}, 0)
+                  .to('#tri-tr', {x:15, y:-15, duration:0.6, ease:"power2.out"}, 0)
+                  .to('#tri-bl', {x:-15, y:15, duration:0.6, ease:"power2.out"}, 0)
+                  .to('#tri-br', {x:15, y:15, duration:0.6, ease:"power2.out"}, 0)
+                  .to('.geo-tri', {x:0, y:0, duration:0.6, ease:"back.in(1.2)"}, "+=0.6")
+                  .to('#geo-diamond', {opacity:1, scale:1, duration:0.5, ease:"back.out(1.5)"}, "-=0.1");
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { padding-right: 5%; }
+        #canvas-container {
+            width: 100%; height: 100%; min-height: 380px;
+            background: rgba(0,0,0,0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 20px; position: relative;
+            overflow: hidden; display: flex; justify-content: center; align-items: center;
+        }
+        .canvas-overlay {
+            position: absolute; bottom: 20px; left: 20px; right: 20px;
+            display: flex; justify-content: space-between; align-items: center;
+            pointer-events: none;
+        }
+        .canvas-label {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+            color: var(--accent-pink); text-shadow: 0 0 8px rgba(255, 0, 127, 0.3);
+            background: rgba(0, 0, 0, 0.7); padding: 6px 12px; border-radius: 6px;
+            border: 1px solid rgba(255, 0, 127, 0.2);
+        }
+        svg { width: 100%; height: 100%; }
+        .branch {
+            stroke-linecap: round;
+            transition: stroke 0.4s ease, stroke-width 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="slide">
+        <div class="grid-2">
+            <div class="anim-1">
+                <span class="section-tag">03. Epistemology</span>
+                <h2>以美启真 <span class="grad-aesthetics">Aesthetics Revealing Truth</span></h2>
+                <p class="subtitle" style="margin-bottom: 25px;">
+                    李泽厚与钱学森探讨“灵感思维”时指出，科学创造的起点是一次“审美的感性直觉”或“自由想象”。
+                </p>
+
+                <div class="glass-panel" style="margin-bottom: 15px;">
+                    <h3 class="text-pink">🎨 灵感思维的美学路标</h3>
+                    <p class="desc-text" style="margin-bottom: 15px;">
+                        在极其复杂的逻辑树中，如果单凭穷举，运算量会呈指数级爆炸。人类顶尖科学家往往是通过**对和谐、对称、简练的审美体验**，瞬间锁定了正确的真理方向。
+                    </p>
+                    <div style="padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.85rem; color: var(--text-secondary);">
+                        <blockquote>
+                            “爱因斯坦说创造并非单纯的逻辑推演，狄拉克、杨振宁强调公式中的美感。美感是人类对高维无序信息进行‘降维直觉捕捉’时的心智指针。”
+                        </blockquote>
+                    </div>
+                </div>
+
+                <div class="glass-panel">
+                    <h3 class="text-cyan">⚙️ 审美剪枝 (Aesthetic Pruning)</h3>
+                    <p class="desc-text" style="margin-bottom: 15px;">
+                        拖动右侧的**“和谐度 (Harmony)”**滑块。观察在无序混沌的逻辑树中，审美规则如何净化噪音，引导出具有绝对对称美感的科学理论图谱。
+                    </p>
+                    <div class="slider-group" style="margin-bottom: 5px;">
+                        <label><span>调整思维和谐度 (Harmony Steering)</span> <span id="harmony-val" class="mono text-pink">50%</span></label>
+                        <input type="range" id="harmony-slider" min="10" max="100" value="50" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <div class="anim-2" style="display: flex; flex-direction: column; justify-content: center;">
+                <div id="canvas-container">
+                    <svg id="fractal-svg" viewBox="0 0 600 500">
+                        <g id="tree-group"></g>
+                    </svg>
+                    <div class="canvas-overlay">
+                        <div class="canvas-label" id="status-label">直觉捕捉模式: 混沌探索 (Unordered search)</div>
+                        <div class="mono text-muted" style="font-size: 0.75rem; background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 4px;">SVG RENDERER</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('harmony-slider');
+        const harmonyVal = document.getElementById('harmony-val');
+        const statusLabel = document.getElementById('status-label');
+        const treeGroup = document.getElementById('tree-group');
+
+        function drawTree(x, y, angle, depth, limit, harmony) {
+            if (depth > limit) return;
+
+            // Compute branch parameters
+            const len = 120 * Math.pow(0.72, depth - 1);
+            const x2 = x + len * Math.cos(angle * Math.PI / 180);
+            const y2 = y - len * Math.sin(angle * Math.PI / 180);
+
+            // Determine styling based on harmony level
+            let strokeColor = 'rgba(255, 255, 255, 0.15)';
+            let strokeWidth = Math.max(1, 6 - depth);
+
+            if (harmony > 75) {
+                // Highly ordered scientific beauty
+                strokeColor = `hsla(190, 100%, 50%, ${0.9 - depth * 0.12})`;
+                strokeWidth = Math.max(1.5, 7 - depth);
+            } else if (harmony > 45) {
+                // Partial aesthetic structure
+                strokeColor = `hsla(${280 + depth * 10}, 80%, 65%, ${0.7 - depth * 0.1})`;
+            } else {
+                // Noise-dominated chaos
+                strokeColor = `hsla(0, 0%, 50%, ${0.4 - depth * 0.05})`;
+            }
+
+            // Create SVG line element
+            const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            line.setAttribute('x1', x);
+            line.setAttribute('y1', y);
+            line.setAttribute('x2', x2);
+            line.setAttribute('y2', y2);
+            line.setAttribute('class', 'branch');
+            line.setAttribute('stroke', strokeColor);
+            line.setAttribute('stroke-width', strokeWidth);
+            treeGroup.appendChild(line);
+
+            // Branching angles - harmony brings symmetry
+            let angleOffsetLeft, angleOffsetRight;
+            if (harmony > 80) {
+                angleOffsetLeft = 28;
+                angleOffsetRight = 28;
+            } else if (harmony > 50) {
+                angleOffsetLeft = 20 + Math.sin(harmony * 0.1) * 15;
+                angleOffsetRight = 20 + Math.cos(harmony * 0.15) * 15;
+            } else {
+                // Chaotic asymmetry
+                angleOffsetLeft = 12 + (Math.sin(depth * 3) * 25);
+                angleOffsetRight = 38 + (Math.cos(depth * 5) * 15);
+            }
+
+            drawTree(x2, y2, angle + angleOffsetLeft, depth + 1, limit, harmony);
+            drawTree(x2, y2, angle - angleOffsetRight, depth + 1, limit, harmony);
+        }
+
+        function updateTree() {
+            const harmony = parseInt(slider.value);
+            harmonyVal.textContent = harmony + '%';
+            
+            // Clear previous branches
+            treeGroup.innerHTML = '';
+
+            // Update status text
+            if (harmony > 75) {
+                statusLabel.textContent = "直觉捕捉模式: 审美剪枝成功 (Aesthetic Harmony Pruning)";
+                statusLabel.style.color = "var(--accent-emerald)";
+                statusLabel.style.borderColor = "rgba(0, 255, 102, 0.3)";
+                statusLabel.style.textShadow = "0 0 10px rgba(0, 255, 102, 0.3)";
+            } else if (harmony > 45) {
+                statusLabel.textContent = "直觉捕捉模式: 寻找秩序 (Searching for pattern)";
+                statusLabel.style.color = "var(--accent-cyan)";
+                statusLabel.style.borderColor = "rgba(0, 240, 255, 0.2)";
+                statusLabel.style.textShadow = "0 0 8px rgba(0, 240, 255, 0.2)";
+            } else {
+                statusLabel.textContent = "直觉捕捉模式: 混沌探索 (Unordered search)";
+                statusLabel.style.color = "var(--accent-pink)";
+                statusLabel.style.borderColor = "rgba(255, 0, 127, 0.2)";
+                statusLabel.style.textShadow = "0 0 8px rgba(255, 0, 127, 0.2)";
+            }
+
+            // Draw new tree (rooted at bottom center)
+            drawTree(300, 460, 90, 1, 7, harmony);
+        }
+
+        slider.addEventListener('input', updateTree);
+
+        // Initial draw
+        updateTree();
+    </script>
+</body>
+</html>

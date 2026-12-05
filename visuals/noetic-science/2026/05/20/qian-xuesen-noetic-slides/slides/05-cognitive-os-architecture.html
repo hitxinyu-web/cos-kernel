@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { padding-right: 5%; }
+        .wf-tabs {
+            display: flex; gap: 10px; margin-bottom: 20px; width: 100%;
+        }
+        .wf-tab {
+            flex: 1; padding: 12px; border-radius: 10px; text-align: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color); cursor: pointer;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .wf-tab:hover {
+            border-color: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.04);
+        }
+        .wf-tab.active {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.08);
+            color: var(--accent-cyan);
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+        .stage-details {
+            background: rgba(18, 18, 22, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 30px;
+            min-height: 230px; transition: all 0.3s ease;
+        }
+        .property-row {
+            display: flex; justify-content: space-between; margin-top: 15px;
+            padding-top: 15px; border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .property-item {
+            flex: 1; text-align: center; padding: 10px;
+            border-radius: 8px; background: rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="slide">
+        <span class="section-tag">05. Cognitive OS Architecture</span>
+        <h2>心智外脑：<span class="grad-logic">人机海马体</span>双向运行机制</h2>
+        <p class="subtitle">
+            我们将钱学森的综合集成思想与李泽厚的“度数哲学”应用到 LLM-Wiki 架构中。硅基构建“数的秩序”，碳基实施“度的校准”。
+        </p>
+
+        <div class="wf-tabs" id="tab-container">
+            <div class="wf-tab active" data-stage="1">1. Pre-Ingest (文件规范化)</div>
+            <div class="wf-tab" data-stage="2">2. Ingest (原子压缩)</div>
+            <div class="wf-tab" data-stage="3">3. Audit Gate (人机共审)</div>
+            <div class="wf-tab" data-stage="4">4. Dream Cycle (记忆整合)</div>
+        </div>
+
+        <div class="stage-details" id="details-box">
+            <h3 id="stage-title" class="text-cyan">1. Pre-Ingest (前科学文件整理与数字化)</h3>
+            <p id="stage-desc" class="desc-text" style="margin-top: 10px; min-height: 80px;">
+                在知识录入前，首先清理和标准化 inbox 内的数据。通过 AI 将非结构化的 PDF（如会议纪要、方案）进行文本高保真提取，转换为 lowercase-kebab-case 命名的标准 Markdown 旁路文件。
+            </p>
+            
+            <div class="property-row">
+                <div class="property-item" style="border-right: 1px solid rgba(255,255,255,0.05);">
+                    <div style="font-size: 0.75rem; color: var(--accent-cyan); font-family: 'JetBrains Mono';">SILICON ROLE (数)</div>
+                    <div style="font-size: 0.95rem; font-weight: bold; margin-top: 4px;" id="role-silicon">物理转换、文本数字化、标准排版</div>
+                </div>
+                <div class="property-item" style="margin-left: 20px;">
+                    <div style="font-size: 0.75rem; color: var(--accent-gold); font-family: 'JetBrains Mono';">CARBON ROLE (度)</div>
+                    <div style="font-size: 0.95rem; font-weight: bold; margin-top: 4px;" id="role-carbon">来源提供、重要文献挑选、事件日期核对</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-top: 25px; display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; background: rgba(0,255,102,0.02); border: 1px solid rgba(0,255,102,0.15); border-radius: 12px;">
+            <span class="mono text-emerald" style="font-size: 0.85rem; font-weight: bold;">⚖️ SYSTEM METASYNTESIS LAW (系统集成准则)</span>
+            <span style="font-size: 0.85rem; color: var(--text-secondary);">在整个信息流中，硅基只负责提出建议（Proposal），碳基人类拥有绝对的直觉批准权与落锁权（Carbon lock）。</span>
+        </div>
+    </div>
+
+    <script>
+        const stages = {
+            1: {
+                title: "1. Pre-Ingest (前科学文件整理与数字化)",
+                desc: "在知识录入前，首先清理和标准化 inbox 内的数据。通过 AI 将非结构化的 PDF（如会议纪要、技术方案）进行文本高保真提取，转换为 lowercase-kebab-case 命名的标准 Markdown 旁路文件，建立物理层索引。",
+                silicon: "PDF 提取数字化、Kebab-case 重命名、物理归档",
+                carbon: "提供原始素材源、指定重要性、核定归类与历史日期",
+                color: "var(--accent-cyan)"
+            },
+            2: {
+                title: "2. Ingest (原子级别的提取与压缩)",
+                desc: "AI 读取标准化 Markdown，压缩并滤除噪音，生成高保真 L2 摘要（Summary）。自动分析出文章中提及的 L1 正式实体（Entities）和概念（Concepts），提出图式连接方案，有未决概念则记录进 Hippocampus Buffer。",
+                silicon: "MBP 提取、L2 Summary 编写、相关概念映射、更新索引",
+                carbon: "确认提取深度、对缓冲区（Buffer）概念的初始质询",
+                color: "var(--accent-purple)"
+            },
+            3: {
+                title: "3. Ingest Auditor (双向协同审计防线)",
+                desc: "启动可视化 Ingest Auditor。AI 将待变更的文件 diff、新建节点与拓扑突触关系生成轻量 manifest 渲染为 SVG 关系网。用户无需看代码，通过可视化界面直接校对生成的 L1/L2 节点及超链接线，一键落锁批准。",
+                silicon: "Git Diff 编译、拓扑 manifest 生成、运行本地审计服务器",
+                carbon: "直观审阅、反馈修正输入、一键批准（Git stage/commit）",
+                color: "var(--accent-pink)"
+            },
+            4: {
+                title: "4. Dream Cycle (梦境周期/离线记忆固化)",
+                desc: "模拟大脑睡眠。定期或手动触发 Dream 周期，AI 扫描过去 24 小时 log 与 Hippocampus Buffer。进行【跨域碰撞】与【薄节点加厚】，自动建立不同领域概念的连接。将 Buffer 里的强信号晋升为正式 L1 节点并重新编译 qmd 索引。",
+                silicon: "跨域语义搜索碰撞、概念焊接、断链自愈、更新 qmd 向量索引",
+                carbon: "阅读梦境生成的 L3 整合报告，做宏观系统科学决策",
+                color: "var(--accent-emerald)"
+            }
+        };
+
+        const tabs = document.querySelectorAll('.wf-tab');
+        const stageTitle = document.getElementById('stage-title');
+        const stageDesc = document.getElementById('stage-desc');
+        const roleSilicon = document.getElementById('role-silicon');
+        const roleCarbon = document.getElementById('role-carbon');
+        const detailsBox = document.getElementById('details-box');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active classes
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const stageId = parseInt(tab.dataset.stage);
+                const data = stages[stageId];
+
+                // Update text
+                stageTitle.textContent = data.title;
+                stageTitle.style.color = data.color;
+                stageDesc.textContent = data.desc;
+                roleSilicon.textContent = data.silicon;
+                roleCarbon.textContent = data.carbon;
+
+                // Border dynamic highlight color
+                detailsBox.style.borderColor = data.color;
+                detailsBox.style.boxShadow = `0 10px 30px ${data.color}0a`;
+            });
+        });
+    </script>
+</body>
+</html>

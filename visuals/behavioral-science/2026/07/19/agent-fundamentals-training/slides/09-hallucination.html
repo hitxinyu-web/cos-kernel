@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallucination</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .lab { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 16px; flex: 1; min-height: 0; }
+        .quiz {
+            padding: 16px; border-radius: 14px; border: 1px solid var(--border);
+            background: rgba(0,0,0,0.25); min-height: 160px;
+        }
+        .quiz .q { font-size: 1.02rem; margin: 10px 0 14px; }
+        .opts { display: flex; flex-direction: column; gap: 8px; }
+        .opt {
+            padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+            cursor: pointer; transition: 0.15s; font-size: 0.9rem;
+        }
+        .opt:hover { border-color: rgba(0,240,255,0.4); }
+        .opt.correct { border-color: rgba(0,255,170,0.55); background: rgba(0,255,170,0.1); }
+        .opt.wrong { border-color: rgba(255,68,102,0.55); background: rgba(255,68,102,0.1); }
+        
+        /* Tab Styles */
+        .tab-box { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 0; }
+        .tab-nav { display: flex; gap: 4px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+        .tab-btn {
+            background: transparent; border: none; color: var(--muted);
+            font-family: 'Noto Sans SC', sans-serif; font-size: 0.8rem;
+            padding: 6px 12px; cursor: pointer; border-radius: 6px; transition: 0.15s;
+        }
+        .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+        .tab-btn.active { color: var(--cyan); background: rgba(0, 240, 255, 0.08); font-weight: 500; border: 1px solid rgba(0,240,255,0.2); }
+        .tab-panels { flex: 1; min-height: 0; position: relative; }
+        .tab-panel { display: none; height: 100%; overflow-y: auto; padding-right: 4px; }
+        .tab-panel.active { display: flex; flex-direction: column; gap: 10px; }
+        
+        .formula {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.74rem;
+            background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+            padding: 8px 10px; border-radius: 8px; margin: 4px 0; color: var(--pink);
+            text-align: center; line-height: 1.4;
+        }
+        .bullet-list { display: flex; flex-direction: column; gap: 6px; }
+        .bullet-list li { font-size: 0.82rem; line-height: 1.5; color: var(--text); }
+        .bullet-list strong { color: var(--cyan); }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <a class="wiki-link" href="../../../../../../../wiki/concepts/behavioral-science/llm-hallucination.md" target="_parent">[[llm-hallucination]] · [[is-it-valid]]</a>
+        <div class="tag">10 · HALLUCINATION · 幻觉与对齐 (Ch4)</div>
+        <h2>听起来对，<span class="grad-warm">不等于为真</span></h2>
+        <p class="sub">幻觉是合理的统计副产物；考试式「必须作答」的评估还会强化胡编。Agent 系统要把「可验证」焊进循环。</p>
+
+        <div class="lab">
+            <!-- Left Column: Rich Text Theoretical Knowledge Tabs -->
+            <div class="tab-box" style="display:flex; flex-direction:column;">
+                <h3 style="font-size:0.95rem; margin:0 0 10px 0; color:var(--cyan)">👾 幻觉定理与置信对齐 (Hallucination Physics)</h3>
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab(0)">现象分类 (Taxonomy)</button>
+                    <button class="tab-btn" onclick="switchTab(1)">数学物理定理 (Theory)</button>
+                    <button class="tab-btn" onclick="switchTab(2)">评估病毒与对齐 (Calibration)</button>
+                </div>
+                
+                <div class="tab-panels">
+                    <!-- Tab  panel 1: Taxonomy -->
+                    <div class="tab-panel active" id="panel-0">
+                        <div class="card" style="padding:10px 12px">
+                            <h3 style="color:var(--pink); font-size:0.9rem; margin-bottom:2px">1. Input-conflicting (输入冲突)</h3>
+                            <p style="font-size:0.8rem">生成的输出偏离了输入的 Prompt 或给定的参考源文。例如：在代码修改中胡编 API 签名，或者在 RAG 摘要任务中篡改原文人名。</p>
+                        </div>
+                        <div class="card" style="padding:10px 12px">
+                            <h3 style="color:var(--pink); font-size:0.9rem; margin-bottom:2px">2. Context-conflicting (上下文冲突)</h3>
+                            <p style="font-size:0.8rem">生成的输出与模型在同一个 Session 里已经生成的历史 Token 发生矛盾。表现为前后设定不一、代码自我打脸。</p>
+                        </div>
+                        <div class="card" style="padding:10px 12px">
+                            <h3 style="color:var(--pink); font-size:0.9rem; margin-bottom:2px">3. Fact-conflicting (事实冲突)</h3>
+                            <p style="font-size:0.8rem">生成的输出与现实物理世界的客观事实不符。语气极其笃定而自信，但内容完全为捏造（如编造不存在的文件路径或库版本）。</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab panel 2: Theory -->
+                    <div class="tab-panel" id="panel-1">
+                        <div class="bullet-list">
+                            <li>
+                                <strong>IIV (Is-It-Valid) 归约定理 (OpenAI 2025)</strong>：
+                                幻觉率被证明被二分类验证器的分类错误率所下界绑定。公式：
+                                <div class="formula">
+                                    Generative Error &ge; 2 &middot; err<sub>iiv</sub> - max|V|/min|E| - &delta;
+                                </div>
+                                如果二分类器不能完美区分真假事实，幻觉在统计上<strong>必然发生</strong>，它是预训练密度估计目标下的统计副产物。
+                            </li>
+                            <li>
+                                <strong>单例率 (Singleton Rate) 与图灵遗失质量</strong>：对于随机长尾知识（如生日、设备号），基模型的幻觉下界约等于<strong>单例率</strong>（在训练集里仅出现过一次的比例）。
+                            </li>
+                            <li>
+                                <strong>自回归雪崩机制 (Snowballing)</strong>：模型采用自回归逐 Token 编码，一旦早期发生微小局部的预测偏差，模型为了维持后续生成的“概率自洽性”，会主动产生更多的幻觉来圆谎。
+                            </li>
+                        </div>
+                    </div>
+                    
+                    <!-- Tab panel 3: Calibration -->
+                    <div class="tab-panel" id="panel-2">
+                        <div class="bullet-list">
+                            <li>
+                                <strong>考试套利流行病 (Test-Taking Epidemic)</strong>：
+                                传统 Benchmark 对答错和“不知道（Abstain）”都记 0 分。
+                                <br><strong>数学推论</strong>：只要模型答对的后验概率 &gt; 0，<strong>瞎猜的期望收益恒大于坦白承认不知道</strong>。RLHF 对齐诱导了模型扮演投机考生的策略，鼓励“满嘴胡编”以套利评分。
+                            </li>
+                            <li>
+                                <strong>不确定性校准 (Uncertainty Calibration)</strong>：
+                                训练智能体在置信度低于阈值 <i>t</i> 时主动回答“我不知道（IDK）”。
+                            </li>
+                            <li>
+                                <strong>显式置信惩罚 (Confidence Targets)</strong>：
+                                引入不对称惩罚（答错扣 <i>t / (1 - t)</i> 分，拒答记 0 分，答对记 1 分），迫使智能体只有在置信度足够高时才做出断言，从而使模型诚实。
+                            </li>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Interactive Quiz Sandbox -->
+            <div class="stack grow">
+                <div class="glass panel grow stack">
+                    <div class="row" style="justify-content:space-between">
+                        <strong>沙盘 · 快速识别</strong>
+                        <button class="btn ghost" id="nextq">下一题</button>
+                    </div>
+                    <div class="quiz">
+                        <div class="mono tiny muted" id="qmeta">Q1</div>
+                        <div class="q" id="qtext"></div>
+                        <div class="opts" id="opts"></div>
+                    </div>
+                    <div class="small muted" id="explain"></div>
+                </div>
+            </div>
+        </div>
+        <p class="footer-hint">缓解方案：RAG 接地 · 对抗性 Evaluator · 引用索引检查 · 显式置信惩罚机制</p>
+    </div>
+
+    <script>
+        // Tab switching logic
+        function switchTab(index) {
+            document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === index);
+            });
+            document.querySelectorAll('.tab-panel').forEach((panel, idx) => {
+                panel.classList.toggle('active', idx === index);
+            });
+        }
+
+        const questions = [
+            {
+                meta: 'Q1 · 场景判断',
+                q: 'Agent 说「已在 PR #482 修复」，但仓库根本没有该 PR。这是？',
+                opts: ['正常推理压缩', 'Fact-conflicting 事实冲突幻觉', '仅仅是 token 用尽'],
+                ans: 1,
+                why: '捏造外部实体/事实。工程上：用 gh/API 查证，禁止无引用断言。'
+            },
+            {
+                meta: 'Q2 · 评估激励',
+                q: '基准强制每题必须选一个答案、猜对也加分。长期会？',
+                opts: ['提高诚实校准', '鼓励「投机考生」式胡猜与吹牛', '消除 context rot'],
+                ans: 1,
+                why: '考试式评估惩罚「我不知道」，鼓励投机套利，与 uncertainty calibration 作对。'
+            },
+            {
+                meta: 'Q3 · Agent 动作',
+                q: '降低工具型 Agent 幻觉，最有效的一档是？',
+                opts: ['把 temperature 调到 0 就够', 'Observation 接地 + 独立对抗性验证门', '系统提示写「不要幻觉」三遍'],
+                ans: 1,
+                why: '口号无法替代可执行验证。ReAct 的 O 与 harness 的 evaluator 才是硬约束。'
+            }
+        ];
+        let qi = 0;
+        function loadQ() {
+            const Q = questions[qi % questions.length];
+            document.getElementById('qmeta').textContent = Q.meta;
+            document.getElementById('qtext').textContent = Q.q;
+            document.getElementById('explain').textContent = '';
+            const opts = document.getElementById('opts');
+            opts.innerHTML = '';
+            Q.opts.forEach((o, i) => {
+                const el = document.createElement('div');
+                el.className = 'opt';
+                el.textContent = o;
+                el.onclick = () => {
+                    opts.querySelectorAll('.opt').forEach((x, j) => {
+                        x.classList.remove('correct', 'wrong');
+                        if (j === Q.ans) x.classList.add('correct');
+                        else if (j === i) x.classList.add('wrong');
+                    });
+                    document.getElementById('explain').textContent = Q.why;
+                };
+                opts.appendChild(el);
+            });
+        }
+        document.getElementById('nextq').onclick = () => { qi++; loadQ(); };
+        loadQ();
+    </script>
+</body>
+</html>

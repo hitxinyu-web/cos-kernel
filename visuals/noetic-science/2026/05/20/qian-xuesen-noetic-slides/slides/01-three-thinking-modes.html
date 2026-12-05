@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { padding-right: 5%; }
+        .diagram-container {
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            height: 100%; width: 100%; position: relative;
+        }
+        .couplet-box {
+            width: 100%; max-width: 440px; padding: 25px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px; margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .couplet-box:hover {
+            border-color: rgba(0, 240, 255, 0.25);
+            background: rgba(0, 240, 255, 0.02);
+        }
+        .couplet-title {
+            font-size: 0.95rem; font-family: 'JetBrains Mono', monospace;
+            color: var(--accent-cyan); display: flex; align-items: center; gap: 8px;
+            margin-bottom: 12px; font-weight: bold;
+        }
+        .couplet-text {
+            font-size: 1.25rem; font-weight: 700; text-align: center;
+            letter-spacing: 2px; padding: 12px; border-radius: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        .couplet-active .couplet-text {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+            background: rgba(0, 240, 255, 0.05);
+        }
+        .interactive-btn {
+            margin-top: 10px; width: 100%; max-width: 440px;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="slide">
+        <div class="grid-2">
+            <div class="anim-1">
+                <span class="section-tag">01. Noetic Dimension</span>
+                <h2>思维的<span class="grad-logic">三维结构</span></h2>
+                <p class="subtitle" style="margin-bottom: 30px;">
+                    钱学森指出，人脑思维包含三大相互贯通的维度。突破单纯的“形式逻辑”，是实现大成智慧的关键。
+                </p>
+                
+                <div class="glass-panel" style="margin-bottom: 20px;">
+                    <div style="margin-bottom: 15px;">
+                        <h3 class="text-cyan">1. 逻辑思维 (Logic)</h3>
+                        <p class="desc-text">严密演绎，公理化推演，具备完全的可白盒化解释性。代表硅基的大语言模型在符号演算和数据编译上的基础能力。</p>
+                    </div>
+                    <div style="margin-bottom: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <h3 class="text-pink">2. 形象/直感思维 (Figurative)</h3>
+                        <p class="desc-text">直观顿悟，图形认知，基于高维模式识别。它是“对联机制”中寻找对称与张力的关键，也是“以美启真”的心理承载层。</p>
+                    </div>
+                    <div style="padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05);">
+                        <h3 class="text-gold">3. 灵感/创造思维 (Inspiration)</h3>
+                        <p class="desc-text">潜意识与显意识的突发碰撞，非线性越迁。是“有零件找结构”或“有结构创构零件”的宏观拓扑重组。</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diagram-container anim-2">
+                <div class="couplet-box couplet-active" id="box-up">
+                    <div class="couplet-title">
+                        <span>出联 (Upper Coupler)</span> — 零件搜集 (Part Search)
+                    </div>
+                    <div class="couplet-text" id="text-up">
+                        有零件 ➔ 找拓扑结构
+                    </div>
+                    <div class="desc-text" style="margin-top: 10px; font-size: 0.8rem; text-align: center;">
+                        已知散乱的概念、事实、观测数据，通过直感搜索契合它们的框架。
+                    </div>
+                </div>
+
+                <div class="couplet-box" id="box-down">
+                    <div class="couplet-title" style="color: var(--accent-gold);">
+                        <span>对联 (Lower Coupler)</span> — 结构创构 (Structure Building)
+                    </div>
+                    <div class="couplet-text" id="text-down" style="color: var(--text-secondary);">
+                        有结构 ➔ 创构内容零件
+                    </div>
+                    <div class="desc-text" style="margin-top: 10px; font-size: 0.8rem; text-align: center;">
+                        已知宏观框架、规律、第一性原理，向下派生/搜寻具体的支撑内容。
+                    </div>
+                </div>
+
+                <button class="btn-trigger interactive-btn" id="btn-toggle-couplet">
+                    切换探索视角 (Steer Couplet Mode)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btn = document.getElementById('btn-toggle-couplet');
+        const boxUp = document.getElementById('box-up');
+        const boxDown = document.getElementById('box-down');
+        
+        let mode = 'up';
+        
+        btn.addEventListener('click', () => {
+            if (mode === 'up') {
+                boxUp.classList.remove('couplet-active');
+                boxDown.classList.add('couplet-active');
+                boxDown.querySelector('.couplet-title').style.color = 'var(--accent-gold)';
+                boxDown.querySelector('.couplet-text').style.color = 'var(--accent-gold)';
+                boxDown.querySelector('.couplet-text').style.textShadow = '0 0 10px rgba(255, 170, 0, 0.4)';
+                boxDown.querySelector('.couplet-text').style.borderColor = 'var(--accent-gold)';
+                boxDown.querySelector('.couplet-text').style.background = 'rgba(255, 170, 0, 0.05)';
+                
+                boxUp.querySelector('.couplet-title').style.color = '';
+                boxUp.querySelector('.couplet-text').style.color = 'var(--text-secondary)';
+                boxUp.querySelector('.couplet-text').style.textShadow = '';
+                boxUp.querySelector('.couplet-text').style.borderColor = '';
+                boxUp.querySelector('.couplet-text').style.background = '';
+                
+                mode = 'down';
+            } else {
+                boxDown.classList.remove('couplet-active');
+                boxUp.classList.add('couplet-active');
+                boxUp.querySelector('.couplet-title').style.color = 'var(--accent-cyan)';
+                boxUp.querySelector('.couplet-text').style.color = 'var(--accent-cyan)';
+                boxUp.querySelector('.couplet-text').style.textShadow = '0 0 10px rgba(0, 240, 255, 0.4)';
+                boxUp.querySelector('.couplet-text').style.borderColor = 'var(--accent-cyan)';
+                boxUp.querySelector('.couplet-text').style.background = 'rgba(0, 240, 255, 0.05)';
+                
+                boxDown.querySelector('.couplet-title').style.color = '';
+                boxDown.querySelector('.couplet-text').style.color = 'var(--text-secondary)';
+                boxDown.querySelector('.couplet-text').style.textShadow = '';
+                boxDown.querySelector('.couplet-text').style.borderColor = '';
+                boxDown.querySelector('.couplet-text').style.background = '';
+                
+                mode = 'up';
+            }
+        });
+    </script>
+</body>
+</html>

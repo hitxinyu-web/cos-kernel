@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        .slide { align-items: center; justify-content: center; text-align: center; }
+        
+        .vision-bridge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px auto;
+            width: 100%;
+            max-width: 920px;
+            flex-wrap: nowrap;
+            padding: 10px 0;
+        }
+
+        .node {
+            width: 145px;
+            height: 145px;
+            border-radius: 20px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            
+            /* 修复点 1: 避免全局 transition 影响 GSAP，并确保 hover 过渡平滑 */
+            transition: background 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            
+            /* 修复点 2: 强制硬件加速，修复 WebKit/Safari 下的渲染丢失 Bug */
+            transform: translateZ(0);
+            will-change: transform, opacity;
+        }
+
+        .node:hover {
+            transform: translateY(-10px) scale(1.05);
+        }
+        .node.node-midwifery:hover {
+            border-color: #ffaa00;
+            background: rgba(255,170,0,0.12);
+            box-shadow: 0 15px 40px rgba(255,170,0,0.25), 0 0 15px rgba(255,0,127,0.15);
+        }
+        .node.node-vision:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0,240,255,0.15);
+            box-shadow: 0 15px 40px rgba(0,240,255,0.3);
+        }
+        .node.node-artifact:hover {
+            border-color: var(--accent-green);
+            background: rgba(0,255,170,0.15);
+            box-shadow: 0 15px 40px rgba(0,255,170,0.3);
+        }
+
+        .node-icon {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 12px rgba(255,255,255,0.4));
+            /* 强制子元素独立渲染，防止内容消失 */
+            transform: translateZ(0); 
+        }
+
+        .node-label {
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            font-size: 1rem;
+            white-space: nowrap;
+            /* 强制子元素独立渲染 */
+            transform: translateZ(0);
+        }
+
+        .bridge-line {
+            height: 3px;
+            width: 50px;
+            flex-shrink: 0;
+            position: relative;
+            transform-origin: left center;
+        }
+
+        .bridge-line-1 {
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));
+            box-shadow: 0 0 15px rgba(255,0,127,0.4);
+        }
+
+        .bridge-line-2 {
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-green));
+            box-shadow: 0 0 15px rgba(0,255,170,0.4);
+        }
+
+        .bridge-line::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .bridge-line-1::after {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan);
+        }
+
+        .bridge-line-2::after {
+            background: var(--accent-green);
+            box-shadow: 0 0 10px var(--accent-green);
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 900px) {
+            .vision-bridge { gap: 15px; }
+            .node { width: 118px; height: 118px; }
+            .node-icon { font-size: 2.2rem; }
+            .bridge-line { width: 38px; }
+        }
+
+        @media (max-width: 600px) {
+            .vision-bridge { flex-wrap: wrap; justify-content: center; }
+            .bridge-line { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <span class="section-tag">07. EVOLUTIONARY LOCUS</span>
+        <h1><span class="gradient-midwifery">认知助产术</span>与<br><span class="gradient-vision">视觉超通路</span></h1>
+        <p class="subtitle" style="max-width: 800px; margin-top: 20px;">
+            抛弃"单车道"的文本回答。通过交互式神经工件（Neural Artifacts）重塑团队协作与模型交互的信息密度。
+        </p>
+
+        <div class="vision-bridge">
+            <div class="node node-midwifery">
+                <div class="node-icon">🧠</div>
+                <div class="node-label">认知助产术</div>
+            </div>
+            <div class="bridge-line bridge-line-1"></div>
+            <div class="node node-vision">
+                <div class="node-icon">⚡</div>
+                <div class="node-label">视觉超通路</div>
+            </div>
+            <div class="bridge-line bridge-line-2"></div>
+            <div class="node node-artifact">
+                <div class="node-icon">🧬</div>
+                <div class="node-label">神经工件</div>
+            </div>
+        </div>
+
+        <div class="glass-panel" style="max-width: 900px; padding: 30px; margin-top: 20px; border-bottom: 3px solid var(--accent-cyan);">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; text-align: left;">
+                <div>
+                    <h4 style="color: var(--accent-cyan); margin-bottom: 12px; font-family: 'Outfit';">协同重塑 (Collaboration)</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;">从"告知结果"转向"共同发现"。<span style="color: #fff; border-bottom: 2px solid var(--accent-cyan);">神经工件</span>让团队在同一个高带宽感官层面上进行 <span style="color: var(--accent-cyan); font-weight: bold; border-bottom: 1px solid rgba(0,240,255,0.3);">Socratic 对话</span>，消除知识传递中的熵增。</p>
+                </div>
+                <div>
+                    <h4 style="color: var(--accent-purple); margin-bottom: 12px; font-family: 'Outfit';">密度演进 (Density)</h4>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6;"><span style="color: var(--accent-purple); font-weight: bold;">视觉</span>不仅是呈现，更是<span style="color: #fff; border-bottom: 2px solid var(--accent-purple);">认知的脚手架</span>。它将抽象的 L3 综合知识具象化，建立起超越文本边界的直觉连接。</p>
+                </div>
+            </div>
+        </div>
+
+        <p style="margin-top: 40px; font-family: 'JetBrains Mono'; font-size: 0.85rem; color: var(--text-secondary); opacity: 0.6;">
+            [[HEURISTIC-TUTOR]] | [[VISION-SUPERHIGHWAY]] | [[NEURAL-ARTIFACTS]]
+        </p>
+    </div>
+
+    <script>
+        // 修复点 3: 使用 fromTo 明确初始和结束状态
+        // 并在动画结束后 clearProps: "transform"，防止覆盖 CSS 的 :hover 动效
+        gsap.fromTo(".node", 
+            { opacity: 0, y: 30 }, 
+            { opacity: 1, y: 0, stagger: 0.2, duration: 0.8, ease: "power2.out", clearProps: "transform" }
+        );
+        
+        gsap.fromTo(".bridge-line", 
+            { scaleX: 0 }, 
+            { scaleX: 1, stagger: 0.2, duration: 1, delay: 0.5 }
+        );
+    </script>
+</body>
+</html>

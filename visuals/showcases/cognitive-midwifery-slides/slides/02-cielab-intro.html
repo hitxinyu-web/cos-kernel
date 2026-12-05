@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { align-items: flex-start; }
+        .axis-card {
+            display: flex; align-items: flex-start; gap: 20px;
+        }
+        .axis-badge {
+            min-width: 60px; height: 60px; border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-weight: bold; font-size: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+        .axis-label { font-size: 1.15rem; color: #fff; font-weight: 600; }
+        .axis-desc { color: var(--text-secondary); font-size: 0.95rem; margin-top: 5px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .a1 { animation: fadeUp 0.5s ease forwards; }
+        .a2 { animation: fadeUp 0.5s ease 0.15s forwards; opacity: 0; }
+        .a3 { animation: fadeUp 0.5s ease 0.3s forwards; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <span class="section-tag">02. THEORETICAL FOUNDATION</span>
+        <h2>什么是 <span class="gradient-text">CIELAB</span> 色彩空间？</h2>
+        <p class="subtitle">
+            在进行更深度的交互体验前，我们需要先明确本次系统所承载的领域知识底座。CIELAB 是目前最贴近人类神经感知的色彩度量衡。
+        </p>
+
+        <div class="comparison-grid a1" style="grid-template-columns: 1fr 1.2fr; max-width: 1100px;">
+            <div class="glass-panel" style="display: flex; flex-direction: column; justify-content: center; gap: 30px;">
+                <div>
+                    <h3 style="color: var(--accent-pink); font-family: 'Outfit'; letter-spacing: 1px;">RGB 的"非均匀性灾难"</h3>
+                    <p style="color: var(--text-secondary); font-size: 1.05rem;">
+                        RGB 是为发光硬件（屏幕）而设计的物理模型。在 RGB 坐标系中，两点之间数学上相等的距离，在人眼看来其色彩变化可能天差地别，极度缺乏"感知均匀性"。
+                    </p>
+                </div>
+                <div>
+                    <h3 style="color: var(--accent-cyan); font-family: 'Outfit'; letter-spacing: 1px;">CIELAB 的感知均匀性</h3>
+                    <p style="color: var(--text-secondary); font-size: 1.05rem;">
+                        由国际照明委员会(CIE)确立。它的核心成就是：<strong style="color: #fff;">数学模型中的 1 个单位距离 (ΔE=1)，在任何色域位置，都刚好等于人眼能分辨的最小色彩差异。</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="glass-panel a2" style="background: rgba(0,0,0,0.4); display: flex; flex-direction: column; gap: 25px; justify-content: center;">
+                <div class="axis-card">
+                    <div class="axis-badge" style="background: #fff; color: #000;">L*</div>
+                    <div>
+                        <div class="axis-label">明度 (Lightness)</div>
+                        <div class="axis-desc">从 0 (绝对黑) 到 100 (绝对白)。亮度被完全剥离出来，独立于颜色信息存在。</div>
+                    </div>
+                </div>
+                <div class="axis-card">
+                    <div class="axis-badge" style="background: linear-gradient(135deg, #00cc44, #ff3333); color: #fff;">a*</div>
+                    <div>
+                        <div class="axis-label">红绿对抗轴 (Red-Green)</div>
+                        <div class="axis-desc">模拟视觉神经的"对立过程"。人类大脑无法同时想象"偏红的绿色"，因两者在底层神经通道中是绝对互斥的。</div>
+                    </div>
+                </div>
+                <div class="axis-card">
+                    <div class="axis-badge" style="background: linear-gradient(135deg, #3366ff, #ffcc00); color: #fff;">b*</div>
+                    <div>
+                        <div class="axis-label">黄蓝对抗轴 (Yellow-Blue)</div>
+                        <div class="axis-desc">当 a* 和 b* 的对抗都达到 0 的平衡态时，颜色失去彩色感，完全退化为中性灰。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

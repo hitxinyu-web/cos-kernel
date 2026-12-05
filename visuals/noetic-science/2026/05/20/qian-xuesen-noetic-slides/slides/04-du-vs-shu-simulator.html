@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { padding-right: 5%; }
+        .sandbox-container {
+            display: flex; flex-direction: column; gap: 20px; width: 100%;
+        }
+        .yield-display-box {
+            display: flex; justify-content: space-between; gap: 20px;
+        }
+        .metric-card {
+            flex: 1; padding: 20px; border-radius: 12px; background: rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color); text-align: center;
+        }
+        .metric-title { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 5px; text-transform: uppercase; }
+        .metric-value { font-size: 2.2rem; font-weight: 900; font-family: 'JetBrains Mono', monospace; }
+        .chart-area {
+            height: 250px; width: 100%; background: rgba(255,255,255,0.01);
+            border: 1px solid var(--border-color); border-radius: 16px; position: relative;
+            padding: 10px; overflow: hidden;
+        }
+        .status-alert {
+            padding: 12px; border-radius: 8px; font-size: 0.85rem; text-align: center;
+            font-weight: bold; transition: all 0.3s;
+        }
+        .alert-safe { background: rgba(0, 255, 102, 0.05); border: 1px solid rgba(0, 255, 102, 0.2); color: var(--accent-emerald); }
+        .alert-warn { background: rgba(255, 170, 0, 0.08); border: 1px solid rgba(255, 170, 0, 0.3); color: var(--accent-gold); }
+        .alert-danger { background: rgba(255, 0, 127, 0.08); border: 1px solid rgba(255, 0, 127, 0.3); color: var(--accent-pink); }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="slide">
+        <div class="grid-2">
+            <div class="anim-1">
+                <span class="section-tag">04. Yield Sandbox</span>
+                <h2>度与数沙盘 <span class="grad-logic">Measure vs. Logic</span></h2>
+                <p class="subtitle" style="margin-bottom: 25px;">
+                    李泽厚指出，中国实用理性强调“度”（现实边界条件的契合），西方思辨理性偏向“数”（逻辑可能性）。
+                </p>
+
+                <div class="glass-panel" style="margin-bottom: 15px; font-size: 0.9rem;">
+                    <h3 class="text-gold">🌾 著名的“粮食亩产推演”冲突</h3>
+                    <p class="desc-text" style="margin-bottom: 10px;">
+                        在纯物理理论（<strong>数</strong>）上，根据叶绿素对阳光能量的极限吸收率（如光能利用率1%至5%），亩产几万斤在逻辑上完全说得通。
+                    </p>
+                    <p class="desc-text">
+                        然而在现实（<strong>度</strong>）中，水分、土壤肥力、种子生理限制以及CO2供给是绝对的瓶颈。如果计算偏离了“度”，逻辑推演就会彻底失真。
+                    </p>
+                </div>
+
+                <div class="glass-panel">
+                    <h3 class="text-cyan">🛠️ 交互式参数调控 (Steering)</h3>
+                    
+                    <div class="slider-group">
+                        <label><span>光能利用率上限 (数 - 理论计算)</span> <span id="val-shu" class="mono text-cyan">2.0%</span></label>
+                        <input type="range" id="slider-shu" min="0.1" max="10.0" value="2.0" step="0.1">
+                    </div>
+
+                    <div class="slider-group" style="margin-bottom: 10px;">
+                        <label><span>土壤与环境限制 (度 - 现实阻尼)</span> <span id="val-du" class="mono text-gold">1000 斤</span></label>
+                        <input type="range" id="slider-du" min="500" max="4000" value="1200" step="50">
+                    </div>
+                </div>
+            </div>
+
+            <div class="anim-2" style="display: flex; flex-direction: column; justify-content: center;">
+                <div class="sandbox-container">
+                    <div class="yield-display-box">
+                        <div class="metric-card" style="border-color: rgba(0, 240, 255, 0.25);">
+                            <div class="metric-title">逻辑推算亩产 (数上限)</div>
+                            <div class="metric-value text-cyan" id="disp-shu">1600 斤</div>
+                        </div>
+                        <div class="metric-card" style="border-color: rgba(255, 170, 0, 0.25);">
+                            <div class="metric-title">现实真实产量 (度上限)</div>
+                            <div class="metric-value text-gold" id="disp-actual">1200 斤</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-area" id="chart-box">
+                        <!-- Bar chart elements represented directly in CSS/HTML -->
+                        <div style="display: flex; align-items: flex-end; height: 180px; justify-content: space-around; padding-top: 20px;">
+                            <div style="text-align: center; width: 35%;">
+                                <div id="bar-shu" style="background: linear-gradient(180deg, var(--accent-cyan), rgba(0, 240, 255, 0.1)); width: 100%; border-radius: 8px 8px 0 0; transition: height 0.4s ease; min-height: 5px;"></div>
+                                <span class="mono" style="font-size: 0.75rem; margin-top: 8px; display: block; color: var(--accent-cyan);">数 (纯逻辑推导)</span>
+                            </div>
+                            <div style="text-align: center; width: 35%;">
+                                <div id="bar-actual" style="background: linear-gradient(180deg, var(--accent-gold), rgba(255, 170, 0, 0.1)); width: 100%; border-radius: 8px 8px 0 0; transition: height 0.4s ease; min-height: 5px;"></div>
+                                <span class="mono" style="font-size: 0.75rem; margin-top: 8px; display: block; color: var(--accent-gold);">度 (考虑环境物理限制)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-alert alert-safe" id="status-alert-box">
+                        ✅ 度数契合：逻辑估算在环境边界内，预测符合常识。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sliderShu = document.getElementById('slider-shu');
+        const sliderDu = document.getElementById('slider-du');
+        const valShu = document.getElementById('val-shu');
+        const valDu = document.getElementById('val-du');
+        
+        const dispShu = document.getElementById('disp-shu');
+        const dispActual = document.getElementById('disp-actual');
+        
+        const barShu = document.getElementById('bar-shu');
+        const barActual = document.getElementById('bar-actual');
+        const alertBox = document.getElementById('status-alert-box');
+
+        function updateSandbox() {
+            const pct = parseFloat(sliderShu.value);
+            const duLimit = parseInt(sliderDu.value);
+            
+            valShu.textContent = pct.toFixed(1) + '%';
+            valDu.textContent = duLimit + ' 斤';
+
+            // Theoretical yield = light energy efficiency * 800 (constant)
+            const theoreticalYield = Math.round(pct * 800);
+            dispShu.textContent = theoreticalYield + ' 斤';
+            
+            // Actual yield = Min(theoretical yield, du limit)
+            const actualYield = Math.min(theoreticalYield, duLimit);
+            dispActual.textContent = actualYield + ' 斤';
+
+            // Set height percentages (relative to max possible height of 4000)
+            const heightShu = (theoreticalYield / 4000) * 100;
+            const heightActual = (actualYield / 4000) * 100;
+            
+            barShu.style.height = Math.min(100, heightShu) + '%';
+            barActual.style.height = Math.min(100, heightActual) + '%';
+
+            // Update Alert Box based on ratio
+            const ratio = theoreticalYield / duLimit;
+            if (ratio <= 1.0) {
+                alertBox.className = "status-alert alert-safe";
+                alertBox.textContent = "✅ 度数契合：逻辑估算在现实环境承载力内，预测切合实际。";
+            } else if (ratio < 2.0) {
+                alertBox.className = "status-alert alert-warn";
+                alertBox.textContent = `⚠️ 轻微越界 (数=${theoreticalYield} vs 度=${duLimit})：逻辑推导超越土壤物理极限，发生产量天花板截断！`;
+            } else {
+                alertBox.className = "status-alert alert-danger";
+                alertBox.textContent = `🚨 逻辑虚脱警告！逻辑推导比真实承载力高出 ${(ratio * 100 - 100).toFixed(0)}%！推算谬误，偏离了现实的“度”！`;
+            }
+        }
+
+        sliderShu.addEventListener('input', updateSandbox);
+        sliderDu.addEventListener('input', updateSandbox);
+
+        // Init
+        updateSandbox();
+    </script>
+</body>
+</html>

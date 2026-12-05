@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-05 15:38:45",
+  "vault": "cos-kernel",
+  "vault_tier": "OS",
+  "drive_public_root": "COS-RAW/COS-OS-PUBLIC",
+  "drive_private_root": "COS-RAW/COS-OS-PRIVATE",
+  "counts": {
+    "public_open": 6,
+    "private_personal": 0,
+    "local_only": 0
+  },
+  "files": [
+    {
+      "path": "raw/axioms/2026/04/20/dream-cycle-specification.md",
+      "bytes": 1075,
+      "sha256": "b6757fa4c98cacd3676774e2a79364a84abdf69bb6cb645e86f5d477a4a3b5c7",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dream-cycle-specification.md"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/dual-replay-principle.md",
+      "bytes": 1353,
+      "sha256": "ec3179ff828784411c6b5b1a3a1e076c1baf4d35c5bed0dcb20a23870d11c4a4",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dual-replay-principle.md"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/guided-discovery-state-machine.md",
+      "bytes": 1835,
+      "sha256": "a3eefda7a2ae7b29053792bf5bd7b2cf3964a2465219d6a1ceea0d331ec5f964",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/guided-discovery-state-machine.md"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/heuristic-tutor-logic-core.md",
+      "bytes": 1877,
+      "sha256": "cfe98342945ba5164b22b19cea4ec203d8c19857418c4261b17500a185a4c3a8",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/heuristic-tutor-logic-core.md"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/interleaved-interaction-policy.md",
+      "bytes": 2550,
+      "sha256": "294046a025a4fe58cca42cd4c94a8595f2dc2de58d5f5e539f52e7d50ac61327",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/interleaved-interaction-policy.md"
+    },
+    {
+      "path": "raw/axioms/2026/11/22/gemini-constitution-v1-archive.md",
+      "bytes": 24037,
+      "sha256": "3ce7b706a705899994d988b4c3327065bb2bf6e8580713f5dc06cd4c8f706b0b",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/gemini-constitution-v1-archive.md"
+    }
+  ]
+}

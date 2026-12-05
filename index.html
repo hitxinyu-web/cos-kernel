@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Universe Cognitive OS (cos-kernel) — Carbon-Silicon Co-Adaptive Wiki</title>
+  <style>
+    :root {
+      --paper: #f7f4ee;
+      --surface: #fffdf9;
+      --surface-alt: #f1ece2;
+      --ink: #1f2428;
+      --muted: #5a626a;
+      --border: #e4ddd0;
+      --accent: #2f5d62;
+      --accent-soft: #e6f0ef;
+      --warm: #9a5b32;
+      --warm-soft: #f6ebe3;
+      --carbon: #3c6e47;
+      --carbon-soft: #e9f3eb;
+      --silicon: #4a558f;
+      --silicon-soft: #eceef9;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: radial-gradient(circle at 12% 8%, #efe9dc 0%, var(--paper) 45%, #f4efe6 100%);
+      color: var(--ink);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 44px 24px 72px; }
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px 36px 38px;
+      box-shadow: 0 10px 30px rgba(31, 36, 40, 0.04);
+      margin-bottom: 36px;
+    }
+    .header-top {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      color: var(--accent); background: var(--accent-soft);
+      padding: 5px 12px; border-radius: 999px;
+    }
+    .lang-switch {
+      display: inline-flex; align-items: center;
+      background: var(--paper); border: 1px solid var(--border);
+      border-radius: 999px; padding: 3px; gap: 2px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      cursor: pointer; transition: background .15s ease, color .15s ease;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active { background: var(--accent); color: #fff; }
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .lead { font-size: 16px; color: var(--muted); max-width: 820px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      text-decoration: none; transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 18px rgba(47, 93, 98, 0.22); }
+    .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
+      padding-top: 20px; border-top: 1px solid var(--border);
+    }
+    .stat { background: var(--paper); border-radius: 10px; padding: 12px 14px; }
+    .stat strong { display: block; font-size: 22px; color: var(--accent); line-height: 1.2; }
+    .stat span { font-size: 12px; color: var(--muted); }
+    h2 { font-size: 21px; margin: 40px 0 10px; display: flex; align-items: center; gap: 10px; }
+    .section-desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; max-width: 860px; }
+
+    /* Triadic Ontology 3-Pole × 5-Pillar Grid */
+    .triad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+    .pole-box {
+      background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent);
+      border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .pole-box.pole-carbon { border-top-color: var(--carbon); }
+    .pole-box.pole-coadapt { border-top-color: var(--accent); }
+    .pole-box.pole-silicon { border-top-color: var(--silicon); }
+    .pole-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .pole-head h3 { font-size: 16.5px; }
+    .pole-tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .pole-carbon .pole-tag { background: var(--carbon-soft); color: var(--carbon); }
+    .pole-coadapt .pole-tag { background: var(--accent-soft); color: var(--accent); }
+    .pole-silicon .pole-tag { background: var(--silicon-soft); color: var(--silicon); }
+    .sub-pillar {
+      background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px;
+    }
+    .sub-pillar h4 { font-size: 14px; margin-bottom: 7px; color: var(--ink); }
+    .sub-pillar ul { list-style: none; font-size: 13px; }
+    .sub-pillar li { margin: 5px 0; }
+    .sub-pillar a { color: var(--accent); text-decoration: none; }
+    .sub-pillar a:hover { text-decoration: underline; }
+
+    /* Four-Layer Ecosystem Infrastructure */
+    .eco-flow {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 18px;
+    }
+    .eco-layer {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; position: relative;
+    }
+    .eco-layer.layer-drive { border-color: #b7cde4; background: linear-gradient(135deg, #fffdf9 0%, #f1f6fb 100%); }
+    .eco-layer .layer-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--warm);
+      background: var(--warm-soft); display: inline-block; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .eco-layer h4 { font-size: 15px; margin-bottom: 6px; }
+    .eco-layer p { font-size: 12.8px; color: var(--muted); }
+    .eco-layer code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: var(--surface-alt); padding: 1px 5px; border-radius: 4px; }
+
+    .vault-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .vault-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px;
+    }
+    .vault-card h4 { font-size: 15.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vault-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .vault-meta { font-size: 12px; color: var(--muted); display: grid; gap: 4px; }
+    .vault-meta code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; background: var(--paper); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+
+    .eco-nb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .eco-nb-card {
+      background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .eco-nb-card.axis-carbon { border-left-color: var(--carbon); }
+    .eco-nb-card.axis-coadapt { border-left-color: var(--accent); }
+    .eco-nb-card.axis-silicon { border-left-color: var(--silicon); }
+    .axis-pill {
+      align-self: flex-start; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .axis-carbon .axis-pill { background: var(--carbon-soft); color: var(--carbon); }
+    .axis-silicon .axis-pill { background: var(--silicon-soft); color: var(--silicon); }
+    .eco-nb-card h4 { font-size: 15.5px; }
+    .eco-nb-card p { font-size: 12.8px; color: var(--muted); flex: 1; }
+    .drive-paths {
+      background: var(--paper); border-radius: 8px; padding: 8px 10px; font-size: 11.5px;
+      display: grid; gap: 5px; overflow-x: auto;
+    }
+    .drive-paths code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); }
+    .acl-pub, .acl-priv {
+      display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 4px; margin-right: 4px;
+    }
+    .acl-pub { background: var(--carbon-soft); color: var(--carbon); }
+    .acl-priv { background: var(--warm-soft); color: var(--warm); }
+    .eco-nb-foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+    .mini-badge { font-size: 11.5px; color: var(--muted); }
+    .mini-link { font-size: 12px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .mini-link:hover { text-decoration: underline; }
+
+    /* Neural Artifacts Visual Gallery */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; text-decoration: none; color: inherit;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 12px 26px rgba(31, 36, 40, 0.07); }
+    .card-featured {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #fffdf9 0%, #eef5f4 100%);
+      border-color: #b9d1cf;
+    }
+    .pill {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.05em;
+      color: var(--warm); background: var(--warm-soft); padding: 3px 9px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .card-featured .pill { color: var(--accent); background: var(--accent-soft); }
+    .card h3 { font-size: 17px; margin-bottom: 8px; line-height: 1.35; }
+    .card p { font-size: 13.5px; color: var(--muted); flex: 1; margin-bottom: 14px; }
+    .cta { font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <div class="eyebrow" data-zh="🧬 cos-kernel v2.1 · 纯标准库零依赖 · GitHub Pages 门户" data-en="🧬 cos-kernel v2.1 · Zero-Dependency Kernel · GitHub Pages Portal">🧬 cos-kernel v2.1 · 纯标准库零依赖 · GitHub Pages 门户</div>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+        </div>
+      </div>
+      <h1>Heart Universe Cognitive OS</h1>
+      <p class="lead" data-zh-html="以 <strong>碳基（认知心理×神经科学）× 硅碳协同（钱学森思维科学×编译型 LLM-Wiki）× 硅基（Agent 架构）</strong> 为三极内核，联动 <strong>Local ⇄ Google Drive (<code>COS-RAW</code>) ⇄ GitHub (<code>cos-*</code>) ⇄ NotebookLM (<code>COS:*</code>)</strong> 四层数据主权底座，零外部向量依赖、开箱驱动多个公开与私有知识卷。" data-en-html="A <strong>Carbon-Silicon Co-Adaptive Cognitive OS Kernel (<code>cos-kernel</code>)</strong> built on three poles — <strong>Carbon</strong> (Cognitive Psych &amp; Neuroscience), <strong>Co-Adaptive</strong> (Qian Xuesen Noetic Science &amp; Compiled LLM-Wiki), and <strong>Silicon</strong> (Agent Architecture) — spanning a four-layer sovereign stack: <strong>Local ⇄ Google Drive (<code>COS-RAW</code>) ⇄ GitHub (<code>cos-*</code>) ⇄ NotebookLM (<code>COS:*</code>)</strong>.">
+        以 <strong>碳基（认知心理×神经科学）× 硅碳协同（钱学森思维科学×编译型 LLM-Wiki）× 硅基（Agent 架构）</strong> 为三极内核，联动 <strong>Local ⇄ Google Drive (<code>COS-RAW</code>) ⇄ GitHub (<code>cos-*</code>) ⇄ NotebookLM (<code>COS:*</code>)</strong> 四层数据主权底座，零外部向量依赖、开箱驱动多个公开与私有知识卷。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="wiki.html?doc=wiki/index.md" data-zh="📖 在线阅读 Wiki 知识库" data-en="📖 Read Wiki Online">📖 在线阅读 Wiki 知识库</a>
+        <a class="btn btn-secondary" href="visuals/ingest-auditor/index.html" data-zh="🌌 交互式拓扑审计舱" data-en="🌌 Interactive Topology Explorer">🌌 交互式拓扑审计舱</a>
+        <a class="btn btn-secondary" href="visuals/noetic-science/2026/12/05/cognitive-os-neuroscience-learning-lab.html" data-zh="🧠 认知神经科学实验室" data-en="🧠 Cognitive Neuroscience Lab">🧠 认知神经科学实验室</a>
+        <a class="btn btn-secondary" href="https://github.com/hitxinyu-web/cos-kernel" target="_blank" rel="noopener" data-zh="📦 GitHub cos-kernel ↗" data-en="📦 GitHub cos-kernel ↗">📦 GitHub cos-kernel ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>21</strong><span data-zh="L3 跨源综合综述" data-en="L3 Cross-Source Syntheses">L3 跨源综合综述</span></div>
+        <div class="stat"><strong>58</strong><span data-zh="L2 学术原典摘要" data-en="L2 Primary Source Summaries">L2 学术原典摘要</span></div>
+        <div class="stat"><strong>151</strong><span data-zh="L1 原子概念节点" data-en="L1 Atomic Concept Nodes">L1 原子概念节点</span></div>
+        <div class="stat"><strong>51</strong><span data-zh="人物与项目实体" data-en="People & Project Entities">人物与项目实体</span></div>
+        <div class="stat"><strong>7</strong><span data-zh="内置 Agent 认知技能" data-en="Bundled Cognitive Skills">内置 Agent 认知技能</span></div>
+        <div class="stat"><strong>5</strong><span data-zh="COS:OS 三极原典分区" data-en="COS:OS Triadic Partitions">COS:OS 三极原典分区</span></div>
+      </div>
+    </header>
+
+    <h2 data-zh="🧬 三极五柱知识矩阵 · 站内实时双语阅读" data-en="🧬 Triadic Ontology (3 Poles × 5 Pillars) · Live Bilingual Reader">🧬 三极五柱知识矩阵 · 站内实时双语阅读</h2>
+    <p class="section-desc" data-zh="核心入口与主线 L3 综述支持站内实时中英双语切换，底层 L1/L2 忠实保留原典语种精度（无需维护全库双份副本）。" data-en="Core entry docs and L3 syntheses support live in-site ZH ⇄ EN switching, while L1/L2 notes stay source-faithful to their original papers.">
+      核心入口与主线 L3 综述支持站内实时中英双语切换，底层 L1/L2 忠实保留原典语种精度（无需维护全库双份副本）。
+    </p>
+    <div class="triad-grid">
+      <div class="pole-box pole-carbon">
+        <div class="pole-head">
+          <h3 data-zh="🌿 碳基方向 · 人类认知底座" data-en="🌿 Carbon Pole · Human Cognition">🌿 碳基方向 · 人类认知底座</h3>
+          <span class="pole-tag" data-zh="2 柱" data-en="2 Pillars">2 柱</span>
+        </div>
+        <div class="sub-pillar">
+          <h4 data-zh="01 · 认知心理学与启发式教学" data-en="01 · Cognitive Psychology &amp; Pedagogy">01 · 认知心理学与启发式教学</h4>
+          <ul>
+            <li><a href="wiki.html?doc=wiki/syntheses/noetic-science/heuristic-tutor-architecture.md" data-zh="启发式导师架构（Aporia → Anamnesis）" data-en="Heuristic Tutor Architecture (Aporia → Anamnesis)">启发式导师架构（Aporia → Anamnesis）</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/noetic-science/dynamic-cognitive-scaffolding.md" data-zh="动态认知支架与负荷调节" data-en="Dynamic Cognitive Scaffolding &amp; Load">动态认知支架与负荷调节</a></li>
+            <li><a href="wiki.html?doc=wiki/summaries/noetic-science/miller-1956-the-magical-number-seven-plus-or-minus-two.md" data-zh="Miller 1956 工作记忆容量原典" data-en="Miller (1956) Magical Number 7±2">Miller 1956 工作记忆容量原典</a></li>
+          </ul>
+        </div>
+        <div class="sub-pillar">
+          <h4 data-zh="02 · 认知神经科学与 CLS 记忆" data-en="02 · Cognitive Neuroscience &amp; CLS">02 · 认知神经科学与 CLS 记忆</h4>
+          <ul>
+            <li><a href="wiki.html?doc=wiki/syntheses/noetic-science/cognitive-psychology-neuroscience-os-mapping.md" data-zh="认知心理 × 神经科学 × OS 架构映射" data-en="Cognitive Psych × Neuroscience × OS Mapping">认知心理 × 神经科学 × OS 架构映射</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md" data-zh="CLS 海马体 × 新皮质双记忆映射" data-en="CLS Hippocampal-Neocortical Mapping">CLS 海马体 × 新皮质双记忆映射</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/noetic-science/neural-interface-as-hippocampal-adapter.md" data-zh="神经接口作为海马体适配器" data-en="Neural Interface as Hippocampal Adapter">神经接口作为海马体适配器</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pole-box pole-coadapt">
+        <div class="pole-head">
+          <h3 data-zh="🤝 硅碳协同 · 人机耦合界面" data-en="🤝 Co-Adaptive Pole · Human-AI Coupling">🤝 硅碳协同 · 人机耦合界面</h3>
+          <span class="pole-tag" data-zh="2 柱" data-en="2 Pillars">2 柱</span>
+        </div>
+        <div class="sub-pillar">
+          <h4 data-zh="03 · 钱学森思维与系统科学" data-en="03 · Qian Xuesen Noetic &amp; Systems Science">03 · 钱学森思维与系统科学</h4>
+          <ul>
+            <li><a href="wiki.html?doc=wiki/syntheses/system-science/qian-xuesen-noetic-wiki-synthesis.md" data-zh="钱学森 HWME 综合集成综述" data-en="Qian Xuesen HWME Metasynthesis">钱学森 HWME 综合集成综述</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/philosophy-epistemology/2026-05-17-human-agent-co-adaptive-noetic-engineering.md" data-zh="碳硅协同大成突触工程规范" data-en="Human-Agent Co-Adaptive Engineering">碳硅协同大成突触工程规范</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/philosophy-epistemology/carbon-silicon-shared-neocortex.md" data-zh="碳硅共享新皮质" data-en="Carbon-Silicon Shared Neocortex">碳硅共享新皮质</a></li>
+          </ul>
+        </div>
+        <div class="sub-pillar">
+          <h4 data-zh="04 · 编译型 LLM-Wiki 与外部海马体" data-en="04 · Compiled LLM-Wiki &amp; Schema">04 · 编译型 LLM-Wiki 与外部海马体</h4>
+          <ul>
+            <li><a href="wiki.html?doc=wiki/syntheses/behavioral-science/compiled-wiki-tri-pole-architecture-synthesis.md" data-zh="编译型 LLM-Wiki 三极架构深度碰撞" data-en="Compiled LLM-Wiki Tri-Pole Synthesis">编译型 LLM-Wiki 三极架构深度碰撞</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/behavioral-science/anthropic-vs-heart-universe-wiki-synthesis.md" data-zh="Anthropic vs Heart Universe 碰撞" data-en="Anthropic vs. Heart Universe Collision">Anthropic vs Heart Universe 碰撞</a></li>
+            <li><a href="wiki.html?doc=GEMINI.md" data-zh="Cognitive OS 宪法图式 (GEMINI.md v2.1)" data-en="Cognitive OS Constitution (GEMINI.md v2.1)">Cognitive OS 宪法图式 (GEMINI.md v2.1)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pole-box pole-silicon">
+        <div class="pole-head">
+          <h3 data-zh="⚡ 硅基方向 · 智能体架构内核" data-en="⚡ Silicon Pole · Agent Architecture">⚡ 硅基方向 · 智能体架构内核</h3>
+          <span class="pole-tag" data-zh="1 柱" data-en="1 Pillar">1 柱</span>
+        </div>
+        <div class="sub-pillar">
+          <h4 data-zh="05 · Agent 架构与上下文工程" data-en="05 · Agent Architecture &amp; Context Engineering">05 · Agent 架构与上下文工程</h4>
+          <ul>
+            <li><a href="wiki.html?doc=wiki/syntheses/behavioral-science/agent-fundamentals-training.md" data-zh="Agent 基础不变原理（Token/Attention/Loop/Harness）" data-en="Agent Fundamentals &amp; Invariant Principles">Agent 基础不变原理（Token/Attention/Loop/Harness）</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/philosophy-epistemology/agent-lifelong-learning.md" data-zh="智能体终身学习综述" data-en="Agent Lifelong Learning Synthesis">智能体终身学习综述</a></li>
+            <li><a href="wiki.html?doc=wiki/summaries/behavioral-science/effective-context-engineering-for-ai-agents.md" data-zh="AI Agent 有效上下文工程" data-en="Effective Context Engineering for AI Agents">AI Agent 有效上下文工程</a></li>
+            <li><a href="wiki.html?doc=wiki/summaries/behavioral-science/harness-design-long-running-apps.md" data-zh="长程应用 Agent Harness 设计" data-en="Harness Design for Long-Running Apps">长程应用 Agent Harness 设计</a></li>
+          </ul>
+        </div>
+        <div class="sub-pillar">
+          <h4 data-zh="⚙️ 内核技能与公理原典" data-en="⚙️ Kernel Skills &amp; Core Axioms">⚙️ 内核技能与公理原典</h4>
+          <ul>
+            <li><a href="wiki.html?doc=raw/axioms/2026/04/20/dream-cycle-specification.md" data-zh="双引擎梦境重放公理原典 (raw/axioms/)" data-en="Dual-Engine Dream Cycle Axiom (raw/axioms/)">双引擎梦境重放公理原典 (raw/axioms/)</a></li>
+            <li><a href="wiki.html?doc=wiki/syntheses/system-science/future-ingestion-roadmap.md" data-zh="知识摄取战略路线图" data-en="Future Ingestion Strategic Roadmap">知识摄取战略路线图</a></li>
+            <li><a href="https://github.com/hitxinyu-web/cos-kernel/tree/main/.agents/skills" target="_blank" rel="noopener" data-zh="7 大内置认知技能 (.agents/skills/) ↗" data-en="7 Bundled Cognitive Skills (.agents/skills/) ↗">7 大内置认知技能 (.agents/skills/) ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2 data-zh="🏗️ 四层生态底座：Local ⇄ Google Drive ⇄ GitHub ⇄ NotebookLM" data-en="🏗️ Four-Layer Sovereign Ecosystem: Local ⇄ Google Drive ⇄ GitHub ⇄ NotebookLM">🏗️ 四层生态底座：Local ⇄ Google Drive ⇄ GitHub ⇄ NotebookLM</h2>
+    <p class="section-desc" data-zh="全栈统一 cos- / COS- / COS: 命名规矩：重型原件走 Google Drive 双向确权云备（反“只进不出”），轻量编译图谱走 GitHub 三仓，多模态推理与播客走 NotebookLM（经 notebooklm-mcp 同步），彻底摆脱本地向量库维护负担。" data-en="Unified cos-/COS-/COS: naming across every layer: heavy primary sources live in bidirectional Google Drive (COS-RAW) with PUBLIC/PRIVATE ACLs, lightweight compiled wikis live in 3 GitHub vaults, and NotebookLM acts as a disposable multimodal reasoning &amp; podcast cache via notebooklm-mcp.">
+      全栈统一 cos- / COS- / COS: 命名规矩：重型原件走 Google Drive 双向确权云备（反“只进不出”），轻量编译图谱走 GitHub 三仓，多模态推理与播客走 NotebookLM（经 notebooklm-mcp 同步），彻底摆脱本地向量库维护负担。
+    </p>
+
+    <div class="eco-flow">
+      <div class="eco-layer">
+        <span class="layer-num">LAYER 0 · LOCAL</span>
+        <h4 data-zh="💾 本机 raw/ 真值源" data-en="💾 Local raw/ Primary Disk">💾 本机 raw/ 真值源</h4>
+        <p data-zh="第一数据主权副本；密钥凭证 (.env/*.key) 永不离机，支持 cos.py raw-index --verify 哈希校验。" data-en="First sovereign copy; credentials (.env/*.key) never leave disk; verifiable via cos.py raw-index --verify.">第一数据主权副本；密钥凭证 (.env/*.key) 永不离机，支持 cos.py raw-index --verify 哈希校验。</p>
+      </div>
+      <div class="eco-layer layer-drive">
+        <span class="layer-num">LAYER 1 · GOOGLE DRIVE</span>
+        <h4 data-zh="☁️ Google Drive 原典对象底座" data-en="☁️ Google Drive (COS-RAW) Vault">☁️ Google Drive 原典对象底座</h4>
+        <p data-zh="统一根目录 COS-RAW/，按 PUBLIC（原创/CC/arXiv）与 PRIVATE（版权 PDF/低敏工作资料）双确权分流，原件 100% 双向可下载。" data-en="Unified COS-RAW/ root split into PUBLIC (open/CC/arXiv) and PRIVATE (copyrighted PDFs / private work) ACLs — 100% lossless bidirectional storage.">统一根目录 COS-RAW/，按 PUBLIC（原创/CC/arXiv）与 PRIVATE（版权 PDF/低敏工作资料）双确权分流，原件 100% 双向可下载。</p>
+      </div>
+      <div class="eco-layer">
+        <span class="layer-num">LAYER 2 · GITHUB</span>
+        <h4 data-zh="📦 GitHub cos-* 三仓分离" data-en="📦 GitHub cos-* 3-Repo Split">📦 GitHub cos-* 三仓分离</h4>
+        <p data-zh="只存轻量纯文本 wiki/、bin/cos.py 内核与 raw-manifest.json 账本；1 个开源内核驱动公开卷与私有卷。" data-en="Lightweight Markdown graphs, bin/cos.py kernel &amp; raw-manifest.json hashes; 1 open kernel drives public &amp; private vaults.">只存轻量纯文本 wiki/、bin/cos.py 内核与 raw-manifest.json 账本；1 个开源内核驱动公开卷与私有卷。</p>
+      </div>
+      <div class="eco-layer">
+        <span class="layer-num">LAYER 3 · NOTEBOOKLM</span>
+        <h4 data-zh="🎙️ NotebookLM 推理与播客层" data-en="🎙️ NotebookLM Compute Cache">🎙️ NotebookLM 推理与播客层</h4>
+        <p data-zh="经 notebooklm-mcp 单向同步 COS:* 笔记本（重型原件 + 1 份 COS-DIGEST 合集包），可随时清空重建。" data-en="Synced via notebooklm-mcp into COS:* notebooks (raw PDFs + 1 COS-DIGEST bundle), disposable &amp; rebuildable anytime.">经 notebooklm-mcp 单向同步 COS:* 笔记本（重型原件 + 1 份 COS-DIGEST 合集包），可随时清空重建。</p>
+      </div>
+    </div>
+
+    <div class="vault-row">
+      <div class="vault-card">
+        <h4>🧬 <code>cos-kernel</code> <span class="acl-pub">PUBLIC</span></h4>
+        <p data-zh="开源认知 OS 内核（宪法 + 7 Skills + bin/cos.py + Auditor v4.0 + 自举图谱），版本化驱动所有外部知识卷。" data-en="Open-source Cognitive OS kernel (Constitution + 7 Skills + bin/cos.py + Auditor v4.0 + self-hosting core) driving all external vaults.">开源认知 OS 内核（宪法 + 7 Skills + bin/cos.py + Auditor v4.0 + 自举图谱），版本化驱动所有外部知识卷。</p>
+        <div class="vault-meta">
+          <div>Drive: <code>COS-RAW/COS-OS-PUBLIC|PRIVATE/</code></div>
+          <div>NotebookLM: <code>COS:OS · 碳/协/硅 · &lt;主题&gt;</code></div>
+        </div>
+      </div>
+      <div class="vault-card">
+        <h4>🌿 <code>cos-public-wiki</code> <span class="acl-pub">PUBLIC</span></h4>
+        <p data-zh="个人公开知识卷（视觉色彩与视网膜神经科学、人文哲学等非工作领域），零脚本冗余，独立发布 GitHub Pages。" data-en="Personal public knowledge vault (color vision, retinal neuroscience, humanities), zero script bloat, independent GitHub Pages.">个人公开知识卷（视觉色彩与视网膜神经科学、人文哲学等非工作领域），零脚本冗余，独立发布 GitHub Pages。</p>
+        <div class="vault-meta">
+          <div>Drive: <code>COS-RAW/COS-PUB-PUBLIC|PRIVATE/</code></div>
+          <div>NotebookLM: <code>COS:PUB · &lt;主题&gt;</code> · <a class="mini-link" href="https://hitxinyu-web.github.io/cos-public-wiki/" target="_blank" rel="noopener">Pages ↗</a></div>
+        </div>
+      </div>
+      <div class="vault-card">
+        <h4>🔐 <code>cos-private-wiki</code> <span class="acl-priv">PRIVATE</span></h4>
+        <p data-zh="个人工作私有卷（安全芯片、地理空间工程、合规业务与团队实践），严禁任何 PUBLIC 外链，可单向引用公开卷。" data-en="Private work vault (security chips, geospatial engineering, compliance), strictly Owner-Only with zero public folders.">个人工作私有卷（安全芯片、地理空间工程、合规业务与团队实践），严禁任何 PUBLIC 外链，可单向引用公开卷。</p>
+        <div class="vault-meta">
+          <div>Drive: <code>COS-RAW/COS-PRIV-PRIVATE/</code> (Owner-Only)</div>
+          <div>NotebookLM: <code>COS:PRIV · &lt;主题&gt;</code> (Owner-Only)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eco-nb-grid">
+      
+        <div class="eco-nb-card axis-carbon">
+          <span class="axis-pill" data-zh="碳基方向 · Carbon" data-en="Carbon Pole · Human Cognition">碳基方向 · Carbon</span>
+          <h4 data-zh="COS:OS · 碳 · 认知心理学" data-en="COS:OS · Carbon · Cognitive Psychology">COS:OS · 碳 · 认知心理学</h4>
+          <p data-zh="工作记忆容量瓶颈、有限理性、认知负荷理论、可探索阐释与苏格拉底启发式导师" data-en="Working memory limits, bounded rationality, cognitive load theory, explorable explanations &amp; Socratic tutoring">工作记忆容量瓶颈、有限理性、认知负荷理论、可探索阐释与苏格拉底启发式导师</p>
+          <div class="drive-paths">
+            <div><span class="acl-pub">PUBLIC</span> <code>COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology</code></div>
+            <div><span class="acl-priv">PRIVATE</span> <code>COS-RAW/COS-OS-PRIVATE/01-carbon-cognitive-psychology</code></div>
+          </div>
+          <div class="eco-nb-foot"><span class="mini-badge" data-zh="双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）" data-en="Dual-slot: raw/ PDFs + 1 COS-DIGEST (45/50 auto-shard)">双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）</span></div>
+        </div>
+        <div class="eco-nb-card axis-carbon">
+          <span class="axis-pill" data-zh="碳基方向 · Carbon" data-en="Carbon Pole · Neural Circuits">碳基方向 · Carbon</span>
+          <h4 data-zh="COS:OS · 碳 · 认知神经科学" data-en="COS:OS · Carbon · Cognitive Neuroscience">COS:OS · 碳 · 认知神经科学</h4>
+          <p data-zh="CLS 互补学习系统（海马体×新皮质）、场景构建、注意力神经网、自由能原理与记忆巩固" data-en="Complementary Learning Systems (hippocampus × neocortex), scene construction, attention networks &amp; free energy">CLS 互补学习系统（海马体×新皮质）、场景构建、注意力神经网、自由能原理与记忆巩固</p>
+          <div class="drive-paths">
+            <div><span class="acl-pub">PUBLIC</span> <code>COS-RAW/COS-OS-PUBLIC/02-carbon-cognitive-neuroscience</code></div>
+            <div><span class="acl-priv">PRIVATE</span> <code>COS-RAW/COS-OS-PRIVATE/02-carbon-cognitive-neuroscience</code></div>
+          </div>
+          <div class="eco-nb-foot"><span class="mini-badge" data-zh="双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）" data-en="Dual-slot: raw/ PDFs + 1 COS-DIGEST (45/50 auto-shard)">双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）</span></div>
+        </div>
+        <div class="eco-nb-card axis-coadapt">
+          <span class="axis-pill" data-zh="硅碳协同 · Co-Adaptive" data-en="Co-Adaptive Pole · Systems Science">硅碳协同 · Co-Adaptive</span>
+          <h4 data-zh="COS:OS · 协 · 钱学森思维与系统科学" data-en="COS:OS · Co-Adaptive · Qian Xuesen Noetic Science">COS:OS · 协 · 钱学森思维与系统科学</h4>
+          <p data-zh="开放复杂巨系统、从定性到定量综合集成法、HWME 人机研讨厅、总体设计部与大成智慧" data-en="Open Complex Giant Systems, Metasynthetic Methodology, HWME human-machine workshops &amp; General Design Dept.">开放复杂巨系统、从定性到定量综合集成法、HWME 人机研讨厅、总体设计部与大成智慧</p>
+          <div class="drive-paths">
+            <div><span class="acl-pub">PUBLIC</span> <code>COS-RAW/COS-OS-PUBLIC/03-coadaptive-qian-xuesen-noetic</code></div>
+            <div><span class="acl-priv">PRIVATE</span> <code>COS-RAW/COS-OS-PRIVATE/03-coadaptive-qian-xuesen-noetic</code></div>
+          </div>
+          <div class="eco-nb-foot"><span class="mini-badge" data-zh="双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）" data-en="Dual-slot: raw/ PDFs + 1 COS-DIGEST (45/50 auto-shard)">双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）</span></div>
+        </div>
+        <div class="eco-nb-card axis-coadapt">
+          <span class="axis-pill" data-zh="硅碳协同 · Co-Adaptive" data-en="Co-Adaptive Pole · Compiled Wiki">硅碳协同 · Co-Adaptive</span>
+          <h4 data-zh="COS:OS · 协 · 编译型 LLM-Wiki" data-en="COS:OS · Co-Adaptive · Compiled LLM-Wiki">COS:OS · 协 · 编译型 LLM-Wiki</h4>
+          <p data-zh="Memex、Karpathy LLM-Wiki、Anthropic × Google Knowledge Compiler 三极碰撞、宪法图式与双引擎 Dreaming" data-en="Memex, Karpathy LLM-Wiki, Anthropic × Google Knowledge Compiler tri-pole synthesis, schema &amp; Dreaming">Memex、Karpathy LLM-Wiki、Anthropic × Google Knowledge Compiler 三极碰撞、宪法图式与双引擎 Dreaming</p>
+          <div class="drive-paths">
+            <div><span class="acl-pub">PUBLIC</span> <code>COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki</code></div>
+            <div><span class="acl-priv">PRIVATE</span> <code>COS-RAW/COS-OS-PRIVATE/04-coadaptive-compiled-llm-wiki</code></div>
+          </div>
+          <div class="eco-nb-foot"><span class="mini-badge" data-zh="双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）" data-en="Dual-slot: raw/ PDFs + 1 COS-DIGEST (45/50 auto-shard)">双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）</span></div>
+        </div>
+        <div class="eco-nb-card axis-silicon">
+          <span class="axis-pill" data-zh="硅基方向 · Silicon" data-en="Silicon Pole · Agent Systems">硅基方向 · Silicon</span>
+          <h4 data-zh="COS:OS · 硅 · Agent 架构" data-en="COS:OS · Silicon · Agent Architecture">COS:OS · 硅 · Agent 架构</h4>
+          <p data-zh="Transformer 注意力与 KV Cache、Tokenizer、Lost in the Middle、LoRA/ICL、ReAct、Loop、Compaction、Harness 与幻觉" data-en="Transformer attention &amp; KV cache, tokenization, context rot, LoRA/ICL, ReAct, agent loops, compaction &amp; harness">Transformer 注意力与 KV Cache、Tokenizer、Lost in the Middle、LoRA/ICL、ReAct、Loop、Compaction、Harness 与幻觉</p>
+          <div class="drive-paths">
+            <div><span class="acl-pub">PUBLIC</span> <code>COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture</code></div>
+            <div><span class="acl-priv">PRIVATE</span> <code>COS-RAW/COS-OS-PRIVATE/05-silicon-agent-architecture</code></div>
+          </div>
+          <div class="eco-nb-foot"><span class="mini-badge" data-zh="双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）" data-en="Dual-slot: raw/ PDFs + 1 COS-DIGEST (45/50 auto-shard)">双槽策略：重型 raw/ + 1 份 COS-DIGEST（45/50 自动分片）</span></div>
+        </div>
+    </div>
+
+    <h2 data-zh="🎨 Neural Artifacts · 在线交互式视觉画廊" data-en="🎨 Neural Artifacts · Interactive Visual Gallery">🎨 Neural Artifacts · 在线交互式视觉画廊</h2>
+    <div class="grid">
+      
+        <a class="card card-featured" href="visuals/ingest-auditor/index.html">
+          <div class="card-top">
+            <span class="pill" data-zh="在线交互拓扑舱 · LIVE EXPLORER" data-en="LIVE GRAPH EXPLORER">在线交互拓扑舱 · LIVE EXPLORER</span>
+          </div>
+          <h3 data-zh="Visual Ingest Auditor v4.0 · 交互式拓扑审计舱" data-en="Visual Ingest Auditor v4.0 (Live Topology Explorer)">Visual Ingest Auditor v4.0 · 交互式拓扑审计舱</h3>
+          <p data-zh="零 CDN Oklab 纸感视觉审计舱 · 交互式拓扑网络与 Markdown 实时漫游" data-en="Zero-CDN Oklab paper-themed visual auditor with interactive synapse topology and live Markdown browsing">零 CDN Oklab 纸感视觉审计舱 · 交互式拓扑网络与 Markdown 实时漫游</p>
+          <span class="cta" data-zh="进入交互拓扑舱 →" data-en="Launch Topology Explorer →">进入交互拓扑舱 →</span>
+        </a>
+        <a class="card " href="visuals/noetic-science/2026/12/05/cognitive-os-neuroscience-learning-lab.html">
+          <div class="card-top">
+            <span class="pill" data-zh="认知神经科学" data-en="COGNITIVE NEUROSCIENCE">认知神经科学</span>
+          </div>
+          <h3 data-zh="认知心理学 × 神经科学 × OS 交互实验室" data-en="Cognitive Psychology × Neuroscience × OS Interactive Lab">认知心理学 × 神经科学 × OS 交互实验室</h3>
+          <p data-zh="工作记忆瓶颈、CLS 双系统重放与碳硅 OS 架构映射交互实验室" data-en="Interactive lab mapping working-memory bottlenecks and CLS dual-memory replay to Cognitive OS">工作记忆瓶颈、CLS 双系统重放与碳硅 OS 架构映射交互实验室</p>
+          <span class="cta" data-zh="打开交互体验 →" data-en="Open Interactive Artifact →">打开交互体验 →</span>
+        </a>
+        <a class="card " href="visuals/behavioral-science/2026/11/22/anthropic-vs-heart-universe-a3-collision.html">
+          <div class="card-top">
+            <span class="pill" data-zh="LLM-Wiki 架构" data-en="LLM-WIKI ARCHITECTURE">LLM-Wiki 架构</span>
+          </div>
+          <h3 data-zh="Anthropic vs. Heart Universe A3 架构碰撞" data-en="Anthropic vs. Heart Universe A3 Collision">Anthropic vs. Heart Universe A3 架构碰撞</h3>
+          <p data-zh="编译型知识库架构对比与碳硅共生设计权衡交互全景" data-en="Interactive architectural comparison of compiled LLM-Wiki paradigms and human-AI co-adaptive trade-offs">编译型知识库架构对比与碳硅共生设计权衡交互全景</p>
+          <span class="cta" data-zh="打开交互体验 →" data-en="Open Interactive Artifact →">打开交互体验 →</span>
+        </a>
+        <a class="card " href="visuals/behavioral-science/2026/07/19/agent-fundamentals-training/index.html">
+          <div class="card-top">
+            <span class="pill" data-zh="Agent 工程" data-en="AGENT ENGINEERING">Agent 工程</span>
+          </div>
+          <h3 data-zh="Agent 基础不变原理交互课件" data-en="Agent Fundamentals: Invariant Principles">Agent 基础不变原理交互课件</h3>
+          <p data-zh="Token、Attention、Context Rot、Loop 与 Harness 交互式教学课件" data-en="Interactive course on tokens, attention, context rot, agent loops, and long-running harness design">Token、Attention、Context Rot、Loop 与 Harness 交互式教学课件</p>
+          <span class="cta" data-zh="打开交互体验 →" data-en="Open Interactive Artifact →">打开交互体验 →</span>
+        </a>
+        <a class="card " href="visuals/showcases/cognitive-midwifery-slides/index.html">
+          <div class="card-top">
+            <span class="pill" data-zh="启发式教学" data-en="HEURISTIC PEDAGOGY">启发式教学</span>
+          </div>
+          <h3 data-zh="《认知助产》v2 交互式演示课件" data-en="Cognitive Midwifery (v2 Interactive Deck)">《认知助产》v2 交互式演示课件</h3>
+          <p data-zh="启发式导师、Aporia 诱导与苏格拉底认知助产交互演示" data-en="Interactive deck on heuristic tutoring, aporia induction, and Socratic cognitive midwifery">启发式导师、Aporia 诱导与苏格拉底认知助产交互演示</p>
+          <span class="cta" data-zh="打开交互体验 →" data-en="Open Interactive Artifact →">打开交互体验 →</span>
+        </a>
+        <a class="card " href="visuals/noetic-science/2026/05/20/qian-xuesen-noetic-slides/index.html">
+          <div class="card-top">
+            <span class="pill" data-zh="思维系统科学" data-en="NOETIC SYSTEMS">思维系统科学</span>
+          </div>
+          <h3 data-zh="钱学森思维科学与 HWME 交互课件" data-en="Qian Xuesen Noetic Science &amp; HWME Slides">钱学森思维科学与 HWME 交互课件</h3>
+          <p data-zh="开放复杂巨系统、从定性到定量综合集成法与人机研讨厅课件" data-en="Slides on Open Complex Giant Systems, Metasynthetic Methodology, and human-machine workshops (HWME)">开放复杂巨系统、从定性到定量综合集成法与人机研讨厅课件</p>
+          <span class="cta" data-zh="打开交互体验 →" data-en="Open Interactive Artifact →">打开交互体验 →</span>
+        </a>
+        <a class="card " href="visuals/noetic-science/2026/05/20/qian-xuesen-academic-report/index.html">
+          <div class="card-top">
+            <span class="pill" data-zh="系统科学" data-en="SYSTEMS SCIENCE">系统科学</span>
+          </div>
+          <h3 data-zh="钱学森思维科学深度学术长报告" data-en="Qian Xuesen Noetic Systems Academic Report">钱学森思维科学深度学术长报告</h3>
+          <p data-zh="钱学森思维科学与总体设计部思想深度学术长报告" data-en="In-depth interactive academic report on Qian Xuesen's Noetic Science and General Design Department">钱学森思维科学与总体设计部思想深度学术长报告</p>
+          <span class="cta" data-zh="打开交互体验 →" data-en="Open Interactive Artifact →">打开交互体验 →</span>
+        </a>
+        <a class="card " href="visuals/showcases/heart-universe-wiki-system-overview.html">
+          <div class="card-top">
+            <span class="pill" data-zh="系统全景" data-en="SYSTEM OVERVIEW">系统全景</span>
+          </div>
+          <h3 data-zh="Heart Universe Cognitive OS 系统全景概览" data-en="Heart Universe Cognitive OS System Overview">Heart Universe Cognitive OS 系统全景概览</h3>
+          <p data-zh="碳硅双脑认知操作系统架构与 7 阶段代谢闭环全景展示" data-en="Visual overview of the Carbon-Silicon Cognitive OS architecture and 7-stage knowledge metabolism loop">碳硅双脑认知操作系统架构与 7 阶段代谢闭环全景展示</p>
+          <span class="cta" data-zh="打开交互体验 →" data-en="Open Interactive Artifact →">打开交互体验 →</span>
+        </a>
+    </div>
+
+    <footer>
+      <span data-zh="Heart Universe Cognitive OS (cos-kernel) · 零外部向量依赖 · OKF 相对链接 · Fail-Closed DLP 已通过" data-en="Heart Universe Cognitive OS (cos-kernel) · Zero Vector-DB Dependency · OKF Relative Links · Fail-Closed DLP Verified">Heart Universe Cognitive OS (cos-kernel) · 零外部向量依赖 · OKF 相对链接 · Fail-Closed DLP 已通过</span>
+      <span><span data-zh="代码：MIT · 知识库：CC BY-NC-SA 4.0 · " data-en="Code: MIT · Knowledge: CC BY-NC-SA 4.0 · ">代码：MIT · 知识库：CC BY-NC-SA 4.0 · </span><a href="https://github.com/hitxinyu-web/cos-kernel" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/hitxinyu-web/notebooklm-mcp" target="_blank" rel="noopener">notebooklm-mcp</a></span>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const STORAGE_KEY = 'hu_cognitive_os_lang';
+      const buttons = document.querySelectorAll('[data-set-lang]');
+      function applyLang(lang) {
+        const norm = lang === 'en' ? 'en' : 'zh';
+        document.documentElement.lang = norm === 'en' ? 'en' : 'zh-CN';
+        document.title = norm === 'en'
+          ? 'Heart Universe Cognitive OS (cos-kernel) — Carbon-Silicon Co-Adaptive Wiki'
+          : 'Heart Universe Cognitive OS (cos-kernel) — 碳硅协同认知操作系统';
+        document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
+          el.textContent = norm === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+        });
+        document.querySelectorAll('[data-zh-html][data-en-html]').forEach((el) => {
+          el.innerHTML = norm === 'en' ? el.getAttribute('data-en-html') : el.getAttribute('data-zh-html');
+        });
+        buttons.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === norm);
+        });
+        try { localStorage.setItem(STORAGE_KEY, norm); } catch (_) {}
+      }
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyLang(btn.getAttribute('data-set-lang')));
+      });
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get('lang');
+      let saved = null;
+      try { saved = localStorage.getItem(STORAGE_KEY); } catch (_) {}
+      const initial = (urlLang === 'en' || urlLang === 'zh')
+        ? urlLang
+        : (saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'));
+      applyLang(initial);
+    })();
+  </script>
+</body>
+</html>

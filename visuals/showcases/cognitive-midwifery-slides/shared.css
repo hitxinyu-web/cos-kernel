@@ -1,0 +1,167 @@
+/* =============================================
+   ANTIGRAVITY OS — Shared Design System
+   ============================================= */
+
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=Outfit:wght@300;500;800;900&family=JetBrains+Mono:wght@400&display=swap');
+
+/* Design Tokens */
+:root {
+    --bg-color: #050505;
+    --text-primary: #f0f0f0;
+    --text-secondary: #999999;
+    --accent-cyan: #00f0ff;
+    --accent-purple: #8a2be2;
+    --accent-pink: #ff007f;
+    --accent-green: #00ffaa;
+    --surface-bg: rgba(20, 20, 25, 0.6);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(20px);
+}
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    overflow: hidden;
+    line-height: 1.6;
+    font-size: 18px;
+    -webkit-font-smoothing: antialiased;
+    width: 100vw;
+    height: 100vh;
+}
+
+h1, h2, h3, .eng-title { font-family: 'Outfit', sans-serif; }
+
+/* ── Slide Container ── */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 10%;
+    position: relative;
+}
+
+/* ── Typography ── */
+h1 { font-size: clamp(3.5rem, 6vw, 5rem); font-weight: 800; margin-bottom: 25px; line-height: 1.1; letter-spacing: -1px; }
+h2 { font-size: clamp(2.5rem, 4.5vw, 3.5rem); font-weight: 700; margin-bottom: 20px; letter-spacing: -0.5px; }
+h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 12px; }
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--text-secondary);
+    margin-bottom: 50px;
+    line-height: 1.8;
+    max-width: 900px;
+}
+
+.section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    color: var(--accent-cyan);
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+/* ── Gradient Text ── */
+.gradient-text {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.gradient-midwifery {
+    background: linear-gradient(90deg, var(--accent-pink), #ffaa00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.gradient-vision {
+    background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Glass Panel ── */
+.glass-panel {
+    background: var(--surface-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+}
+
+/* ── Buttons ── */
+.next-btn {
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    background: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--text-primary);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+.next-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 240, 255, 0.15);
+}
+
+/* ── Comparison Grid ── */
+.comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    width: 100%;
+}
+
+/* ── Steps Row (reusable 4-column) ── */
+.steps-row {
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+}
+.step-card {
+    flex: 1;
+    padding: 20px 10px;
+    border-radius: 8px;
+}
+.step-card strong {
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 5px;
+}
+.step-card span {
+    color: var(--text-secondary);
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+/* ── Utility ── */
+.mono { font-family: 'JetBrains Mono', monospace; }
+.text-cyan { color: var(--accent-cyan); }
+.text-pink { color: var(--accent-pink); }
+.text-purple { color: var(--accent-purple); }
+.text-green { color: var(--accent-green); }
+.text-muted { color: var(--text-secondary); }
+.bold { font-weight: bold; }
+.underline-cyan { border-bottom: 2px solid var(--accent-cyan); }

@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>❤️ Heart Universe Wiki: 分布式人机大成智慧体系</title>
+  <!-- Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #030611;
+      --surface-bg: rgba(10, 16, 37, 0.6);
+      --surface-hover: rgba(16, 25, 58, 0.7);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(112, 82, 255, 0.25);
+      
+      --purple: #7052ff;
+      --purple-glow: rgba(112, 82, 255, 0.35);
+      --cyan: #00f3ff;
+      --cyan-glow: rgba(0, 243, 255, 0.35);
+      --pink: #ff2a85;
+      --pink-glow: rgba(255, 42, 133, 0.35);
+      --emerald: #00f59b;
+      --emerald-glow: rgba(0, 245, 155, 0.35);
+      --gold: #ffaa00;
+      --gold-glow: rgba(255, 170, 0, 0.35);
+      
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --glass-blur: blur(20px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Outfit', 'Noto Sans SC', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image: 
+        radial-gradient(circle at 5% 15%, rgba(112, 82, 255, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 95% 85%, rgba(0, 243, 255, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(255, 42, 133, 0.02) 0%, transparent 50%);
+    }
+
+    h1, h2, h3, h4, .title-font {
+      font-family: 'Outfit', 'Noto Sans SC', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Loader Screen */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease;
+    }
+    
+    .loader-spinner {
+      width: 70px;
+      height: 70px;
+      border: 3px dashed rgba(255, 255, 255, 0.05);
+      border-top: 3px solid var(--purple);
+      border-right: 3px solid var(--cyan);
+      border-bottom: 3px solid var(--pink);
+      border-radius: 50%;
+      animation: spin 1.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+    }
+
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* Navbar styling */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.25rem 4%;
+      background: rgba(3, 6, 17, 0.8);
+      backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--border-color);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-logo span {
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.4rem 0.8rem;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+      border-color: var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .nav-links a.active {
+      color: var(--cyan);
+      border-color: rgba(0, 243, 255, 0.2);
+      background: rgba(0, 243, 255, 0.05);
+    }
+
+    .back-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0.4rem 0.85rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .back-btn:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 243, 255, 0.2);
+    }
+
+    /* Layout Containers */
+    main {
+      padding: 100px 4% 60px;
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    section {
+      scroll-margin-top: 120px;
+    }
+
+    .section-header {
+      margin-bottom: 2rem;
+      border-left: 4px solid var(--purple);
+      padding-left: 1rem;
+    }
+
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      max-width: 800px;
+    }
+
+    /* Cards */
+    .glass-card {
+      background: var(--surface-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 2.25rem;
+      backdrop-filter: var(--glass-blur);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+      position: relative;
+      transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(112, 82, 255, 0.2);
+      box-shadow: 0 20px 45px rgba(112, 82, 255, 0.08);
+    }
+
+    /* Hero Section */
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      min-height: 70vh;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hero-badge {
+      align-self: flex-start;
+      background: linear-gradient(90deg, rgba(112, 82, 255, 0.15), rgba(0, 243, 255, 0.15));
+      border: 1px solid var(--purple-glow);
+      color: #dfd8ff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 30px;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: var(--emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .title-huge {
+      font-size: 3.8rem;
+      line-height: 1.15;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 40%, #a29bfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .title-huge span {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Hero visual widget */
+    .hero-widget {
+      position: relative;
+      height: 400px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .widget-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.03);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .circle-outer {
+      width: 320px;
+      height: 320px;
+      border-color: rgba(112, 82, 255, 0.15);
+      animation: rotateCW 30s linear infinite;
+    }
+
+    .circle-mid {
+      width: 230px;
+      height: 230px;
+      border-color: rgba(0, 243, 255, 0.15);
+      animation: rotateCCW 20s linear infinite;
+    }
+
+    .circle-inner {
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, rgba(112, 82, 255, 0.2) 0%, transparent 70%);
+      border: 2px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 0 40px rgba(112, 82, 255, 0.15);
+    }
+
+    .circle-inner svg {
+      color: var(--cyan);
+      filter: drop-shadow(0 0 8px var(--cyan-glow));
+    }
+
+    .circle-label {
+      font-size: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    .widget-node {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      background: #09122c;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .widget-node:hover {
+      transform: scale(1.15);
+      border-color: var(--cyan);
+      box-shadow: 0 0 15px var(--cyan-glow);
+    }
+
+    .node-raw { top: 40px; left: 40px; border-color: var(--purple-glow); }
+    .node-wiki { bottom: 40px; right: 40px; border-color: var(--cyan-glow); }
+    .node-visual { top: 50px; right: 50px; border-color: var(--pink-glow); }
+    .node-audit { bottom: 60px; left: 50px; border-color: var(--emerald-glow); }
+
+    @keyframes rotateCW {
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes rotateCCW {
+      100% { transform: rotate(-360deg); }
+    }
+
+    /* Section 2: Architecture Dual System */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .cls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .cls-concept-card {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .cls-icon-box {
+      width: 55px;
+      height: 55px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(112, 82, 255, 0.1);
+      border: 1px solid var(--purple-glow);
+      color: var(--purple);
+      flex-shrink: 0;
+    }
+
+    .cls-icon-box.cyan {
+      background: rgba(0, 243, 255, 0.1);
+      border: 1px solid var(--cyan-glow);
+      color: var(--cyan);
+    }
+
+    .cls-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .cls-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cls-bio {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .cls-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .cls-mapping-list {
+      font-size: 0.85rem;
+      color: var(--text-main);
+      margin-top: 0.5rem;
+      list-style-type: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .cls-mapping-list li::before {
+      content: '⚡';
+      margin-right: 8px;
+      color: var(--cyan);
+    }
+
+    /* Architecture Interactive SVG */
+    .svg-container {
+      background: #04081b;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .svg-interactive {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .svg-node:hover .node-rect {
+      stroke: var(--cyan);
+      filter: drop-shadow(0 0 8px var(--cyan-glow));
+    }
+
+    .svg-node.active .node-rect {
+      stroke: var(--cyan);
+      fill: rgba(0, 243, 255, 0.1);
+    }
+
+    .arch-info-overlay {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+      background: rgba(3, 6, 17, 0.95);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-left: 4px solid var(--cyan);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      display: none;
+      backdrop-filter: var(--glass-blur);
+    }
+
+    .overlay-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.25rem;
+    }
+
+    .overlay-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Section 3: Metabolic Pipeline */
+    .timeline-container {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 3rem;
+    }
+
+    .pipeline-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      padding-right: 1.5rem;
+    }
+
+    .nav-step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.3s;
+    }
+
+    .nav-step:hover {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(112, 82, 255, 0.15);
+      transform: translateX(5px);
+    }
+
+    .nav-step.active {
+      background: rgba(112, 82, 255, 0.08);
+      border-color: var(--purple-glow);
+      box-shadow: 0 4px 15px rgba(112, 82, 255, 0.05);
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .nav-step.active .step-number {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+      box-shadow: 0 0 10px var(--purple-glow);
+    }
+
+    .step-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-name-cn {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .step-name-en {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 1px;
+    }
+
+    .nav-step.active .step-name-cn {
+      color: #fff;
+    }
+
+    .nav-step.active .step-name-en {
+      color: var(--cyan);
+    }
+
+    /* Pipeline Content Panel */
+    .pipeline-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-height: 450px;
+    }
+
+    .pipeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 1.25rem;
+    }
+
+    .pipeline-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .pipeline-phase-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .pipeline-title {
+      font-size: 1.6rem;
+      color: #fff;
+    }
+
+    .pipeline-cmd {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      padding: 0.5rem 1rem;
+      background: #050814;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      color: var(--cyan);
+    }
+
+    .pipeline-body {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .pipeline-body strong {
+      color: var(--text-main);
+    }
+
+    .pipeline-sim-area {
+      background: #030612;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 1.25rem;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .sim-terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      padding-bottom: 0.4rem;
+    }
+
+    .sim-terminal-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .sim-terminal-dot.red { background: var(--pink); }
+    .sim-terminal-dot.yellow { background: #ffb700; }
+    .sim-terminal-dot.green { background: var(--emerald); }
+
+    .sim-output {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      color: var(--text-muted);
+    }
+
+    .sim-line {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .sim-line.success { color: var(--emerald); }
+    .sim-line.info { color: var(--cyan); }
+    .sim-line.warn { color: #ffb700; }
+    .sim-line.alert { color: var(--pink); }
+
+    /* Section 4: Asymmetric Metasynthesis */
+    .collab-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.5rem;
+      text-align: left;
+    }
+
+    .collab-table th, .collab-table td {
+      padding: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .collab-table th {
+      font-weight: 700;
+      color: #fff;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .collab-table tr:hover td {
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .collab-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge-carbon {
+      background: rgba(255, 42, 133, 0.12);
+      color: var(--pink);
+      border: 1px solid rgba(255, 42, 133, 0.2);
+    }
+
+    .badge-silicon {
+      background: rgba(0, 243, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+    }
+
+    /* Section 5: Benefits & Tools */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .benefit-card {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .benefit-header {
+      font-size: 1.15rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .benefit-header svg {
+      color: var(--cyan);
+    }
+
+    }
+
+    .benefit-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Section 4: Methodology Mapping */
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+
+    .methodology-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .methodology-card:hover {
+      border-color: rgba(0, 243, 255, 0.15);
+      box-shadow: 0 15px 35px rgba(0, 243, 255, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .method-header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .method-header h3 {
+      font-size: 1.1rem;
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .method-badge {
+      align-self: flex-start;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .method-header.purple .method-badge {
+      background: rgba(112, 82, 255, 0.12);
+      color: var(--purple);
+      border: 1px solid rgba(112, 82, 255, 0.2);
+    }
+
+    .method-header.cyan .method-badge {
+      background: rgba(0, 243, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 243, 255, 0.2);
+    }
+
+    .method-header.pink .method-badge {
+      background: rgba(255, 42, 133, 0.12);
+      color: var(--pink);
+      border: 1px solid rgba(255, 42, 133, 0.2);
+    }
+
+    .method-header.emerald .method-badge {
+      background: rgba(0, 230, 115, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(0, 230, 115, 0.2);
+    }
+
+    .method-header.yellow .method-badge {
+      background: rgba(255, 183, 0, 0.12);
+      color: #ffb700;
+      border: 1px solid rgba(255, 183, 0, 0.2);
+    }
+
+    .method-body {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .theory-box {
+      background: rgba(255, 255, 255, 0.01);
+      border-left: 3px solid rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 1rem;
+      color: var(--text-muted);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .impact-box {
+      color: var(--text-main);
+    }
+
+    .impact-box strong {
+      color: var(--cyan);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .impact-box ul {
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* Footer styling */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 2.5rem 4%;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    footer span {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1100px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+      }
+      .hero-badge {
+        align-self: center;
+      }
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-container {
+        grid-template-columns: 1fr;
+      }
+      .pipeline-nav {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-right: 0;
+        padding-bottom: 1.5rem;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+      .nav-step {
+        flex-shrink: 0;
+      }
+      .benefit-grid {
+        grid-template-columns: 1fr;
+      }
+      .methodology-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print styling support */
+    .print-timeline-expanded {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #030611 !important;
+        color: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      
+      nav, .back-btn, footer {
+        display: none !important;
+      }
+      
+      main {
+        padding: 0 !important;
+      }
+      
+      section {
+        page-break-after: always;
+        page-break-inside: avoid;
+        padding: 3rem 0 !important;
+      }
+      
+      .hero-container {
+        height: auto !important;
+        min-height: auto !important;
+      }
+      
+      .hero-widget {
+        display: none !important;
+      }
+      
+      .arch-grid, .benefit-grid, .methodology-grid {
+        grid-template-columns: 1fr !important;
+        gap: 1.5rem !important;
+      }
+
+      .arch-card, .benefit-card, .methodology-card, .glass-card {
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        page-break-inside: avoid !important;
+      }
+      
+      .timeline-container {
+        display: none !important;
+      }
+      
+      .print-timeline-expanded {
+        display: block !important;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader Screen -->
+  <div id="loader">
+    <div class="loader-spinner"></div>
+    <div style="margin-top: 1.5rem; font-family: 'Outfit'; letter-spacing: 3px; font-size: 0.85rem; color: var(--text-muted)">INITIALIZING COGNITIVE INTERFACE</div>
+  </div>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="nav-logo">Heart Universe <span>Wiki</span></div>
+    <div class="nav-links">
+      <a href="#hero" class="active">总览</a>
+      <a href="#architecture">整体体系</a>
+      <a href="#pipeline">运作实践</a>
+      <a href="#methodology">方法论映射</a>
+      <a href="#collab">人机共生</a>
+      <a href="#benefits">实践价值</a>
+    </div>
+    <a href="../../../../../wiki/entities/projects/heart-universe-wiki.md" class="back-btn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+      返回 Wiki 节点
+    </a>
+  </nav>
+
+  <!-- Main Presentation Container -->
+  <main>
+    
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="hero-container">
+      <div class="hero-text">
+        <div class="hero-badge">AESTHETIC REVEALING TRUTH · 以美启真</div>
+        <h1 class="title-huge">分布式人机<br><span>大成智慧体系</span></h1>
+        <p class="hero-desc">
+          本体系基于钱学森先生的<b>思维科学（Noetic Science）</b>与<b>系统科学（Systems Science）</b>理论，构建起一套“碳硅共生”的个人知识操作系统。它将语言模型作为逻辑新皮层，外置高压缩的海马体 Wiki，打通知识流转的闭环。
+        </p>
+        <div style="display:flex; gap:1.25rem;">
+          <a href="#architecture" class="back-btn" style="border-color: var(--purple); color:#fff; background:rgba(112, 82, 255, 0.1); padding: 0.75rem 1.75rem; font-weight: 700;">探索整体架构</a>
+          <a href="#pipeline" class="back-btn" style="padding: 0.75rem 1.75rem;">查看代谢实践</a>
+        </div>
+      </div>
+      <div class="hero-widget">
+        <div class="widget-circle circle-outer"></div>
+        <div class="widget-circle circle-mid"></div>
+        <div class="widget-circle circle-inner">
+          <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 7.54 16.59l-1.42-1.42A8 8 0 1 0 12 20v2a10 10 0 0 1-10-10A10 10 0 0 1 12 2z"/><path d="M12 6a6 6 0 0 1 4.5 9.9l-1.4-1.4A4 4 0 1 0 12 16v2a6 6 0 0 1-6-6A6 6 0 0 1 12 6z"/><circle cx="12" cy="12" r="2"/></svg>
+          <div class="circle-label">COGNITIVE OS</div>
+        </div>
+        <div class="widget-node node-raw" title="Raw Data Layer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div class="widget-node node-wiki" title="Wiki Knowledge Graph"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"/><path d="M6 3a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3 3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/><path d="M9 6h6"/></svg></div>
+        <div class="widget-node node-visual" title="Sensory Scaffold Layer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--pink)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+        <div class="widget-node node-audit" title="Human Sovereignty Gate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ARCHITECTURE (整体体系) -->
+    <section id="architecture">
+      <div class="section-header">
+        <span class="section-tag">01. Architecture Design</span>
+        <h2 class="section-title">双系统记忆结构映射</h2>
+        <p class="section-subtitle">LLM-Wiki 的底层架构源自生物学的<b>互补学习系统（CLS）</b>机制，将大模型的神经网络参数与物理文件系统的符号网络完美结合。</p>
+      </div>
+
+      <div class="arch-grid">
+        <div class="cls-panel">
+          <!-- Neocortex -->
+          <div class="cls-concept-card">
+            <div class="cls-icon-box">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M8 5H5a2 2 0 0 0-2 2v2"/><path d="M16 5h3a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+            <div class="cls-details">
+              <span class="cls-bio">Neocortex / 参数新皮层</span>
+              <h3 class="cls-title">大语言模型 (Parametric Weights)</h3>
+              <p class="cls-desc">
+                大模型代表了缓慢归纳、泛化推理的“新皮层”。它内置庞大的常识与逻辑权重，但若强行直接在其权重中写入琐碎新数据，将引发<b>“灾难性遗忘”</b>。因此模型在此体系中充当<b>无状态的 CPU 算力核心</b>。
+              </p>
+            </div>
+          </div>
+
+          <!-- Hippocampus -->
+          <div class="cls-concept-card">
+            <div class="cls-icon-box cyan">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <div class="cls-details">
+              <span class="cls-bio">Hippocampus / 非参数海马体</span>
+              <h3 class="cls-title">Wiki 知识外脑 (Non-parametric Storage)</h3>
+              <p class="cls-desc">
+                物理文件系统（Markdown）代表了高柔性、一键即写、无损存储的“海马体”。通过细密的<b>“Wikilinks”</b>网络连接各原子概念。它是系统累积非参数记忆的<b>外部实体活字存根</b>。
+              </p>
+              <ul class="cls-mapping-list">
+                <li><strong>L0 Raw 原始层</strong>：只读 immutable 的原始文献、剪报与会议纪要 (`raw/`)。</li>
+                <li><strong>L1 Concept/Entity 概念实体层</strong>：存放高度精炼的原子级概念与实体节点 (`wiki/concepts/`, `wiki/entities/`)。</li>
+                <li><strong>L2 Distilled Summaries 提炼总结层</strong>：单信源高保真原子白盒总结 summaries (`wiki/summaries/`)。</li>
+                <li><strong>L3 Integrated Syntheses 综合集成层</strong>：多信源、多跳跨域思维重构整合 syntheses (`wiki/syntheses/`)。</li>
+              </ul>
+              <div style="margin-top: 1rem; font-size: 0.85rem; border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 0.75rem; color: var(--text-muted);"><strong>图谱宪法层 (Meta-Schema)</strong>：<code>GEMINI.md</code> 作为图谱运行宪法，指导人机协作与梦境整合的自适应进化规范。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive SVG Diagram container -->
+        <div class="svg-container glass-card">
+          <h3 style="margin-bottom: 1rem; color:#fff; font-size:1.1rem; align-self: flex-start;">交互式架构网络拓扑</h3>
+          <svg class="svg-interactive" viewBox="0 0 500 400">
+            <!-- Layers -->
+            <!-- L0 Raw -->
+            <g class="svg-node" id="layer-l0" onclick="showArchInfo('l0')">
+              <rect class="node-rect" x="50" y="310" width="400" height="40" rx="8" fill="#0b132b" stroke="var(--purple-glow)" stroke-width="1.5"/>
+              <text class="svg-text" x="250" y="334" font-size="13" font-weight="700" text-anchor="middle">L0 层: Raw Sources (只读外部真实源)</text>
+            </g>
+            <!-- L2 Summaries -->
+            <g class="svg-node" id="layer-l2" onclick="showArchInfo('l2')">
+              <rect class="node-rect" x="50" y="240" width="400" height="40" rx="8" fill="#0b132b" stroke="var(--cyan-glow)" stroke-width="1.5"/>
+              <text class="svg-text" x="250" y="264" font-size="13" font-weight="700" text-anchor="middle">L2 层: Distilled Summaries (单源原子白盒化)</text>
+            </g>
+            <!-- L1 Concepts & Entities -->
+            <g class="svg-node" id="layer-l1" onclick="showArchInfo('l1')">
+              <rect class="node-rect" x="50" y="170" width="400" height="40" rx="8" fill="#0b132b" stroke="var(--gold-glow)" stroke-width="1.5"/>
+              <text class="svg-text" x="250" y="194" font-size="13" font-weight="700" text-anchor="middle">L1 层: Concepts &amp; Entities (去中心概念实体网络)</text>
+            </g>
+            <!-- L3 Syntheses -->
+            <g class="svg-node" id="layer-l3" onclick="showArchInfo('l3')">
+              <rect class="node-rect" x="50" y="100" width="400" height="40" rx="8" fill="#0b132b" stroke="var(--pink-glow)" stroke-width="1.5"/>
+              <text class="svg-text" x="250" y="124" font-size="13" font-weight="700" text-anchor="middle">L3 层: Integrated Syntheses (跨域多跳知识缝合)</text>
+            </g>
+            <!-- Visual Layer -->
+            <g class="svg-node" id="layer-visual" onclick="showArchInfo('visual')">
+              <rect class="node-rect" x="50" y="30" width="400" height="40" rx="8" fill="#0c1630" stroke="var(--emerald-glow)" stroke-width="1.5"/>
+              <text class="svg-text" x="250" y="54" font-size="13" font-weight="700" text-anchor="middle">Sensory Layer: Neural Artifacts (视觉超通路沙盒)</text>
+            </g>
+
+            <!-- Flows and connections -->
+            <!-- L0 -> L2 -->
+            <path d="M 250 310 L 250 280" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="4"/>
+            <polygon points="250,280 246,286 254,286" fill="rgba(255,255,255,0.2)"/>
+            <!-- L2 -> L1 -->
+            <path d="M 250 240 L 250 210" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="4"/>
+            <polygon points="250,210 246,216 254,216" fill="rgba(255,255,255,0.2)"/>
+            <!-- L1 -> L3 -->
+            <path d="M 250 170 L 250 140" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="4"/>
+            <polygon points="250,140 246,146 254,146" fill="rgba(255,255,255,0.2)"/>
+            <!-- L3 -> Visual -->
+            <path d="M 250 100 L 250 70" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="4"/>
+            <polygon points="250,70 246,76 254,76" fill="rgba(255,255,255,0.2)"/>
+
+            <!-- Side nodes: Index & Log -->
+            <g class="svg-node" id="layer-index" onclick="showArchInfo('index')">
+              <circle class="node-rect" cx="70" cy="190" r="30" fill="#080f25" stroke="var(--cyan-glow)" stroke-width="1.5"/>
+              <text class="svg-text" x="70" y="194" font-size="10" font-weight="700" text-anchor="middle">Index</text>
+            </g>
+            <g class="svg-node" id="layer-log" onclick="showArchInfo('log')">
+              <circle class="node-rect" cx="430" cy="190" r="30" fill="#080f25" stroke="var(--purple-glow)" stroke-width="1.5"/>
+              <text class="svg-text" x="430" y="194" font-size="10" font-weight="700" text-anchor="middle">Log</text>
+            </g>
+          </svg>
+
+          <!-- Dynamic Info overlay inside SVG card -->
+          <div class="arch-info-overlay" id="arch-overlay">
+            <div class="overlay-title" id="overlay-title">点击网络卡片查看详情</div>
+            <div class="overlay-desc" id="overlay-desc">了解该层次在人机研讨体系中的认知成熟度与加工深度。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: METABOLIC PIPELINE (运作实践) -->
+    <section id="pipeline">
+      <div class="section-header">
+        <span class="section-tag">02. Metabolic Workflow</span>
+        <h2 class="section-title">知识代谢的运作实践</h2>
+        <p class="section-subtitle">Wiki 不是静态文件夹，而是一个拥有高频代谢活性的生命体。知识从一个模糊的外部信号逐步流转、提炼并最终永久固定入架构。</p>
+      </div>
+
+      <div class="glass-card timeline-container">
+        <!-- Sidebar steps select -->
+        <div class="pipeline-nav">
+          <div class="nav-step active" onclick="selectStep(1)">
+            <div class="step-number">1</div>
+            <div class="step-meta">
+              <span class="step-name-cn">文件数字化</span>
+              <span class="step-name-en">Pre-Ingest</span>
+            </div>
+          </div>
+          <div class="nav-step" onclick="selectStep(2)">
+            <div class="step-number">2</div>
+            <div class="step-meta">
+              <span class="step-name-cn">单源知识摄入</span>
+              <span class="step-name-en">Ingest</span>
+            </div>
+          </div>
+          <div class="nav-step" onclick="selectStep(3)">
+            <div class="step-number">3</div>
+            <div class="step-meta">
+              <span class="step-name-cn">直觉校验落锁</span>
+              <span class="step-name-en">Audit</span>
+            </div>
+          </div>
+          <div class="nav-step" onclick="selectStep(4)">
+            <div class="step-number">4</div>
+            <div class="step-meta">
+              <span class="step-name-cn">认知探路检索</span>
+              <span class="step-name-en">Query</span>
+            </div>
+          </div>
+          <div class="nav-step" onclick="selectStep(5)">
+            <div class="step-number">5</div>
+            <div class="step-meta">
+              <span class="step-name-cn">苏格拉底助产</span>
+              <span class="step-name-en">Socratic</span>
+            </div>
+          </div>
+          <div class="nav-step" onclick="selectStep(6)">
+            <div class="step-number">6</div>
+            <div class="step-meta">
+              <span class="step-name-cn">梦境整合重构</span>
+              <span class="step-name-en">Dream</span>
+            </div>
+          </div>
+          <div class="nav-step" onclick="selectStep(7)">
+            <div class="step-number">7</div>
+            <div class="step-meta">
+              <span class="step-name-cn">视觉超通路</span>
+              <span class="step-name-en">Visual</span>
+            </div>
+          </div>
+          <div class="nav-step" onclick="selectStep(8)">
+            <div class="step-number">8</div>
+            <div class="step-meta">
+              <span class="step-name-cn">全量免疫体检</span>
+              <span class="step-name-en">Lint</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline details panel -->
+        <div class="pipeline-panel" id="pipeline-panel">
+          <div class="pipeline-header">
+            <div class="pipeline-title-group">
+              <span class="pipeline-phase-badge" id="step-phase">Phase: Sensory Coding (感官编码)</span>
+              <h3 class="pipeline-title" id="step-title">Pre-Ingest: 整理与多模态物理数字化</h3>
+            </div>
+            <div class="pipeline-cmd" id="step-command">/wiki-pre-ingest</div>
+          </div>
+
+          <p class="pipeline-body" id="step-desc">
+            在外部信源被导入认知体系前，系统对文件名与物理目录进行标准化整理，并执行<strong>直接物理直读</strong>。当遇到扫描版 PDF、图片草稿等黑盒格式时，多模态硅基系统会首先执行高保真视觉转译，生成包含原版图纸/LaTeX 的 <strong>.md 旁路文件</strong>，确立输入一致性。
+          </p>
+
+          <!-- Interactive Simulator visualizer terminal -->
+          <div class="pipeline-sim-area">
+            <div class="sim-terminal-header">
+              <div class="sim-terminal-dot red"></div>
+              <div class="sim-terminal-dot yellow"></div>
+              <div class="sim-terminal-dot green"></div>
+              <span style="margin-left: 10px; font-weight: bold;">CLI ENVIRONMENT</span>
+            </div>
+            <div class="sim-output" id="terminal-output">
+              <!-- Output lines will be spawned dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: METHODOLOGY MAPPING (方法论映射) -->
+    <section id="methodology">
+      <div class="section-header">
+        <span class="section-tag">03. Epistemic Mapping</span>
+        <h2 class="section-title">核心方法论对 Wiki 的塑造与指导</h2>
+        <p class="section-subtitle">
+          LLM-Wiki 的每一项设计逻辑与规范，均源自学术与哲学第一性原理。以下五大学术方法论直接指导并焊接了本系统的核心运作架构：
+        </p>
+      </div>
+
+      <div class="methodology-grid">
+        <!-- Card 1: Qian Xuesen -->
+        <div class="methodology-card glass-card">
+          <div class="method-header purple">
+            <div class="method-badge">系统工程</div>
+            <h3>钱学森现代科学体系与综合集成</h3>
+          </div>
+          <div class="method-body">
+            <div class="theory-box">
+              <strong>核心原理：</strong>人机结合、从定性到定量的<b>综合集成研讨厅体系（HWME）</b>与<b>思维科学三维结构</b>（逻辑、形象、灵感）。遵循<b>“人机结合，以人为主；数出机发，度由人锁”</b>的宪法，由斯佩里脑科学与三位医学大师（黄宛、吴阶平、张孝骞）的人体系统论启发。
+            </div>
+            <div class="impact-box">
+              <strong>对 Wiki 的塑造：</strong>
+              <ul>
+                <li>设立 <strong>5大核心学科物理桶</strong>（系统科学、思维科学、行为科学、地球科学、哲学认识论），对概念进行语义强分类，将目录打造成个人知识探索的<b>“总体设计部”</b>。</li>
+                <li>实现<strong>度与数的分工</strong>：硅基进行“数”的演绎（自动建立链接），碳基人脑进行“度”的落锁（Ingest Auditor 审计与直觉确认），实现“定性”与“定量”的循环论证，规避计算虚脱与幻觉。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: CLS Theory -->
+        <div class="methodology-card glass-card">
+          <div class="method-header cyan">
+            <div class="method-badge">认知神经</div>
+            <h3>互补学习系统理论 (CLS Theory)</h3>
+          </div>
+          <div class="method-body">
+            <div class="theory-box">
+              <strong>核心原理：</strong>大脑新皮层（慢速参数化泛化）与海马体（快速非参数化实例记忆）的<b>双重记忆与记忆整合机制</b>。
+            </div>
+            <div class="impact-box">
+              <strong>对 Wiki 的塑造：</strong>
+              <ul>
+                <li>定义 <strong>LLM 为新皮层 (Neocortex)</strong>，<strong>Wiki 为海马体 (Hippocampus)</strong>，实现白盒化一shot快速写入。</li>
+                <li>设计 <strong><code>/wiki-dream</code> 梦境重构机制</strong>，执行离线Replay与分子级别焊接，防止LLM灾难性遗忘。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Cognitive Load -->
+        <div class="methodology-card glass-card">
+          <div class="method-header pink">
+            <div class="method-badge">教育心理</div>
+            <h3>Sweller 认知负荷理论 (1988)</h3>
+          </div>
+          <div class="method-body">
+            <div class="theory-box">
+              <strong>核心原理：</strong>人类及大模型工作内存极有限，信息呈现需规避<b>分裂注意力效应（Split-Attention Effect）</b>与冗余效应。
+            </div>
+            <div class="impact-box">
+              <strong>对 Wiki 的塑造：</strong>
+              <ul>
+                <li>驱动 <strong>QMD 微量精细化片段检索</strong>（去长上下文长文噪音），降低大模型单次推理的计算及认知带宽开销。</li>
+                <li>规范 <strong>L2 级别 summaries 与 L3 syntheses 职责划分</strong>，精简信息密度以保护人类理解上限。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Explorable Explanations -->
+        <div class="methodology-card glass-card">
+          <div class="method-header emerald">
+            <div class="method-badge">媒体交互</div>
+            <h3>Bret Victor 活性文档与可探索解释</h3>
+          </div>
+          <div class="method-body">
+            <div class="theory-box">
+              <strong>核心原理：</strong>利用视网膜与交互工具的<b>高带宽感官通路</b>，通过活性反应式组件绕过纯文本的信息瓶颈。
+            </div>
+            <div class="impact-box">
+              <strong>对 Wiki 的塑造：</strong>
+              <ul>
+                <li>创立 <strong>神经工件层 (Neural Artifact Layer)</strong>，强关联 HTML/JS 交互式模型（如色彩空间沙盒、度数极限沙盘）。</li>
+                <li>主张<strong>活性纸张与交互公式</strong>，把晦涩的定理从静态文本提炼成可摆弄的“玩具”。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Socratic Guided Discovery -->
+        <div class="methodology-card glass-card">
+          <div class="method-header yellow">
+            <div class="method-badge">经典哲学</div>
+            <h3>苏格拉底产婆术与以美启真</h3>
+          </div>
+          <div class="method-body">
+            <div class="theory-box">
+              <strong>核心原理：</strong>知识无法被生硬灌输，只能通过<b>困惑（Aporia）引申出顿悟（Anamnesis）</b>；科学家通过对对称与统一的<b>“以美启真”（审美剪枝）</b>直觉，直接在极窄的可能通路中捕获真理，区分“启”与“证”。
+            </div>
+            <div class="impact-box">
+              <strong>对 Wiki 的塑造：</strong>
+              <ul>
+                <li>设立 <strong><code>/wiki-socratic</code> 交互指令</strong>，强制 Agent 开展启发式探路，只抛提问不给直接结论，使用<b>具身隐喻支架 (Embodied Scaffolding)</b>引导焊接。</li>
+                <li>主导<strong>图谱审美剪枝</strong>：通过 strict Lineage Purity（页脚相关节点嫡系引用规范）限制关联冗余分叉，保持知识网络的高阶纯洁与对称美感。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: ASYMMETRIC METASYNTHESIS (人机协同/非对称共生) -->
+    <section id="collab">
+      <div class="section-header">
+        <span class="section-tag">04. Human-Agent Co-adaptivity</span>
+        <h2 class="section-title">非对称大成共生机制</h2>
+        <p class="section-subtitle">“硅基提案，碳基落锁”。在此体系中，人类与 AI 不再是简单的指令关系，而是构成了一个稳定共存的协作双螺旋结构。</p>
+      </div>
+
+      <div class="glass-card">
+        <table class="collab-table">
+          <thead>
+            <tr>
+              <th>协作范畴 (Dimension)</th>
+              <th><span class="collab-badge badge-carbon">Carbon / 碳基人类 (PFC / Sovereign)</span></th>
+              <th><span class="collab-badge badge-silicon">Silicon / 硅基智能 (PFC Ext / Worker)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>信息整理 &amp; Bookkeeping</strong></td>
+              <td>提供原始的高质量信源，做高维决策与主题引导。</td>
+              <td>全天候无疲劳匹配、生成规范链接、修正拼写与目录。</td>
+            </tr>
+            <tr>
+              <td><strong>微观概念加工</strong></td>
+              <td>进行发散性形象思考，指出潜在的隐性逻辑冲突。</td>
+              <td>基于 MBP (Predictive Atoms) 对复杂长文进行高保真总结。</td>
+            </tr>
+            <tr>
+              <td><strong>宏观决策 &amp; 突触落锁</strong></td>
+              <td><b>最高主权拥有者。</b>通过 Web 审计界面直观审阅、修改并签署落锁。</td>
+              <td>分析 Git diff，提取 wikilinks 并向人类建议新网络拓扑。</td>
+            </tr>
+            <tr>
+              <td><strong>梦境记忆整合 (Dream)</strong></td>
+              <td>提供直觉性反馈，控制是否同意合并或降解。</td>
+              <td>利用 QMD 强制搜索跨域碰撞，发现 A->C 的隐藏关联。</td>
+            </tr>
+            <tr>
+              <td><strong>感官突破 (Visual Layer)</strong></td>
+              <td>利用视觉皮层的十车道高速公路对工件进行具身体验。</td>
+              <td>生成动态交互 HTML/CSS/JS (Throwaway Editor) 具象化黑盒。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 6: PRACTICE BENEFITS (实践价值) -->
+    <section id="benefits">
+      <div class="section-header">
+        <span class="section-tag">05. Strategic Values</span>
+        <h2 class="section-title">为什么建立 LLM-Wiki？</h2>
+        <p class="section-subtitle">摆脱传统知识库“越建越乱、无人维护”的泥潭，真正将知识库转化为一个具备自我进化演生能力的大成智慧总体设计部。</p>
+      </div>
+
+      <div class="benefit-grid">
+        <!-- Benefit 1 -->
+        <div class="benefit-card glass-card">
+          <div class="benefit-header">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            知识持久化与防遗忘
+          </div>
+          <p class="benefit-desc">
+            传统的 RAG 或长会话会在会话关闭时遗忘一切。Wiki 架构通过将提炼的知识“焊接”进物理磁盘上的 Markdown 文件，让大模型的上下文在离线状态下实现物理落盘，避免 catastrophic forgetting。
+          </p>
+        </div>
+        
+        <!-- Benefit 2 -->
+        <div class="benefit-card glass-card">
+          <div class="benefit-header">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/></svg>
+            知识提取的极低熵与去幻觉
+          </div>
+          <p class="benefit-desc">
+            当生成 L3 Synthesis 时，系统强制要求 Agent 进行<b>实体节点物理遍历</b>，逐一翻阅 L2 summary 和概念节点，杜绝依靠权重猜测，将虚假幻觉概率降至几乎为零。
+          </p>
+        </div>
+
+        <!-- Benefit 3 -->
+        <div class="benefit-card glass-card">
+          <div class="benefit-header">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2zm1 10h-2V7h2v5zm0 4h-2v-2h2v2z"/></svg>
+            苏格拉底认知焊接
+          </div>
+          <p class="benefit-desc">
+            摆脱文本的“单行道”局限，通过 Throwaway Editor、3D 色彩沙盒等具身感官工件，将复杂概念原理（如 CIELAB 三维色彩知觉空间或注意力分裂效应）通过高带宽的视觉通路直接向人类大脑注入真理。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>Antigravity Cognitive OS &copy; 2026. Distributed General Design Department.</div>
+    <div>System Status: <span>STABLE EPHEMERAL HOMEOSTASIS</span></div>
+  </footer>
+
+  <script>
+    // Dismiss loader screen
+    window.addEventListener('load', () => {
+      const loader = document.getElementById('loader');
+      setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.style.display = 'none', 800);
+      }, 500);
+    });
+
+    // Fallback loader dismiss
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        if(loader && loader.style.display !== 'none') {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.style.display = 'none', 800);
+        }
+      }, 2000);
+    });
+
+    // Architecture interactive tooltips
+    const archDescriptions = {
+      l0: {
+        title: "L0 原始源数据层 (Raw Sources)",
+        desc: "位于 `raw/` 物理目录，代表不可篡改的“绝对信源真实”。包含外部学术论文 (`papers/`)、微信/Slack纪要 (`clippings/`) 以及研讨纪要 (`transcripts/`)。一旦写入禁止任何硅基模型自主修改。"
+      },
+      l2: {
+        title: "L2 单信源原子总结层 (Summaries)",
+        desc: "位于 `wiki/summaries/` 目录下，是对单一 L0 信源提取的高保真、低噪音白盒总结。只允许在此提取出来的结论下打上超链接至 L1 概念，实现认知溯源纯洁度。"
+      },
+      l3: {
+        title: "L3 跨域多跳综合集成层 (Syntheses)",
+        desc: "位于 `wiki/syntheses/` 下。在梦境周期（Dream Cycle）中，模型通过联想发现多个独立 L2 总结间的隐性关联，合成的高集成度、富含跨域涌现洞察的终极知识综述。是人类高层决策的核心白盒参考。"
+      },
+      visual: {
+        title: "Sensory Layer: 视觉感官超通路 (Neural Artifacts)",
+        desc: "位于 `visuals/`。将高度抽象或纯公式的黑盒数据（如 CIELAB 色彩、安全芯片算法网格）直接在前端生成响应式、带滑块交互的可探索文档（Explorable Explanations），利用人类视觉通路重塑人机协作密度。"
+      },
+      index: {
+        title: "Index.md (知识大盘索引)",
+        desc: "位于 `wiki/index.md`。代表系统级内容图谱指针。记录所有节点的类型（Concept/Entity）与梯度状态，是模型与人类快速寻找知识、执行 node traversal 探路的终极罗盘。"
+      },
+      log: {
+        title: "Log.md (系统运作时间日志)",
+        desc: "位于 `wiki/log.md`。采用严格前缀时间戳，追加记录每一次 ingest、梦境合并、lint 体检，展示系统的活性运作脉搏，也是 Dream 周期扫描过去 24 小时知识动态的信号依据。"
+      }
+    };
+
+    function showArchInfo(layerId) {
+      // Toggle active states on SVG nodes
+      document.querySelectorAll('.svg-node').forEach(node => {
+        node.classList.remove('active');
+      });
+      document.getElementById('layer-' + layerId).classList.add('active');
+
+      const overlay = document.getElementById('arch-overlay');
+      const titleEl = document.getElementById('overlay-title');
+      const descEl = document.getElementById('overlay-desc');
+
+      titleEl.innerText = archDescriptions[layerId].title;
+      descEl.innerText = archDescriptions[layerId].desc;
+
+      overlay.style.display = 'block';
+      gsap.fromTo(overlay, {opacity: 0, y: 15}, {opacity: 1, y: 0, duration: 0.3});
+    }
+
+    // Default trigger first architecture layer info
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        showArchInfo('l2');
+      }, 1000);
+    });
+
+    // Metabolic pipeline simulation code
+    const stepData = {
+      1: {
+        phase: "Phase 1: File Encoding (文件编码)",
+        title: "Pre-Ingest: 文件清洗与直读数字化",
+        cmd: "/wiki-pre-ingest",
+        desc: "当把一篇开放复杂巨系统论文拖入 `raw/inbox/` 时，Pre-Ingest 模块自动启动。检测到无法直读的二进制格式时，调用多模态 OCR 进行视觉逐页转译，生成 100% 格式对齐的 <strong>.md 旁路文件</strong>，确立物理认知起点的白盒化。",
+        terminal: [
+          { type: 'info', text: '[system] Scanning raw/inbox/ for incoming files...' },
+          { type: 'warn', text: '[detect] Found: raw/inbox/qian-xuesen-open-complex-giant-system-and-methodology.pdf (scanned PDF)' },
+          { type: 'info', text: '[OCR] Launching Multimodal OCR Engine...' },
+          { type: 'info', text: '[OCR] Transcribing Page 1/15... (detected LaTeX equations and system flowcharts)' },
+          { type: 'success', text: '[write] Created sidecar Markdown: raw/papers/1990/01/01/qian-xuesen-open-complex-giant-system-and-methodology.md' },
+          { type: 'success', text: '[log] Added event to wiki/log.md | Pre-ingest completed.' }
+        ]
+      },
+      2: {
+        phase: "Phase 2: Distill Generation (原子归纳)",
+        title: "Ingest: 单信源认知提炼与高保真总结",
+        cmd: "/wiki-ingest [path]",
+        desc: "对 L0 物理就绪的文件进行单源认知加工。硅基 Agent 读取内容，总结出 L2 Distilled Summary，并自动在其中提取未建档的 <strong>Entities（实体）</strong> 和 <strong>Concepts（概念）</strong>，写入 hippocampus-buffer.md 进行前科学孵化。",
+        terminal: [
+          { type: 'info', text: '[ingest] Executing /wiki-ingest on papers/1990/01/01/qian-xuesen-open-complex-giant-system-and-methodology.md' },
+          { type: 'info', text: '[extract] Analyzing semantic tokens... Identifying core axioms of OCGS...' },
+          { type: 'success', text: '[distill] L2 distil file created: wiki/summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md' },
+          { type: 'warn', text: '[buffer] Detected thin concept: [[open-complex-giant-system]]. Writing to hippocampus-buffer.md' },
+          { type: 'success', text: '[qmd] Updating lexical-vector indices...' },
+          { type: 'info', text: '[audit] Ingest processing done. Visual Audit Gate triggered.' }
+        ]
+      },
+      3: {
+        phase: "Phase 3: Sovereignty Check (主权守卫)",
+        title: "Audit: 碳硅协同双向视觉审查",
+        cmd: "python3 audit-engine.py",
+        desc: "<strong>系统核心安全门槛。</strong> Ingest 产生的 Git 差分和概念拓扑会被编译为 manifest，在本地 <code>http://localhost:8420</code> 渲染成动态拓扑图。人类专家对拓扑突触进行视觉审阅，批准后通过接口将反馈写入 <code>audit_feedback.json</code> 进行<b>直觉落锁</b>。",
+        terminal: [
+          { type: 'info', text: '[audit] Compiling git diff and newly generated wikilinks...' },
+          { type: 'success', text: '[manifest] Compiled audit manifest (manifest.json) | Created 8 edges, 3 nodes' },
+          { type: 'info', text: '[server] Local audit server running on http://localhost:8420' },
+          { type: 'info', text: '[wait] Waiting for Carbon intuitive lock approval...' },
+          { type: 'success', text: '[API] POST /api/approve received. Carbon-user approved the diff.' },
+          { type: 'success', text: '[write] Saved feedback details to wiki/maintenance/audit_feedback.json' }
+        ]
+      },
+      4: {
+        phase: "Phase 4: Knowledge Retrieval (探针索引)",
+        title: "Query: 基于 QMD 语义网络的上下文微量检索",
+        cmd: "qmd query --type vec [intent]",
+        desc: "大模型不再需要强行用提示词携带庞大文本，而是利用 <strong>QMD 搜索服务器</strong> 执行 BM25 关键词与向量（Hybrid Vector）混合检索，按知识图谱关联精准取指，彻底消除大模型阅读的长文噪音，大幅提升去幻觉效率。",
+        terminal: [
+          { type: 'info', text: '[QMD] Received vector query for: "开放复杂巨系统与从定性到定量综合集成方法"' },
+          { type: 'info', text: '[QMD] Executing BM25 lexical lookup & Vector Cosine similarity...' },
+          { type: 'success', text: '[QMD] Found Node: wiki/concepts/system-science/open-complex-giant-system.md (Score: 0.96)' },
+          { type: 'success', text: '[QMD] Found Node: wiki/summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md (Score: 0.89)' },
+          { type: 'info', text: '[system] Injecting precise chunks into model context window.' }
+        ]
+      },
+      5: {
+        phase: "Phase 5: Cognitive Midwifery (认知助产)",
+        title: "Socratic: 苏格拉底引导发现与认知焊接",
+        cmd: "/wiki-socratic",
+        desc: "根据<b>启发式导师架构</b>开展实时对话。模型绝不直接输出答案，而是主动发现人类思考的逻辑真空，抛出<strong>“Aporia / 困惑陷阱”</strong>，随后给出物理/感官的具身隐喻支架，引导人类自己完成认知的闭环焊接。",
+        terminal: [
+          { type: 'info', text: '[socratic] Initializing Guided Discovery state machine...' },
+          { type: 'info', text: '[state] Moved to INF-GATHER (evaluating user background understanding)' },
+          { type: 'warn', text: '[aporia] Triggering Aporia: Pointing out contradiction in user\'s reductionist hypothesis.' },
+          { type: 'info', text: '[scaffold] Generating Embodied Scaffolding: Visual comparison of simple vs giant system hierarchy' },
+          { type: 'success', text: '[weld] User achieved Anamnesis (顿悟). Cognitive welding established.' }
+        ]
+      },
+      6: {
+        phase: "Phase 6: Consolidation (梦境重构)",
+        title: "Dream: 离线记忆整合与分子缝合",
+        cmd: "/wiki-dream",
+        desc: "模拟大脑深度睡眠，一般定时或手动触发。模型读取 <code>audit_feedback.json</code>，扫描 24 小时日志，执行<strong>“跨域碰撞”</strong>。根据自适应收敛政策（Halt Policy）控制搜索深度，将缓冲区中多次闪烁的弱信号正式<b>晋升为新皮层正式节点</b>，整理分子图谱。",
+        terminal: [
+          { type: 'info', text: '[dream] Initializing dream cycle offline consolidation...' },
+          { type: 'info', text: '[extract] Loading alignment rules from audit_feedback.json...' },
+          { type: 'info', text: '[collision] Hop 1: QMD multi-link search... Hop 2: Relational mapping convergence...' },
+          { type: 'warn', text: '[halt] Semantic delta < 10%. Convergence criteria met. Halting recursion.' },
+          { type: 'success', text: '[promote] Promoted buffer concept [[open-complex-giant-system]] to wiki/concepts/system-science/' },
+          { type: 'success', text: '[synthesize] Compiled L3 synthesis: wiki/syntheses/system-science/metasynthesis-consolidation-report-2026-05-20.md' }
+        ]
+      },
+      7: {
+        phase: "Phase 7: Vision Superhighway (高速公路)",
+        title: "Visual: 高带宽感官工件视觉渲染",
+        cmd: "/wiki-visual",
+        desc: "针对极其晦涩或高度敏感的科学原理节点，系统将文本转化成高响应、带滑块交互的静态 HTML 网页（如 CIELAB 3D 模型或色彩沙盒交互）。利用人类视网膜的三分之一高带宽通路，彻底粉碎 Markdown 文本的信息瓶颈。",
+        terminal: [
+          { type: 'info', text: '[visual] Parsing concept node details: wiki/concepts/system-science/open-complex-giant-system.md' },
+          { type: 'info', text: '[generate] Constructing SVG interactive sandbox with range inputs...' },
+          { type: 'success', text: '[write] Created static HTML visual: visuals/noetic-science/2026/05/20/qian-xuesen-noetic-slides/slides/02-metasynthesis-hwme.html' },
+          { type: 'info', text: '[weld] Linking visual page back to source Wiki concept node frontmatter...' },
+          { type: 'success', text: '[update] Source concept page updated with Reciprocal Visual Link.' }
+        ]
+      },
+      8: {
+        phase: "Phase 8: Immune Audit (系统免疫)",
+        title: "Lint: 全量网络结构语法健康体检",
+        cmd: "/wiki-lint",
+        desc: "系统的“免疫体检”。定期遍历所有 `wiki/` 目录下的 Markdown 文件，校验内部连接的大小写规范（严格 kebab-case）、物理目录层级，检索是否存在断链（Broken Links）、孤立节点（Orphans），发现异常时自动报警并写入健康日志。",
+        terminal: [
+          { type: 'info', text: '[lint] Scanning 197 documents across system-science, noetic-science, behavioral-science...' },
+          { type: 'warn', text: '[broken-link] Found broken link: [[Open-Complex-Giant-System]] in L2 summaries. (Should be lowercase kebab-case)' },
+          { type: 'warn', text: '[orphan] Found orphan node: wiki/concepts/system-science/metasynthetic-methodology.md (no inbound links)' },
+          { type: 'success', text: '[heal] Auto-fixing casing link: [[Open-Complex-Giant-System]] -> [[open-complex-giant-system]]' },
+          { type: 'info', text: '[report] Audit finished. Health index: 99.1%. Saved details to wiki/maintenance/reports/' }
+        ]
+      }
+    };
+
+    function selectStep(stepNum) {
+      // Toggle active classes on steps menu
+      document.querySelectorAll('.nav-step').forEach((el, index) => {
+        if(index + 1 === stepNum) el.classList.add('active');
+        else el.classList.remove('active');
+      });
+
+      const data = stepData[stepNum];
+      document.getElementById('step-phase').innerText = data.phase;
+      document.getElementById('step-title').innerText = data.title;
+      document.getElementById('step-command').innerText = data.cmd;
+      document.getElementById('step-desc').innerHTML = data.desc;
+
+      // Reset and trigger terminal simulation animation
+      const terminal = document.getElementById('terminal-output');
+      terminal.innerHTML = '';
+      
+      data.terminal.forEach((line, idx) => {
+        const div = document.createElement('div');
+        div.className = `sim-line ${line.type}`;
+        div.innerText = line.text;
+        terminal.appendChild(div);
+
+        // Animate line in sequence
+        gsap.to(div, {
+          opacity: 1,
+          y: 0,
+          duration: 0.3,
+          delay: idx * 0.25,
+          ease: "power1.out"
+        });
+      });
+    }
+
+    // Initialize first step simulation on load
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        selectStep(1);
+      }, 1000);
+    });
+
+    // Navigation active state updates on scroll
+    window.addEventListener('scroll', () => {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      let currentSectionId = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 150;
+        if (pageYOffset >= sectionTop) {
+          currentSectionId = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSectionId}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Expand all pipeline steps for printing
+    let originalTimeline = null;
+    window.addEventListener('beforeprint', () => {
+      const timelineContainer = document.querySelector('.timeline-container');
+      if (timelineContainer) {
+        originalTimeline = timelineContainer.cloneNode(true);
+        
+        const expanded = document.createElement('div');
+        expanded.className = 'print-timeline-expanded';
+        
+        Object.keys(stepData).forEach(stepNum => {
+          const step = stepData[stepNum];
+          const stepDiv = document.createElement('div');
+          stepDiv.className = 'print-step-item glass-card';
+          stepDiv.style.marginBottom = '2rem';
+          stepDiv.style.padding = '2rem';
+          stepDiv.style.borderRadius = '14px';
+          stepDiv.style.background = 'rgba(255, 255, 255, 0.02)';
+          stepDiv.style.border = '1px solid rgba(255, 255, 255, 0.05)';
+          stepDiv.style.pageBreakInside = 'avoid';
+          
+          let terminalHtml = '';
+          step.terminal.forEach(line => {
+            terminalHtml += `<div class="sim-line ${line.type}" style="opacity:1; transform:none; margin-bottom:0.4rem; font-family:\'JetBrains Mono\',monospace; font-size:0.85rem;">${line.text}</div>`;
+          });
+          
+          stepDiv.innerHTML = `
+            <div style="font-family:\'JetBrains Mono\',monospace; color:var(--cyan); font-size:0.8rem; text-transform:uppercase; margin-bottom:0.5rem; font-weight:700;">${step.phase}</div>
+            <h3 style="color:#fff; margin:0 0 1rem 0; font-size:1.3rem; font-weight:700;">${step.title}</h3>
+            <div class="cmd-box" style="margin-bottom:1rem; padding: 0.5rem 1rem; background: rgba(0,0,0,0.3); border-radius: 6px; font-family:\'JetBrains Mono\',monospace; font-size:0.9rem;"><span class="cmd-prompt" style="color:var(--pink); margin-right:0.5rem;">$</span><span style="color:#fff;">${step.cmd}</span></div>
+            <p style="margin-bottom:1.5rem; color:var(--text-muted); font-size:0.95rem; line-height:1.6;">${step.desc}</p>
+            <div class="terminal-shell" style="background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.04); border-radius:8px; padding:1.25rem;">
+              <div class="terminal-header" style="display:flex; gap:0.4rem; margin-bottom:0.75rem; align-items:center;">
+                <span class="dot red" style="width:10px; height:10px; border-radius:50%; background:#ff5f56;"></span>
+                <span class="dot yellow" style="width:10px; height:10px; border-radius:50%; background:#ffbd2e;"></span>
+                <span class="dot green" style="width:10px; height:10px; border-radius:50%; background:#27c93f;"></span>
+                <span class="shell-title" style="margin-left:0.5rem; font-size:0.75rem; font-family:\'JetBrains Mono\',monospace; color:var(--text-muted); font-weight:700;">CLI ENVIRONMENT</span>
+              </div>
+              <div class="terminal-body" style="padding:0;">${terminalHtml}</div>
+            </div>
+          `;
+          expanded.appendChild(stepDiv);
+        });
+        
+        timelineContainer.parentNode.replaceChild(expanded, timelineContainer);
+      }
+    });
+    
+    window.addEventListener('afterprint', () => {
+      const expanded = document.querySelector('.print-timeline-expanded');
+      if (expanded && originalTimeline) {
+        expanded.parentNode.replaceChild(originalTimeline, expanded);
+        selectStep(1);
+      }
+    });
+
+  </script>
+</body>
+</html>

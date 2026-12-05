@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交互式分享：大成智慧与以美启真</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800;900&family=Noto+Sans+SC:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030303;
+            --text-primary: #f5f5f7;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #9c27b0;
+            --accent-gold: #ffaa00;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ── Navigation Bar ── */
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 40px; height: 60px;
+            background: rgba(3, 3, 3, 0.85);
+            backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .logo {
+            font-family: 'Outfit', sans-serif; font-weight: 900;
+            font-size: 1.15rem; letter-spacing: 3px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .logo span { color: var(--accent-cyan); text-shadow: 0 0 10px rgba(0, 240, 255, 0.3); }
+        .logo .tag {
+            font-size: 0.65rem; font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 170, 0, 0.1); border: 1px solid rgba(255, 170, 0, 0.25);
+            color: var(--accent-gold); padding: 2px 6px; border-radius: 4px; letter-spacing: 0.5px;
+        }
+        .nav-links { display: flex; gap: 6px; }
+        .nav-link {
+            padding: 8px 14px; font-size: 0.8rem; letter-spacing: 0.5px;
+            color: rgba(255,255,255,0.45); cursor: pointer;
+            border-radius: 6px; transition: all 0.25s ease;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid transparent;
+        }
+        .nav-link:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
+        .nav-link.active {
+            color: var(--accent-cyan); background: rgba(0, 240, 255, 0.08);
+            border-color: rgba(0, 240, 255, 0.2);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.2);
+        }
+
+        /* ── Back to Wiki Node Link ── */
+        .wiki-return {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+            color: rgba(255,255,255,0.4); text-decoration: none;
+            display: flex; align-items: center; gap: 6px;
+            border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 6px;
+            transition: all 0.3s;
+        }
+        .wiki-return:hover {
+            color: var(--accent-cyan); border-color: rgba(0, 240, 255, 0.3);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        /* ── Main Frame ── */
+        #slide-frame {
+            flex: 1; width: 100%; border: none;
+            margin-top: 60px; /* nav height */
+        }
+
+        /* ── Progress Indicators ── */
+        #progress-bar {
+            position: fixed; bottom: 0; left: 0; height: 3px; z-index: 100;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-gold));
+            transition: width 0.4s ease;
+        }
+        #page-counter {
+            position: fixed; bottom: 15px; right: 40px; z-index: 100;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+            color: rgba(255,255,255,0.3); letter-spacing: 2px;
+        }
+        #key-hint {
+            position: fixed; bottom: 15px; left: 40px; z-index: 100;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+            color: rgba(255,255,255,0.2); letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <span>NOETIC</span> OS <div class="tag">METASYNTESIS</div>
+        </div>
+        <div class="nav-links" id="nav-links">
+            <div class="nav-link active" data-index="0">00. 封面</div>
+            <div class="nav-link" data-index="1">01. 思维三维</div>
+            <div class="nav-link" data-index="2">02. 综合集成</div>
+            <div class="nav-link" data-index="3">03. 以美启真</div>
+            <div class="nav-link" data-index="4">04. 度数沙盘</div>
+            <div class="nav-link" data-index="5">05. 人机海马</div>
+            <div class="nav-link" data-index="6">06. 启发助产</div>
+            <div class="nav-link" data-index="7">07. 看板落锁</div>
+        </div>
+        <a href="../../../../wiki/index.md" class="wiki-return" title="返回知识看板">
+            ← WIKI INDEX
+        </a>
+    </nav>
+
+    <iframe id="slide-frame" src="slides/00-cover.html"></iframe>
+    <div id="progress-bar" style="width: 0%"></div>
+    <div id="page-counter">1 / 8</div>
+    <div id="key-hint">← → 翻页 | ESC 封面 | BACKSPACE 返回看板</div>
+
+    <script>
+        const slides = [
+            'slides/00-cover.html',
+            'slides/01-three-thinking-modes.html',
+            'slides/02-metasynthesis-hwme.html',
+            'slides/03-aesthetics-revealing-truth.html',
+            'slides/04-du-vs-shu-simulator.html',
+            'slides/05-cognitive-os-architecture.html',
+            'slides/06-heuristic-tutor.html',
+            'slides/07-summary.html'
+        ];
+
+        let current = 0;
+        const frame = document.getElementById('slide-frame');
+        const progressBar = document.getElementById('progress-bar');
+        const pageCounter = document.getElementById('page-counter');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function goTo(index) {
+            if (index < 0 || index >= slides.length) return;
+            current = index;
+            frame.src = slides[current];
+            progressBar.style.width = ((current + 1) / slides.length * 100) + '%';
+            pageCounter.textContent = (current + 1) + ' / ' + slides.length;
+            navLinks.forEach((link, i) => {
+                link.classList.toggle('active', i === current);
+            });
+        }
+
+        // Nav click
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => goTo(parseInt(link.dataset.index)));
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                goTo(current + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                goTo(current - 1);
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                goTo(0);
+            } else if (e.key === 'Backspace') {
+                // Return to Wiki Index
+                window.location.href = '../../../../wiki/index.md';
+            }
+        });
+
+        // Initialize
+        goTo(0);
+    </script>
+</body>
+</html>

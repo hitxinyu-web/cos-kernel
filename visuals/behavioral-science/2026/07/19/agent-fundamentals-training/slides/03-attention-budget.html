@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attention Budget</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .lab { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+        .stack-bars { display: flex; flex-direction: column; gap: 14px; }
+        .layer-row { display: grid; grid-template-columns: 110px 1fr 56px; gap: 10px; align-items: center; }
+        .layer-row .name { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--muted); }
+        .layer-row .val { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--cyan); text-align: right; }
+        .gauge-wrap { display: flex; flex-direction: column; gap: 16px; }
+        .big-gauge {
+            height: 28px; border-radius: 999px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            overflow: hidden; position: relative;
+        }
+        .big-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--green), var(--cyan), var(--amber), var(--red));
+            background-size: 200% 100%;
+            transition: width 0.25s ease;
+        }
+        .rot-badge {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+        .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <a class="wiki-link" href="../../../../../../../wiki/concepts/behavioral-science/attention-budget.md" target="_parent">[[attention-budget]] · [[context-rot]]</a>
+        <div class="tag">03 · ATTENTION BUDGET · 上下文腐烂 (Ch1)</div>
+        <h2>注意力有预算，塞满会<span class="grad-warm">腐烂</span></h2>
+        <p class="sub">窗口不是硬盘——能装下 ≠ 能用好。每多塞低信号 token，就在稀释有效注意力（attention budget），导致 context rot。</p>
+
+        <div class="lab">
+            <div class="glass panel stack-bars grow">
+                <div class="row" style="justify-content:space-between">
+                    <strong>沙盘 · 一次推理的上下文构成</strong>
+                    <span class="chip on" id="total-chip">0 / 100%</span>
+                </div>
+                <div id="layers"></div>
+                <div class="insight small">
+                    拖动滑块：观察「总占用」上升时，右侧 <strong>有效推理余量</strong> 与 <strong>腐烂风险</strong> 如何变化。原则：优先高信号、可行动的 token。
+                </div>
+            </div>
+            <div class="gauge-wrap grow">
+                <div class="glass panel">
+                    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+                        <span class="mono tiny">WINDOW OCCUPANCY</span>
+                        <span class="mono" id="occ-label" style="color:var(--cyan)">0%</span>
+                    </div>
+                    <div class="big-gauge"><div class="big-fill" id="occ-fill" style="width:0%"></div></div>
+                    <div class="pair" style="margin-top:16px">
+                        <div>
+                            <div class="mono tiny muted">EFFECTIVE HEADROOM</div>
+                            <div class="rot-badge" id="headroom" style="color:var(--green)">100</div>
+                        </div>
+                        <div>
+                            <div class="mono tiny muted">ROT RISK</div>
+                            <div class="rot-badge" id="rot" style="color:var(--green)">LOW</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass panel stack" style="flex: 1; overflow-y: auto; padding: 14px 16px;">
+                    <h3 style="font-size:0.95rem; margin-bottom:4px; color:var(--cyan)">🧠 核心机理与失效原因 (Physics of Context Rot)</h3>
+                    <div class="small" style="line-height:1.5; display:flex; flex-direction:column; gap:8px">
+                        <div>
+                            <strong>1. 自注意力稀释 (Attention Dilution)</strong>：
+                            在 Transformer 的 $O(N^2)$ 成对注意力计算中，每个 Token 获得的权重是通过 Softmax 归一化分配的。随着序列长度 $N$ 的增长，对单个 Token 的注意力权重被稀释。
+                            <br><span style="color:var(--amber)">【💡 认知并行】：这与人类大脑在 <strong>Sweller 认知负荷理论 (CLT)</strong> 下的表现高度一致。无用的低信号 Token（如冗余的 JSON 返回值或堆栈日志）充当了“外在认知负荷 (Extraneous Cognitive Load)”，分裂了注意力空间，导致任务崩塌。</span>
+                        </div>
+                        <div>
+                            <strong>2. RoPE 位置编码衰减与外推限制</strong>：
+                            现代 LLM（如 Llama/Claude）采用旋转位置嵌入（RoPE）。RoPE 通过正弦波频率的旋转来编码相对位置。当上下文长度超越预训练阈值时，超长距离的位置旋转量超出其分布范围，高频分量严重衰减，直接导致模型对远距离信息的关联能力<strong>绝对退化</strong>。
+                        </div>
+                        <div>
+                            <strong>3. 澄清误区：KV Cache 不是注意力容量</strong>：
+                            KV Cache 是一种<strong>硬件推理加速技术</strong>，通过在内存中缓存 Key 和 Value 矩阵来避免自回归时的重复投影计算。它能够显著加快 Decode 速度，但<strong>绝对不增加</strong>模型本身的语义注意力预算（Attention Budget）与推理精度。
+                        </div>
+                        <div>
+                            <strong>4. 腐烂表现 (Context Rot Symptoms)</strong>：
+                            模型发生“上下文焦虑（Context Anxiety）”，表现为忘记初始系统指令、反复执行已报错的工具、以及输出无意义的占位符（Stubs）。
+                        </div>
+                        <div style="margin-top: 4px; padding: 10px; border: 1px dashed rgba(0, 240, 255, 0.25); border-radius: 8px; background: rgba(0,0,0,0.15)">
+                            <strong style="color:var(--cyan); font-size:0.85rem">🧠 注意力机制测验：</strong>
+                            <p style="font-size:0.78rem; margin: 4px 0 8px 0">当会话总上下文堆叠达 100K 且开始胡乱重复调用已报错的工具时，哪种解法是治本之策？</p>
+                            <div style="display:flex; gap:8px">
+                                <button class="btn ghost small" onclick="checkBudgetQuiz(this, false)" style="padding:4px 8px; font-size:0.75rem">A. 换用支持 1M 窗口的更大模型</button>
+                                <button class="btn ghost small" onclick="checkBudgetQuiz(this, true)" style="padding:4px 8px; font-size:0.75rem">B. 重置会话 (Context Reset) 并外置进度</button>
+                            </div>
+                            <div id="budget-quiz-ans" style="font-size:0.75rem; margin-top:6px; min-height:16px; color:var(--muted)"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="footer-hint">KV Cache 缓存计算，但无法阻止 Softmax 注意力稀释</p>
+    </div>
+    <script>
+        const layers = [
+            { id: 'sys', name: 'System / tools', color: '#00f0ff', v: 12 },
+            { id: 'mem', name: 'Memory / notes', color: '#8a2be2', v: 8 },
+            { id: 'hist', name: 'Chat history', color: '#00ffaa', v: 18 },
+            { id: 'rag', name: 'RAG / docs', color: '#ffb020', v: 15 },
+            { id: 'tool', name: 'Tool outputs', color: '#ff2d95', v: 10 },
+            { id: 'out', name: 'Output reserve', color: '#ff4466', v: 8 }
+        ];
+
+        const root = document.getElementById('layers');
+        layers.forEach(L => {
+            const row = document.createElement('div');
+            row.className = 'layer-row';
+            row.innerHTML = `
+                <div class="name">${L.name}</div>
+                <input type="range" min="0" max="40" value="${L.v}" id="r-${L.id}">
+                <div class="val" id="v-${L.id}">${L.v}%</div>`;
+            root.appendChild(row);
+            row.querySelector('input').addEventListener('input', e => {
+                L.v = +e.target.value;
+                document.getElementById('v-' + L.id).textContent = L.v + '%';
+                update();
+            });
+        });
+
+        function update() {
+            const total = layers.reduce((s, L) => s + L.v, 0);
+            const occ = Math.min(100, total);
+            document.getElementById('total-chip').textContent = total + ' / 100%';
+            document.getElementById('occ-label').textContent = occ + '%';
+            document.getElementById('occ-fill').style.width = occ + '%';
+            const head = Math.max(0, 100 - total);
+            document.getElementById('headroom').textContent = head;
+            document.getElementById('headroom').style.color =
+                head > 40 ? 'var(--green)' : head > 15 ? 'var(--amber)' : 'var(--red)';
+            let rot = 'LOW', c = 'var(--green)';
+            if (total >= 85) { rot = 'CRITICAL'; c = 'var(--red)'; }
+            else if (total >= 65) { rot = 'HIGH'; c = 'var(--pink)'; }
+            else if (total >= 45) { rot = 'MED'; c = 'var(--amber)'; }
+            document.getElementById('rot').textContent = rot;
+            document.getElementById('rot').style.color = c;
+        }
+
+        window.checkBudgetQuiz = function(btn, isCorrect) {
+            const ansDiv = document.getElementById('budget-quiz-ans');
+            if (isCorrect) {
+                ansDiv.innerHTML = '<span style="color:var(--green)">✓ 恭喜答对！Context Reset（重启 Agent 会话）是治愈 Context Rot（上下文腐烂）的根本手段。即便模型支持 1M 或无限长窗口，自注意力稀释物理极限依旧存在，单纯开大窗口只会增加延迟与幻觉。</span>';
+            } else {
+                ansDiv.innerHTML = '<span style="color:var(--red)">✗ 答错了。换用大窗口模型仅解决“装得下”，但无法阻碍 Softmax 对注意力的稀释（即模型依然会因为高噪 Token 太多而变笨）。</span>';
+            }
+        };
+
+        update();
+    </script>
+</body>
+</html>

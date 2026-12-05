@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors & Obsidian local state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local secrets & private scratch
+.env
+.env.*
+*.key
+*.pem
+.nlm-bundles/
+raw/inbox/
+wiki/maintenance/audit_feedback.json
+wiki/maintenance/notebooklm-sync.json

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body { overflow-y: auto; }
+        .slide { align-items: flex-start; justify-content: flex-start; padding: 35px 8% 35px; }
+        .memory-arena {
+            position: relative; min-height: 280px; display: grid;
+            grid-template-columns: 1fr 1fr; gap: 0;
+            max-width: 900px; width: 100%;
+            margin-top: 15px;
+        }
+        .brain-region {
+            height: 240px; position: relative; overflow: hidden; display: flex;
+            justify-content: center; align-items: center; border-radius: 12px;
+        }
+        .hippo { background: rgba(0,240,255,0.04); border: 1px solid rgba(0,240,255,0.15); border-right: none; border-radius: 12px 0 0 12px; }
+        .neo { background: rgba(138,43,226,0.04); border: 1px solid rgba(138,43,226,0.15); border-radius: 0 12px 12px 0; }
+        .region-title { text-align: center; font-family: 'Outfit'; font-size: 1rem; font-weight: 500; z-index: 5; pointer-events: none; }
+        
+        /* Particle container */
+        .memory-particle {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .memory-particle .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .memory-particle .label {
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+            font-weight: 500;
+        }
+
+        /* Surprise Particles (Biased Replay) */
+        .memory-particle.surprise .dot {
+            background: var(--accent-pink);
+            box-shadow: 0 0 12px var(--accent-pink);
+        }
+        .memory-particle.surprise .label {
+            color: var(--accent-pink);
+            text-shadow: 0 0 5px rgba(255,0,127,0.4);
+        }
+
+        /* Noise Particles (Signal Decay) */
+        .memory-particle.noise .dot {
+            background: #666;
+            box-shadow: 0 0 4px rgba(255,255,255,0.1);
+        }
+        .memory-particle.noise .label {
+            color: #888;
+        }
+
+        /* Legend box */
+        .replay-legend {
+            display: flex;
+            gap: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <span class="section-tag">06. MEMORY CONSOLIDATION</span>
+        <h2><span class="gradient-text">双系统</span>与有偏回放 (Biased Replay)</h2>
+        <p class="subtitle" style="margin-bottom: 20px;">
+            基于有偏回放机制：梦境周期不会平等回放所有片段，而是精准挑选<b>惊奇/高预测误差信号</b>进行强固，常规噪音则在几秒内自发衰减！
+        </p>
+
+        <!-- CLS Explanation -->
+        <div class="glass-panel" style="margin-bottom: 15px; max-width: 900px; width: 100%; text-align: left; padding: 18px 25px; border-left: 4px solid var(--accent-purple);">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="color: #fff; font-family: 'Outfit'; font-size: 1.1rem; margin: 0;">McClelland 互补学习系统 (CLS) 与 Kumaran 有偏回放机制</h3>
+                <div class="replay-legend">
+                    <div class="legend-item">
+                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent-pink); box-shadow:0 0 8px var(--accent-pink);"></span>
+                        <span style="color:var(--accent-pink); font-weight:bold;">惊奇信号 (有偏回放)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#666;"></span>
+                        <span style="color:#888;">背景噪音 (信号衰减)</span>
+                    </div>
+                </div>
+            </div>
+            <p style="color: var(--text-secondary); margin: 8px 0; line-height: 1.6; font-size: 0.9rem;">
+                在离线睡眠周期中，神经网络需要经历一个<b>“抗突触饱和”</b>的清洗机制。高惊奇值（Surprise）的概念被加速回放到新皮层缝合成 Schema，而冗杂的多余关联则会被快速弱化消除。
+            </p>
+        </div>
+
+        <!-- Memory Animation -->
+        <div class="glass-panel memory-arena" style="margin-bottom: 15px;">
+            <div class="brain-region hippo" id="hippo-zone">
+                <div class="region-title" style="color: var(--accent-cyan);">海马体 (Hippocampus)<br><span style="font-size:0.8rem; font-weight: 300;">[短期高频缓冲区]</span></div>
+            </div>
+            
+            <div style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 20;">
+                <button class="next-btn" id="consolidate-btn" style="background: var(--bg-color); box-shadow: 0 0 20px rgba(0,240,255,0.2);">启动梦境周期 (Dream Cycle)</button>
+                <button class="next-btn" id="reset-memory-btn" style="display: none; border-color: var(--text-secondary); color: var(--text-secondary);">重置记忆池</button>
+            </div>
+            
+            <div class="brain-region neo" id="neo-zone">
+                <div class="region-title" style="color: var(--accent-purple);" id="neo-title">新皮层 (Neocortex)<br><span style="font-size:0.8rem; font-weight: 300;">[Wiki 长期全局网状图谱]</span></div>
+            </div>
+        </div>
+
+        <!-- CLS Methodology + Citation -->
+        <div id="citation-card" style="opacity: 0; transform: translateY(20px); width: 100%; max-width: 900px;">
+            <div class="steps-row" style="margin-bottom: 15px;">
+                <div class="step-card" style="background: rgba(255,255,255,0.02); border-top: 3px solid var(--accent-cyan);">
+                    <strong style="color: var(--accent-cyan);">01. 模式提取 (Pattern Ext)</strong>
+                    <span>扫描短期缓冲区，快速剔除无关背景噪点</span>
+                </div>
+                <div class="step-card" style="background: rgba(255,0,127,0.05); border-top: 3px solid var(--accent-pink);">
+                    <strong style="color: var(--accent-pink);">02. 惊奇重演 (Biased Replay)</strong>
+                    <span>将高惊奇颗粒加速广播发射至长期图谱</span>
+                </div>
+                <div class="step-card" style="background: rgba(138,43,226,0.05); border-top: 3px solid var(--accent-purple);">
+                    <strong style="color: var(--accent-purple);">03. 概念合成 (Integration)</strong>
+                    <span>完成突触连接，将孤立认知缝合进入常驻主线</span>
+                </div>
+                <div class="step-card" style="background: rgba(0,240,255,0.05); border-top: 3px solid var(--accent-green);">
+                    <strong style="color: var(--accent-green);">04. 自适应衰减 (Decay)</strong>
+                    <span>常规非惊奇节点彻底剪枝，杜绝灾难性遗忘</span>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="border-left: 4px solid var(--accent-cyan); text-align: left; padding: 15px 25px;">
+                <div style="font-size: 0.75rem; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 5px;">学术引证 (Theoretical Backing)</div>
+                <div style="font-weight: 500; font-size: 0.95rem; margin-bottom: 3px;">What learning systems do: Replay and Consolidation under Biased Error Steered Reorganization.</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Kumaran, D., Hassabis, D., & McClelland, J. L. (2016). <i>Trends in Cognitive Sciences</i>.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const hippoZone = document.getElementById('hippo-zone');
+        const neoZone = document.getElementById('neo-zone');
+        const consolidateBtn = document.getElementById('consolidate-btn');
+        const resetMemoryBtn = document.getElementById('reset-memory-btn');
+        const neoTitle = document.getElementById('neo-title');
+
+        const surpriseConcepts = [
+            { text: 'Aporia (困惑)', type: 'surprise' },
+            { text: 'HK效应 (感受差异)', type: 'surprise' },
+            { text: '10° Palm视场', type: 'surprise' },
+            { text: '对角分割 (具身几何)', type: 'surprise' }
+        ];
+
+        const noiseConcepts = [
+            { text: '无关闲聊', type: 'noise' },
+            { text: '测色仪编号 #3829', type: 'noise' },
+            { text: '日期：2026-05-18', type: 'noise' },
+            { text: 'CSS 样式微调', type: 'noise' }
+        ];
+
+        function spawnParticles() {
+            // Remove existing particles but preserve title
+            document.querySelectorAll('.memory-particle').forEach(el => el.remove());
+
+            const allConcepts = [...surpriseConcepts, ...noiseConcepts];
+            
+            // Shuffle
+            allConcepts.sort(() => Math.random() - 0.5);
+
+            allConcepts.forEach((c, i) => {
+                const p = document.createElement('div');
+                p.className = `memory-particle ${c.type}`;
+                
+                const dot = document.createElement('span');
+                dot.className = 'dot';
+                const label = document.createElement('span');
+                label.className = 'label';
+                label.innerText = c.text;
+
+                p.appendChild(dot);
+                p.appendChild(label);
+                
+                // Position in hippoZone
+                p.style.left = (15 + Math.random() * 55) + '%';
+                p.style.top = (25 + Math.random() * 50) + '%';
+                
+                hippoZone.appendChild(p);
+                gsap.fromTo(p, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, delay: i * 0.08 });
+                
+                // If surprise, add a little dynamic float animation
+                if (c.type === 'surprise') {
+                    gsap.to(p, {
+                        y: "+=8",
+                        x: "+=5",
+                        duration: 1.5 + Math.random(),
+                        repeat: -1,
+                        yoyo: true,
+                        ease: "sine.inOut"
+                    });
+                }
+            });
+        }
+        
+        spawnParticles();
+
+        consolidateBtn.addEventListener('click', () => {
+            consolidateBtn.disabled = true;
+            consolidateBtn.innerText = "正在进行模式整合...";
+            
+            const surpriseParticles = document.querySelectorAll('.memory-particle.surprise');
+            const noiseParticles = document.querySelectorAll('.memory-particle.noise');
+            
+            const neoRect = neoZone.getBoundingClientRect();
+            const hippoRect = hippoZone.getBoundingClientRect();
+
+            // 1. Noise Particles: Rapid Signal Decay! Fades to 0 opacity quickly, never crossing the boundary.
+            noiseParticles.forEach((p, index) => {
+                gsap.killTweensOf(p);
+                gsap.to(p, {
+                    x: "+=20",
+                    y: (Math.random() > 0.5 ? "+=20" : "-=20"),
+                    opacity: 0,
+                    scale: 0.3,
+                    duration: 0.8 + Math.random() * 0.4,
+                    ease: "power1.in",
+                    onComplete: () => p.remove()
+                });
+            });
+
+            // 2. Surprise Particles: Biased Replay! Fly beautifully to Neocortex, scaling up and pulsing.
+            surpriseParticles.forEach((p, index) => {
+                gsap.killTweensOf(p);
+                
+                const destX = (neoRect.left - hippoRect.left) + 40 + (Math.random() * 110);
+                const destY = 40 + (Math.random() * 130);
+                
+                // Pulse size as it flies
+                gsap.to(p, {
+                    x: destX,
+                    y: destY,
+                    scale: 1.3,
+                    duration: 1.6 + Math.random() * 0.6,
+                    ease: "back.out(0.8)",
+                    delay: index * 0.15,
+                    onStart: () => {
+                        gsap.to(p.querySelector('.dot'), {
+                            boxShadow: '0 0 25px var(--accent-pink)',
+                            duration: 0.3
+                        });
+                    },
+                    onComplete: () => {
+                        // Change color to indicate neocortical bonding
+                        p.className = 'memory-particle surprise consolidated';
+                        p.querySelector('.dot').style.background = 'var(--accent-purple)';
+                        p.querySelector('.dot').style.boxShadow = '0 0 15px var(--accent-purple)';
+                        p.querySelector('.label').style.color = 'var(--accent-purple)';
+                        p.querySelector('.label').style.textShadow = '0 0 5px rgba(138,43,226,0.5)';
+                        
+                        // Flash and pulse Neocortex container to represent memory reception!
+                        gsap.fromTo(neoZone, 
+                            { borderLeftWidth: "6px", boxShadow: "0 0 30px rgba(138,43,226,0.4)" }, 
+                            { borderLeftWidth: "1px", boxShadow: "none", duration: 0.5, ease: "power1.out" }
+                        );
+                        
+                        // Floating micro pulse on the consolidated node
+                        gsap.to(p, {
+                            scale: 1.05,
+                            duration: 0.6,
+                            repeat: -1,
+                            yoyo: true
+                        });
+                    }
+                });
+            });
+
+            setTimeout(() => {
+                consolidateBtn.style.display = "none";
+                resetMemoryBtn.style.display = "block";
+                
+                // Flash neon-cyan borders on neoZone indicating perfect structural consolidation
+                gsap.to(neoZone, { borderColor: 'var(--accent-cyan)', duration: 0.5, yoyo: true, repeat: 3 });
+                gsap.to('#citation-card', { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" });
+            }, 3000);
+        });
+
+        resetMemoryBtn.addEventListener('click', () => {
+            gsap.to('#citation-card', { opacity: 0, y: 20, duration: 0.5 });
+            resetMemoryBtn.style.display = "none";
+            consolidateBtn.style.display = "block";
+            consolidateBtn.disabled = false;
+            consolidateBtn.innerText = "启动梦境周期 (Dream Cycle)";
+            spawnParticles();
+        });
+    </script>
+</body>
+</html>

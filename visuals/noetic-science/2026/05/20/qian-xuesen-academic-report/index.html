@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学术研讨报告 - 钱学森开放复杂巨系统与思维科学体系研讨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Noto+Sans+SC:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── Core Tokens & Styling ── */
+        :root {
+            --bg-color: #08080c;
+            --text-primary: #f5f5f7;
+            --text-secondary: #8e8e93;
+            --border-color: rgba(255, 255, 255, 0.08);
+            
+            --accent-blue: #0077ff;
+            --accent-cyan: #00f0ff;
+            --accent-purple: #a100ff;
+            --accent-pink: #ff007f;
+            --accent-gold: #ffaa00;
+            --accent-emerald: #00ff66;
+            
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --slide-width: 297mm;
+            --slide-height: 210mm;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #121216;
+            color: var(--text-primary);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── Printable Slides Shell ── */
+        .slide-page {
+            width: var(--slide-width);
+            height: var(--slide-height);
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 40px;
+            padding: 20mm;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            page-break-after: always;
+        }
+
+        /* Decorative Background Glows */
+        .slide-page::before {
+            content: '';
+            position: absolute;
+            top: -10%; left: -10%; width: 40%; height: 40%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.03) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* ── Header & Footer Styles ── */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+        .slide-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-cyan);
+            letter-spacing: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .slide-title-main {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff, var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* ── Content Layouts ── */
+        .slide-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+            height: 100%;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ── Typography & Elements ── */
+        h1.cover-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 30%, var(--accent-cyan) 70%, var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cover-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        h2 { font-family: 'Outfit', sans-serif; font-weight: 800; }
+        h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+
+        .citation {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            color: var(--accent-cyan);
+            vertical-align: super;
+            font-weight: 700;
+            margin-left: 2px;
+            cursor: pointer;
+        }
+
+        .highlight-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+        .highlight-box:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .desc-text {
+            font-size: 0.9rem;
+            color: #d1d1d6;
+            line-height: 1.6;
+        }
+
+        .bold-term {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        /* ── SVG Styling ── */
+        svg {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        /* Semantic SVG Classes using CSS Variables (Screen Mode) */
+        .svg-circle-purple { fill: rgba(161, 0, 255, 0.2); stroke: var(--accent-purple); stroke-width: 2; }
+        .svg-line-cyan { stroke: var(--accent-cyan); stroke-width: 1.5; }
+        .svg-circle-cyan { fill: #08080c; stroke: var(--accent-cyan); stroke-width: 2; }
+        .svg-label { fill: var(--text-secondary); font-family: sans-serif; font-size: 10px; text-anchor: middle; }
+        .svg-label-center { fill: #fff; font-family: 'JetBrains Mono', monospace; font-size: 10px; text-anchor: middle; }
+
+        .svg-rect-cyan { fill: rgba(0, 240, 255, 0.05); stroke: var(--accent-cyan); stroke-width: 1.5; }
+        .svg-rect-gold { fill: rgba(255, 170, 0, 0.05); stroke: var(--accent-gold); stroke-width: 1.5; }
+        .svg-arrow-pink { stroke: var(--accent-pink); stroke-width: 2; fill: none; }
+        .svg-arrow-gold { stroke: var(--accent-gold); stroke-width: 2; fill: none; }
+        .svg-text-pink { fill: var(--accent-pink); font-family: sans-serif; font-size: 9px; text-anchor: middle; }
+        .svg-text-gold { fill: var(--accent-gold); font-family: sans-serif; font-size: 9px; text-anchor: middle; }
+        
+        .svg-circle-node { fill: var(--accent-purple); }
+        .svg-path-pink { stroke: var(--accent-pink); stroke-width: 3; fill: none; }
+        .svg-circle-emerald { fill: var(--accent-emerald); stroke: #fff; stroke-width: 1.5; }
+        .svg-cross-pink { stroke: var(--accent-pink); stroke-width: 2; }
+        .svg-text-emerald { fill: var(--accent-emerald); font-family: sans-serif; font-size: 10px; text-anchor: middle; font-weight: bold; }
+        .svg-text-pink-start { fill: var(--accent-pink); font-family: sans-serif; font-size: 9px; text-anchor: start; }
+        
+        .svg-line-dash-cyan { stroke: var(--accent-cyan); stroke-width: 2.5; stroke-dasharray: 4 4; }
+        .svg-text-cyan { fill: var(--accent-cyan); font-family: sans-serif; font-size: 10px; }
+        .svg-line-thick-gold { stroke: var(--accent-gold); stroke-width: 3; }
+        .svg-text-gold-end { fill: var(--accent-gold); font-family: sans-serif; font-size: 10px; text-anchor: end; }
+        .svg-path-thick-emerald { stroke: var(--accent-emerald); stroke-width: 3; fill: none; }
+        .svg-text-emerald-bold { fill: var(--accent-emerald); font-family: sans-serif; font-size: 10px; font-weight: bold; }
+        .svg-rect-danger { fill: rgba(255, 0, 127, 0.05); stroke: var(--accent-pink); stroke-width: 1; stroke-dasharray: 2 2; }
+        .svg-text-pink-center { fill: var(--accent-pink); font-family: sans-serif; font-size: 8px; text-anchor: middle; }
+
+        /* ── Printable Media Overrides ── */
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        @media print {
+            *, *::before, *::after {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body {
+                background-color: #121216 !important;
+                color: var(--text-primary) !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .slide-page {
+                width: 297mm !important;
+                height: 210mm !important;
+                border: none !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                margin: 0 !important;
+                background-color: var(--bg-color) !important;
+                color: var(--text-primary) !important;
+                page-break-after: always !important;
+            }
+            .slide-page::before {
+                display: block !important;
+            }
+            .slide-header, .slide-footer {
+                border-color: var(--border-color) !important;
+                color: var(--text-secondary) !important;
+            }
+            /* Colorful printed headers override (Cyan glow instead of plain white) */
+            .slide-tag {
+                color: #ffaa00 !important; /* Golden Tags for contrast */
+            }
+            .slide-title-main {
+                background: none !important;
+                -webkit-background-clip: initial !important;
+                -webkit-text-fill-color: #00f0ff !important;
+                color: #00f0ff !important;
+                text-shadow: 0 0 4px rgba(0, 240, 255, 0.4) !important;
+            }
+            h1.cover-title {
+                background: none !important;
+                -webkit-background-clip: initial !important;
+                -webkit-text-fill-color: #00f0ff !important;
+                color: #00f0ff !important;
+                text-shadow: 0 0 10px rgba(0, 240, 255, 0.5) !important;
+            }
+            .cover-subtitle {
+                color: var(--text-secondary) !important;
+            }
+            .desc-text {
+                color: #d1d1d6 !important;
+            }
+            .highlight-box {
+                background-color: var(--card-bg) !important;
+                border-color: var(--border-color) !important;
+            }
+            .bold-term {
+                color: #fff !important;
+            }
+            .citation {
+                color: var(--accent-cyan) !important;
+            }
+            svg {
+                background-color: rgba(0,0,0,0.3) !important;
+                border-color: var(--border-color) !important;
+            }
+
+            /* Print-specific hardcoded hex mappings for SVGs */
+            .svg-circle-purple { stroke: #a100ff !important; fill: rgba(161, 0, 255, 0.15) !important; }
+            .svg-line-cyan { stroke: #00f0ff !important; }
+            .svg-circle-cyan { stroke: #00f0ff !important; fill: #08080c !important; }
+            .svg-label { fill: #8e8e93 !important; }
+            .svg-label-center { fill: #ffffff !important; }
+
+            .svg-rect-cyan { stroke: #00f0ff !important; fill: rgba(0, 240, 255, 0.05) !important; }
+            .svg-rect-gold { stroke: #ffaa00 !important; fill: rgba(255, 170, 0, 0.05) !important; }
+            .svg-arrow-pink { stroke: #ff007f !important; }
+            .svg-arrow-gold { stroke: #ffaa00 !important; }
+            .svg-text-pink { fill: #ff007f !important; }
+            .svg-text-gold { fill: #ffaa00 !important; }
+            
+            .svg-circle-node { fill: #a100ff !important; }
+            .svg-path-pink { stroke: #ff007f !important; }
+            .svg-circle-emerald { fill: #00ff66 !important; stroke: #ffffff !important; }
+            .svg-cross-pink { stroke: #ff007f !important; }
+            .svg-text-emerald { fill: #00ff66 !important; }
+            .svg-text-pink-start { fill: #ff007f !important; }
+            
+            .svg-line-dash-cyan { stroke: #00f0ff !important; }
+            .svg-text-cyan { fill: #00f0ff !important; }
+            .svg-line-thick-gold { stroke: #ffaa00 !important; }
+            .svg-text-gold-end { fill: #ffaa00 !important; }
+            .svg-path-thick-emerald { stroke: #00ff66 !important; }
+            .svg-text-emerald-bold { fill: #00ff66 !important; }
+            .svg-rect-danger { stroke: #ff007f !important; fill: rgba(255, 0, 127, 0.05) !important; }
+            .svg-text-pink-center { fill: #ff007f !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Cover -->
+    <section class="slide-page" id="slide-01">
+        <div class="slide-header">
+            <span class="slide-tag">ACADEMIC SHARE / 01</span>
+            <span class="slide-title-main">学术研讨报告</span>
+        </div>
+        <div class="slide-body" style="justify-content: center; align-items: flex-start;">
+            <h1 class="cover-title">钱学森开放复杂巨系统<br>与思维科学体系研讨</h1>
+            <p class="cover-subtitle">
+                结合李泽厚“以美启真”与“度与数”认识论的学术提炼与反思。<br>
+                系统整理钱学森开放复杂巨系统方法论、思维三维结构与综合集成研讨厅体系。
+            </p>
+            <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: var(--accent-cyan); border-left: 2px solid var(--accent-cyan); padding-left: 15px;">
+                <span>SPEAKER: CARBON CURATOR & Antigravity</span><br>
+                <span>DATE: 2026年5月20日</span>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>SCHEMATIC PERSPECTIVE</span>
+            <span>BIBLIOGRAPHY INCLUDED AT THE END</span>
+            <span>PAGE 01</span>
+        </div>
+    </section>
+
+    <!-- Slide 2: Open Complex Giant Systems -->
+    <section class="slide-page" id="slide-02">
+        <div class="slide-header">
+            <span class="slide-tag">SYSTEMS SCIENCE / 02</span>
+            <span class="slide-title-main">开放的复杂巨系统 (OCGS) 及其方法论</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <div class="highlight-box" style="border-left: 4px solid var(--accent-blue);">
+                        <h3 style="color: var(--accent-blue);">1. 开放的复杂巨系统定义</h3>
+                        <p class="desc-text">
+                            系统包含的子系统数量极多（达到数十万、数十亿计），且子系统种类繁多、具有多层次结构，系统与外部环境有紧密的信息与物质交互。典型如人体系统、社会系统以及人脑系统<a class="citation" href="#slide-08">[1]</a>。
+                        </p>
+                    </div>
+                    <div class="highlight-box" style="border-left: 4px solid var(--accent-purple);">
+                        <h3 style="color: var(--accent-purple);">2. 核心方法论：综合集成法</h3>
+                        <p class="desc-text">
+                            由于巨系统无法用简单的还原论或统计力学刻画，钱学森提出了<span class="bold-term">“从定性到定量综合集成方法”</span>。其本质是将专家群体的经验性“定性”认识，与计算机的“定量”计算紧密结合，进行循环论证和迭代求解<a class="citation" href="#slide-08">[1]</a>。
+                        </p>
+                    </div>
+                    <div class="highlight-box" style="border-left: 4px solid var(--accent-emerald);">
+                        <h3 style="color: var(--accent-emerald);">3. 概念的12年思想史与医学源泉</h3>
+                        <p class="desc-text">
+                            该概念经历了从“巨系统”(1979)到“复杂巨系统”(1987)再到“开放复杂巨系统”(1990)的12年螺旋演化。1987年钱学森受三位医学大师（心内科黄宛、泌尿科吴阶平、消化科张孝骞）的系统论启发，摒弃了还原论，将人体和人脑确立为复杂巨系统的活样板<a class="citation" href="#slide-08">[2]</a>。
+                        </p>
+                    </div>
+                </div>
+                <div style="height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <!-- SVG representation of Cosmos scale or Giant System hierarchy -->
+                    <svg viewBox="0 0 400 350" width="100%" height="100%">
+                        <circle cx="200" cy="175" r="140" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+                        <circle cx="200" cy="175" r="100" fill="none" stroke="rgba(255,255,255,0.1)" stroke-dasharray="5 5" />
+                        <circle cx="200" cy="175" r="60" fill="none" stroke="rgba(0, 240, 255, 0.2)" stroke-width="1.5" />
+                        <circle cx="200" cy="175" r="20" class="svg-circle-purple" />
+                        
+                        <!-- Interlinked Nodes -->
+                        <line x1="200" y1="175" x2="120" y2="100" class="svg-line-cyan" />
+                        <line x1="200" y1="175" x2="280" y2="110" class="svg-line-cyan" />
+                        <line x1="200" y1="175" x2="260" y2="250" class="svg-line-cyan" />
+                        <line x1="200" y1="175" x2="110" y2="230" class="svg-line-cyan" />
+
+                        <circle cx="120" cy="100" r="12" class="svg-circle-cyan" />
+                        <circle cx="280" cy="110" r="12" class="svg-circle-cyan" />
+                        <circle cx="260" cy="250" r="12" class="svg-circle-cyan" />
+                        <circle cx="110" cy="230" r="12" class="svg-circle-cyan" />
+
+                        <!-- Labels -->
+                        <text x="200" y="180" class="svg-label-center">OCGS</text>
+                        <text x="120" y="80" class="svg-label">Environment (开放性)</text>
+                        <text x="280" y="90" class="svg-label">Hierarchy (层次性)</text>
+                        <text x="260" y="275" class="svg-label">Subsystems (子系统)</text>
+                        <text x="110" y="255" class="svg-label">Emergence (涌现性)</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>OCGS METHODS IN ENGINEERING</span>
+            <span>QIAN XUESEN ET AL. 1990</span>
+            <span>PAGE 02</span>
+        </div>
+    </section>
+
+    <!-- Slide 3: Three Dimensions of Thinking -->
+    <section class="slide-page" id="slide-03">
+        <div class="slide-header">
+            <span class="slide-tag">COGNITIVE SCIENCE / 03</span>
+            <span class="slide-title-main">思维科学体系的三维结构</span>
+        </div>
+        <div class="slide-body">
+            <p class="desc-text" style="margin-bottom: 20px; line-height: 1.5;">
+                <strong>学科缘起 (Origin of Noetics)</strong>：钱学森极力倡导建立独立的“思维科学”。他受加州理工学院前同事<strong>罗杰·斯佩里 (Roger Sperry)</strong> 左右脑分工实验的启发，主张跳出还原论，并将该学科译为 <strong>Noetic Science</strong>（取自希腊语 *noēsis*，意指感悟/灵智），以区别于西方将大脑视作串行计算机的 Cognitive Science。他认为人类思维由逻辑、形象和灵感三维结构交融而成<a class="citation" href="#slide-08">[3]</a>。
+            </p>
+            <div class="grid-3">
+                <div class="highlight-box" style="border-top: 3px solid var(--accent-cyan);">
+                    <h3 style="color: var(--accent-cyan); margin-bottom: 12px;">📊 1. 逻辑思维 (Logical)</h3>
+                    <p class="desc-text">
+                        <strong>特征：</strong>线性演绎、公理化推导、符号化表述。<br>
+                        逻辑思维具备严格的可解释性与推演确定性，是现代科学公式化和定性定量论证的最终落地形式<a class="citation" href="#slide-08">[3]</a>。
+                    </p>
+                </div>
+                <div class="highlight-box" style="border-top: 3px solid var(--accent-pink);">
+                    <h3 style="color: var(--accent-pink); margin-bottom: 12px;">🎨 2. 形象/直感思维 (Figurative)</h3>
+                    <p class="desc-text">
+                        <strong>特征：</strong>高维模式识别、非符号顿悟、整体感知。<br>
+                        形象思维是人脑对图像、体感、空间关系等复杂无序信息的“降维快速捕捉”，是产生“美感”与“对称直觉”的认知层<a class="citation" href="#slide-08">[3]</a>。
+                    </p>
+                </div>
+                <div class="highlight-box" style="border-top: 3px solid var(--accent-gold);">
+                    <h3 style="color: var(--accent-gold); margin-bottom: 12px;">⚡ 3. 灵感/创造思维 (Inspirational)</h3>
+                    <p class="desc-text">
+                        <strong>特征：</strong>非线性跳跃、潜意识爆发、拓扑重组。<br>
+                        灵感思维处于显意识与潜意识的过渡界面，表现为思维结构在受到某种审美刺激时的突发跳跃与框架性重构<a class="citation" href="#slide-08">[3]</a>。
+                    </p>
+                </div>
+            </div>
+            <div class="highlight-box" style="margin-top: 15px; padding: 12px 20px; background: rgba(0, 240, 255, 0.02);">
+                <span class="bold-term" style="color: var(--accent-cyan);">学术结论：</span> 钱学森指出，单纯的形式逻辑无法产生科学理论的“第一次跃迁”；科学概念的本质跨越和原创飞跃，绝大部分来自于形象直觉与灵感思维。
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>NOETIC TRIPLE ARCHITECTURE</span>
+            <span>LU MINGSEN 2002</span>
+            <span>PAGE 03</span>
+        </div>
+    </section>
+
+    <!-- Slide 4: Couplet Mechanism -->
+    <section class="slide-page" id="slide-04">
+        <div class="slide-header">
+            <span class="slide-tag">COGNITIVE MECHANISM / 04</span>
+            <span class="slide-title-main">灵感思维的微观搜索模型：“对联机制”</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <div class="highlight-box" style="border-left: 4px solid var(--accent-pink);">
+                        <h3 style="color: var(--accent-pink);">🔍 什么是对联机制？</h3>
+                        <p class="desc-text">
+                            钱学森深厚的古典国学素养与音乐家妻子蒋英的艺术熏陶，使他坚信艺术直觉与科学发现互通。他别出心裁地从传统诗词“对仗”中提炼了“出联”与“对联”的双向脑力检索模型<a class="citation" href="#slide-08">[3]</a>。
+                        </p>
+                    </div>
+                    <div class="highlight-box" style="border-left: 3px solid var(--accent-cyan);">
+                        <h3 style="font-size: 1rem;"><span class="bold-term">出联模式：有零件找结构</span></h3>
+                        <p class="desc-text">
+                            当研究者手中积累了大量的散乱概念、离散数据或碎片实验事实（零件）时，人脑通过形象直觉和潜意识在宏观上搜索一个能够完美容纳并统一这些零件的“拓扑对称结构（对句）”<a class="citation" href="#slide-08">[3]</a>。
+                        </p>
+                    </div>
+                    <div class="highlight-box" style="border-left: 3px solid var(--accent-gold);">
+                        <h3 style="font-size: 1rem;"><span class="bold-term">对联模式：有结构创构零件</span></h3>
+                        <p class="desc-text">
+                            当研究者脑海中首先涌现出一个宏观第一性原理或全局性的对称架构（出联）时，思维会自上而下地在经验库中搜寻、创构具体的概念、数学公式或实验实据来填补这个框架的空白<a class="citation" href="#slide-08">[3]</a>。
+                        </p>
+                    </div>
+                </div>
+                <div style="height: 100%; display: flex; align-items: center; justify-content: center; padding-left: 20px;">
+                    <svg viewBox="0 0 380 320" width="100%" height="100%">
+                        <!-- Upper Coupler (Parts) -->
+                        <rect x="30" y="40" width="320" height="70" rx="8" class="svg-rect-cyan" />
+                        <text x="190" y="65" class="svg-label-center" font-weight="bold" font-size="12">出联 (Upper Coupler) - 零件集合</text>
+                        <text x="190" y="85" class="svg-label">离散事实、数据块、碎片概念 [x1, x2, x3...]</text>
+
+                        <!-- Bi-directional Search Arrows -->
+                        <path d="M 160 120 L 160 190" class="svg-arrow-pink" marker-end="url(#arrow)" />
+                        <path d="M 220 190 L 220 120" class="svg-arrow-gold" marker-end="url(#arrow)" />
+                        
+                        <text x="110" y="160" class="svg-text-pink">有零件找结构</text>
+                        <text x="270" y="160" class="svg-text-gold">有结构创构零件</text>
+
+                        <!-- Lower Coupler (Structure) -->
+                        <rect x="30" y="205" width="320" height="70" rx="8" class="svg-rect-gold" />
+                        <text x="190" y="230" class="svg-label-center" font-weight="bold" font-size="12">对联 (Lower Coupler) - 拓扑结构</text>
+                        <text x="190" y="250" class="svg-label">第一性原理、对称美学框架、统一场格局</text>
+
+                        <!-- Marker definition -->
+                        <defs>
+                            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                <path d="M 0 0 L 10 5 L 0 10 z" fill="context-stroke" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>COGNITIVE DIALECTICS</span>
+            <span>LU MINGSEN 2002</span>
+            <span>PAGE 04</span>
+        </div>
+    </section>
+
+    <!-- Slide 5: Aesthetics Revealing Truth -->
+    <section class="slide-page" id="slide-05">
+        <div class="slide-header">
+            <span class="slide-tag">EPISTEMOLOGY / 05</span>
+            <span class="slide-title-main">“以美启真”的降维剪枝直觉</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <div class="highlight-box" style="border-left: 4px solid var(--accent-pink);">
+                        <h3 style="color: var(--accent-pink);">1. 1980s“美学热”与思维科学的交汇</h3>
+                        <p class="desc-text">
+                            在1980年代中国“美学热”大背景下，李泽厚指出科学发现的真正起点是一次“审美的感性直观”，这与钱学森的灵感说深度共振。美感（如爱因斯坦追求几何对称、狄拉克坚守方程美学）绝非主观装饰，而是人在探索未知真理时的降维罗盘<a class="citation" href="#slide-08">[4]</a>。
+                        </p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>2. 审美剪枝机制 (Aesthetic Pruning)</h3>
+                        <p class="desc-text">
+                            当人类面对无限多的逻辑分叉与可能性时，如果仅凭“形式逻辑的穷举推理”，会陷入计算量爆炸。顶尖科学家是通过对对称与统一的“美学知觉”，直觉地将无意义的混乱分叉剪枝，从而在极窄的通路中直接捕获真理的内核<a class="citation" href="#slide-08">[4]</a>。
+                        </p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>3. “启”与“证”的逻辑分野</h3>
+                        <p class="desc-text">
+                            李泽厚强调，必须严格区分“启”与“证”。以美只能“启”真，即作为灵感的导火索；要最终确认真理，必须依靠严格逻辑的“数”的演绎推导与科学经验实验的“验证”<a class="citation" href="#slide-08">[4]</a>。
+                        </p>
+                    </div>
+                </div>
+                <div style="height: 100%; display: flex; align-items: center; justify-content: center; padding-left: 20px;">
+                    <!-- SVG representing aesthetic pruning of search space -->
+                    <svg viewBox="0 0 380 320" width="100%" height="100%">
+                        <!-- Root of search -->
+                        <circle cx="190" cy="270" r="8" class="svg-circle-node" />
+                        
+                        <!-- Chaotic branches (light/dashed) -->
+                        <path d="M 190 270 Q 140 200 80 180 Q 50 160 30 110" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+                        <path d="M 190 270 Q 240 190 300 170 Q 330 140 350 90" stroke="rgba(255,255,255,0.08)" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+                        <path d="M 190 270 Q 190 200 150 150 Q 130 120 120 70" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 3" fill="none" />
+                        
+                        <!-- Beautiful, symmetric path (highlighted) -->
+                        <path d="M 190 270 Q 185 200 200 140 Q 210 90 215 40" class="svg-path-pink" />
+                        <circle cx="215" cy="40" r="10" class="svg-circle-emerald" />
+                        
+                        <!-- Pruned path indicator -->
+                        <path d="M 110 160 L 130 180 M 130 160 L 110 180" class="svg-cross-pink" />
+                        <path d="M 270 150 L 290 170 M 290 150 L 270 170" class="svg-cross-pink" />
+
+                        <text x="215" y="25" class="svg-text-emerald">真理 (Truth)</text>
+                        <text x="250" y="110" class="svg-text-pink-start">审美剪枝：净化无关分叉</text>
+                        <text x="60" y="210" class="svg-text-secondary" text-anchor="end">无序逻辑穷举 (Chaotic search)</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>AESTHETICS GUIDING EPISTEMOLOGY</span>
+            <span>LI ZEHOU 2012</span>
+            <span>PAGE 05</span>
+        </div>
+    </section>
+
+    <!-- Slide 6: Du vs Shu -->
+    <section class="slide-page" id="slide-06">
+        <div class="slide-header">
+            <span class="slide-tag">ONTOLOGY / 06</span>
+            <span class="slide-title-main">度与数：现实可能性 vs. 逻辑可能性</span>
+        </div>
+        <div class="slide-body">
+            <div class="grid-2">
+                <div>
+                    <div class="highlight-box" style="border-left: 4px solid var(--accent-gold);">
+                        <h3 style="color: var(--accent-gold);">1. “度”与“数”的哲学范畴</h3>
+                        <p class="desc-text">
+                            李泽厚将中西理性思维方式抽象为“度与数”的博弈。<strong>“数”</strong>代表西方唯理主义、数理逻辑推演，追求无边界的“逻辑可能性”；<strong>“度”</strong>代表中国传统的实用理性，强调在具体、复杂的现实边界限制中寻找最契合整体和谐的“现实可能性”<a class="citation" href="#slide-08">[4]</a>。
+                        </p>
+                    </div>
+                    <div class="highlight-box" style="border-left: 4px solid var(--accent-gold);">
+                        <h3 style="color: var(--accent-gold);">2. 历史案例反思：“粮食亩产万斤”推论</h3>
+                        <p class="desc-text">
+                            在1958年“大跃进”的历史关口，钱学森根据太阳辐射光合作用的光能转换率，计算出粮食亩产上限在理论上可达几万斤。李泽厚在2012年对话中指出，该推导在物理理论（数）上是完全说得通的<a class="citation" href="#slide-08">[4]</a>。
+                        </p>
+                        <p class="desc-text" style="margin-top: 8px;">
+                            但这忽略了农业系统在土壤肥力极限、作物生物结构阻尼、水分流转速率等现实边界（度）的制约。这成为了**“理论数理推导脱离现实边界承载度”**的经典认识论反思案例<a class="citation" href="#slide-08">[4]</a>。
+                        </p>
+                    </div>
+                </div>
+                <div style="height: 100%; display: flex; align-items: center; justify-content: center; padding-left: 20px;">
+                    <!-- SVG diagram showing Du vs Shu constraints -->
+                    <svg viewBox="0 0 380 320" width="100%" height="100%">
+                        <!-- Theoretical growth line (Shu) -->
+                        <line x1="50" y1="260" x2="330" y2="60" class="svg-line-dash-cyan" />
+                        <text x="290" y="80" class="svg-text-cyan">数：无限理论增长 (Shu)</text>
+                        
+                        <!-- Realistic limit boundary (Du) -->
+                        <line x1="50" y1="160" x2="330" y2="160" class="svg-line-thick-gold" />
+                        <text x="325" y="150" class="svg-text-gold-end">度：现实环境承载天花板 (Du)</text>
+
+                        <!-- Real yield curve -->
+                        <path d="M 50 260 Q 150 180 250 160 L 330 160" class="svg-path-thick-emerald" />
+                        <text x="180" y="210" class="svg-text-emerald-bold">真实产量限制轨迹</text>
+
+                        <!-- Danger Deviation Area -->
+                        <rect x="230" y="60" width="90" height="70" class="svg-rect-danger" />
+                        <text x="275" y="95" class="svg-text-pink-center" font-weight="bold">逻辑虚脱区</text>
+                        <text x="275" y="110" class="svg-text-pink-center">数高出度，失真</text>
+
+                        <!-- Coordinates -->
+                        <line x1="50" y1="260" x2="350" y2="260" stroke="#fff" stroke-width="1.5" />
+                        <line x1="50" y1="260" x2="50" y2="40" stroke="#fff" stroke-width="1.5" />
+                        <text x="45" y="50" class="svg-label" text-anchor="end" fill="#fff">产量 (Yield)</text>
+                        <text x="350" y="275" class="svg-label" fill="#fff">光能输入 (Light)</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>REALITY CONSTRAINTS IN LOGIC</span>
+            <span>LI ZEHOU 2012</span>
+            <span>PAGE 06</span>
+        </div>
+    </section>
+
+    <!-- Slide 7: HWME Structure -->
+    <section class="slide-page" id="slide-07">
+        <div class="slide-header">
+            <span class="slide-tag">METHODOLOGY / 07</span>
+            <span class="slide-title-main">综合集成研讨厅体系 (HWME) 实体构想</span>
+        </div>
+        <div class="slide-body">
+            <p class="desc-text" style="margin-bottom: 20px; line-height: 1.6;">
+                <strong>历史渊源 (Historical Origin)</strong>：HWME 的“总体设计部”与其高频研讨模式，直系源自钱学森在美留学期间（1930s-1940s）参与加州理工学院 JPL 火箭研制大科学工程的组织管理实践，以及深受导师冯·卡门 (von Kármán) 启迪的 <strong>“讨论班” (Seminar)</strong> 民主学术碰撞机制。它体现了专家群体、信息数据与计算机网络在“总体设计部”框架下的深度集成决策模式<a class="citation" href="#slide-08">[2][5]</a>。
+            </p>
+            <div class="grid-3" style="margin-bottom: 20px;">
+                <div class="highlight-box" style="border-left: 3px solid var(--accent-pink);">
+                    <h3 style="color: var(--accent-pink);">👤 定性锚定层 (专家/人)</h3>
+                    <p class="desc-text">
+                        人类专家是主权者。负责把握方向、提供审美直觉（以美启真）、根据社会历史实践背景划定“度”的安全红线，对最终结论负责手控“落锁”<a class="citation" href="#slide-08">[1][3]</a>。
+                    </p>
+                </div>
+                <div class="highlight-box" style="border-left: 3px solid var(--accent-cyan);">
+                    <h3 style="color: var(--accent-cyan);">🤖 定量推演层 (计算机/机)</h3>
+                    <p class="desc-text">
+                        计算系统是高带宽工具。负责在大规模逻辑演绎中运算“数”，处理海量数据存储、模型推理和可视化输出，向人类专家提呈完整的论证草案<a class="citation" href="#slide-08">[1]</a>。
+                    </p>
+                </div>
+                <div class="highlight-box" style="border-left: 3px solid var(--accent-emerald);">
+                    <h3 style="color: var(--accent-emerald);">📈 大成智慧演进 (大成)</h3>
+                    <p class="desc-text">
+                        HWME 把专家群体的形象灵感、审美直觉同机器的形式逻辑与庞大算力深度焊接到一起。总体设计部在循环研讨中完成从定性假说到定量严密求证的完整周期<a class="citation" href="#slide-08">[1][2]</a>。
+                    </p>
+                </div>
+            </div>
+            <div class="highlight-box" style="padding: 15px; text-align: center; border-color: rgba(0, 255, 102, 0.2); background: rgba(0, 255, 102, 0.01);">
+                <span class="mono text-emerald bold" style="font-size: 0.9rem;">研讨厅运行宪法：人机结合，以人为主；数出机发，度由人锁。</span>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>HWME SYSTEM DESIGN</span>
+            <span>QIAN XUESEN ET AL. 1990</span>
+            <span>PAGE 07</span>
+        </div>
+    </section>
+
+    <!-- Slide 8: Bibliography -->
+    <section class="slide-page" id="slide-08" style="justify-content: flex-start;">
+        <div class="slide-header">
+            <span class="slide-tag">REFERENCES / 08</span>
+            <span class="slide-title-main">参考文献 (Bibliography)</span>
+        </div>
+        <div class="slide-body" style="justify-content: flex-start; padding-top: 20px;">
+            <div class="highlight-box" style="background: rgba(255, 255, 255, 0.01); border-color: rgba(255,255,255,0.05); padding: 30px;">
+                <h3 class="mono text-cyan" style="margin-bottom: 20px; font-size: 1.3rem;">📖 引用文献出处列表</h3>
+                
+                <ol style="margin-left: 20px; font-size: 0.95rem; line-height: 1.9; color: #d1d1d6;">
+                    <li style="margin-bottom: 12px;">
+                        <span class="bold-term" style="color: var(--accent-blue);">[1] 钱学森, 于景元, 戴汝为.</span> 一个科学新领域——开放的复杂巨系统及其方法论[J]. <strong>自然杂志</strong>, 1990, 13(1): 3-10.
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="bold-term" style="color: var(--accent-purple);">[2] 卢明森.</span> “开放的复杂巨系统”概念的形成[J]. <strong>科学决策</strong>, 2004(12): 22-26.
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="bold-term" style="color: var(--accent-pink);">[3] 卢明森.</span> 钱学森与思维科学[J]. <strong>科学决策</strong>, 2002(10): 8-12.
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="bold-term" style="color: var(--accent-gold);">[4] 李泽厚, 刘绪源.</span> 哲学家不能去做“哲学王”和“帝王师”——关于哲学、美学与思维科学的对话[N]. <strong>中华读书报</strong>, 2012-02-29.
+                    </li>
+                    <li style="margin-bottom: 12px;">
+                        <span class="bold-term" style="color: var(--accent-emerald);">[5] 苗东升.</span> 钱学森与系统工程[J]. <strong>中国工程科学</strong>, 2002, 4(3): 14-22.
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <span>END OF REPORT</span>
+            <span>ACADEMIC INTEGRITY SECURED</span>
+            <span>PAGE 08</span>
+        </div>
+    </section>
+
+</body>
+</html>

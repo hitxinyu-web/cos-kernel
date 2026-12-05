@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .split-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 16px; padding: 25px;
+            transition: all 0.3s ease;
+        }
+        .split-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .split-header {
+            font-family: 'Outfit', sans-serif; font-size: 1.5rem; font-weight: 800;
+            display: flex; align-items: center; gap: 10px; margin-bottom: 15px;
+        }
+        .split-items {
+            list-style: none; margin-top: 15px;
+        }
+        .split-items li {
+            margin-bottom: 12px; font-size: 0.9rem; color: var(--text-secondary);
+            display: flex; align-items: flex-start; gap: 10px;
+        }
+        .split-items li::before {
+            content: "✦"; color: var(--accent-cyan); font-weight: bold;
+        }
+        .carbon-theme { border-color: rgba(255, 0, 127, 0.15); }
+        .carbon-theme .split-header { color: var(--accent-pink); }
+        .carbon-theme .split-items li::before { color: var(--accent-pink); }
+        
+        .silicon-theme { border-color: rgba(0, 240, 255, 0.15); }
+        .silicon-theme .split-header { color: var(--accent-cyan); }
+        .silicon-theme .split-items li::before { color: var(--accent-cyan); }
+        
+        .center-connector {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 20px; text-align: center;
+            border: 1px solid rgba(0, 255, 102, 0.2);
+            background: rgba(0, 255, 102, 0.02);
+            border-radius: 16px; margin-top: 30px;
+            transition: all 0.3s;
+        }
+        .center-connector:hover {
+            background: rgba(0, 255, 102, 0.05);
+            border-color: rgba(0, 255, 102, 0.4);
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.15);
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="slide">
+        <span class="section-tag">02. Metasynthetic HWME</span>
+        <h2>从定性到定量的<span class="grad-metasynthesis">综合集成研讨厅</span></h2>
+        <p class="subtitle">
+            钱学森倡导的 HWME (Hall of Workshop for Meta-Synthetic Engineering) 是社会思维工程的实体载体。它打破人机对立，主张“人机结合，以人为主”。
+        </p>
+
+        <div class="grid-2 anim-2">
+            <div class="split-card carbon-theme">
+                <div class="split-header">
+                    <span>👤 Carbon (性智/定性)</span>
+                </div>
+                <p class="desc-text" style="color: #bbb;">
+                    人类专家是大成智慧的“最终落锁者”。主导方向性、伦理合规与跨领域形象直觉构想。
+                </p>
+                <ul class="split-items">
+                    <li><strong>审美与经验直觉</strong>：具备“以美启真”的敏感性，能从直觉上判断拓扑走向是否合理。</li>
+                    <li><strong>度 (现实边界控制)</strong>：把握现实复杂边界约束，避免逻辑推演滑向不切实际的“数”的深渊。</li>
+                    <li><strong>启发式导师 (Midwifery)</strong>：以有意义的苏格拉底式提问，激发知识的深度转化和回忆。</li>
+                </ul>
+            </div>
+
+            <div class="split-card silicon-theme">
+                <div class="split-header">
+                    <span>🤖 Silicon (量智/定量)</span>
+                </div>
+                <p class="desc-text" style="color: #bbb;">
+                    智能代理（AI Agents）是高带宽、低噪音的“信息过滤器”。执行大规模逻辑演绎与归纳。
+                </p>
+                <ul class="split-items">
+                    <li><strong>数 (形式逻辑演算)</strong>：以超高速度进行严格逻辑推导，在海量可能中找出符合公理的选项。</li>
+                    <li><strong>海马体记忆存储</strong>：构建高密度的知识图谱（Index & Links），保证知识的持久保存与防遗忘。</li>
+                    <li><strong>一次性工件生成</strong>：快速输出可视化交互页面，作为人机研讨的直观认知脚手架。</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="center-connector anim-3">
+            <h3 class="text-emerald" style="margin-bottom: 8px;">🔬 结合点：大成智慧 (Metasynthesis)</h3>
+            <p class="desc-text" style="max-width: 800px; margin: 0 auto;">
+                “硅基提出草案，碳基落锁批准。”在我们的心智外脑（LLM-Wiki）架构中，AI 执行知识摄取、分析和自动链接，人类专家通过<strong>Ingest Auditor 审计舱</strong>实施直觉修正，将定性灵感沉淀为白盒化系统。
+            </p>
+        </div>
+    </div>
+</body>
+</html>

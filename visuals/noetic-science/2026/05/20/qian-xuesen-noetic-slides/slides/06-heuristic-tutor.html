@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { padding-right: 5%; }
+        .chat-terminal {
+            width: 100%; height: 100%; min-height: 400px;
+            background: #08080a; border: 1px solid var(--border-color);
+            border-radius: 16px; display: flex; flex-direction: column;
+            overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+        .term-header {
+            background: #111115; border-bottom: 1px solid var(--border-color);
+            padding: 12px 20px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .dots { display: flex; gap: 6px; }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .term-body {
+            flex: 1; padding: 20px; overflow-y: auto; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem; display: flex; flex-direction: column; gap: 15px;
+        }
+        .msg { display: flex; flex-direction: column; max-width: 85%; }
+        .msg-role { font-size: 0.7rem; margin-bottom: 4px; font-weight: bold; }
+        .msg-content { padding: 12px 16px; border-radius: 12px; line-height: 1.5; }
+        
+        .agent-msg { align-self: flex-start; }
+        .agent-msg .msg-role { color: var(--accent-pink); }
+        .agent-msg .msg-content { background: rgba(255, 0, 127, 0.05); border: 1px solid rgba(255, 0, 127, 0.15); color: #eee; }
+        
+        .user-msg { align-self: flex-end; }
+        .user-msg .msg-role { color: var(--accent-cyan); text-align: right; }
+        .user-msg .msg-content { background: rgba(0, 240, 255, 0.05); border: 1px solid rgba(0, 240, 255, 0.15); color: #eee; }
+        
+        .interactive-choices {
+            border-top: 1px solid var(--border-color); padding: 15px 20px;
+            background: #0c0c10; display: flex; flex-direction: column; gap: 10px;
+        }
+        .choice-btn {
+            background: rgba(255,255,255,0.02); border: 1px solid var(--border-color);
+            color: var(--text-primary); padding: 10px 15px; border-radius: 8px;
+            cursor: pointer; text-align: left; transition: all 0.3s;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+        }
+        .choice-btn:hover {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.04);
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="slide">
+        <div class="grid-2">
+            <div class="anim-1">
+                <span class="section-tag">06. Socratic Midwifery</span>
+                <h2>启发式助产与<span class="grad-aesthetics">认知焊接</span></h2>
+                <p class="subtitle" style="margin-bottom: 25px;">
+                    真正的知识不是被“硬灌输”的，而是通过引导主动“回忆”（Anamnesis）起来的。
+                </p>
+
+                <div class="glass-panel" style="margin-bottom: 15px;">
+                    <h3 class="text-pink">🧘 启发式导师协议 (Heuristic Protocol)</h3>
+                    <p class="desc-text" style="margin-bottom: 12px;">
+                        在日常研讨中，系统禁止直接将复杂的结论塞给用户。相反，必须：
+                    </p>
+                    <ul class="desc-text" style="list-style-type: decimal; margin-left: 20px; color: #ccc;">
+                        <li style="margin-bottom: 8px;"><strong>诱发 <i>Aporia</i> (困惑)</strong>：通过指出用户固有知识结构中的矛盾，激发其反思。</li>
+                        <li style="margin-bottom: 8px;"><strong>具身化支架 (Scaffolding)</strong>：使用物理、体感或空间隐喻（如度与数、声呐共鸣），作为垫脚石。</li>
+                        <li style="margin-bottom: 8px;"><strong>落锁焊接 (Consolidation)</strong>：引导用户自己说出核心洞察，让其主动融入现有的知识网。</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-panel" style="font-size: 0.85rem; border-color: rgba(255, 170, 0, 0.15); background: rgba(255, 170, 0, 0.01);">
+                    <span class="mono text-gold bold" style="display: block; margin-bottom: 6px;">💡 认知机制 (Mental Mechanism)</span>
+                    <p class="desc-text">直接给答案会降低大脑的工作记忆负载，但也阻止了“图式获取”（Schema Acquisition），导致知识浅尝辄止。启发式助产强迫大脑参与高维重构，形成长效记忆。</p>
+                </div>
+            </div>
+
+            <div class="anim-2" style="display: flex; flex-direction: column; justify-content: center;">
+                <div class="chat-terminal">
+                    <div class="term-header">
+                        <div class="dots">
+                            <div class="dot" style="background: #ff5f56;"></div>
+                            <div class="dot" style="background: #ffbd2e;"></div>
+                            <div class="dot" style="background: #27c93f;"></div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: var(--text-secondary); font-weight: bold; letter-spacing: 1px;">HEURISTIC TUTOR TERMINAL</div>
+                    </div>
+                    <div class="term-body" id="chat-body">
+                        <!-- Initial Message -->
+                        <div class="msg agent-msg">
+                            <span class="msg-role">ANTIGRAVITY_TUTOR</span>
+                            <div class="msg-content">你好！今天我们来讨论钱学森亩产推论的局限。你认为，一个在物理公式上极其完美且没有逻辑破绽的计算，为什么会在现实中遭到失败？</div>
+                        </div>
+                    </div>
+                    <div class="interactive-choices" id="choices-box">
+                        <button class="choice-btn" data-next="1" onclick="selectChoice(1)">
+                            A. 可能是公式本身算错了，物理能量吸收率算高了。
+                        </button>
+                        <button class="choice-btn" data-next="2" onclick="selectChoice(2)">
+                            B. 因为公式只代表了单一维度的理想可能，没有考虑现实复杂的环境约束。
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const chatBody = document.getElementById('chat-body');
+        const choicesBox = document.getElementById('choices-box');
+
+        const script = {
+            1: {
+                user: "A. 可能是公式本身算错了，物理能量吸收率算高了。",
+                agent: "不，实际上物理能量吸收的计算在逻辑上是没有漏洞的。这就是‘数’的秩序——只要公设成立，推导就没有错。那么，即便逻辑上可能（数），在现实中发生（度）还要面临哪些逻辑之外的因素？你可以用植物生长的具体需求来想想。",
+                choices: [
+                    { text: "1. 现实中植物不仅需要阳光，还要水、二氧化碳和土壤肥料的配合。", next: 3 },
+                    { text: "2. 现实中可能有虫灾或天气变化等偶然灾害影响。", next: 4 }
+                ]
+            },
+            2: {
+                user: "B. 因为公式只代表了单一维度的理想可能，没有考虑现实复杂的环境约束。",
+                agent: "非常深刻！这正是李泽厚说的‘度与数’的界限。‘数’追求的是单一维度公理化演进的‘逻辑可能性’；而‘度’追求的是多要素有机契合的‘现实可能性’。在亩产计算中，最关键的环境限制要素（度）你觉得是什么？",
+                choices: [
+                    { text: "1. 植物生长所需的二氧化碳浓度流通、土壤有机养分和水分供给极限。", next: 3 },
+                    { text: "2. 作物品种基因的生理能量负荷极限。", next: 5 }
+                ]
+            },
+            3: {
+                user: "二氧化碳浓度、水和土壤有机分是绝对存在的物理约束瓶颈。",
+                agent: "完全正确！这正是‘度’的核心体现。逻辑极限（数）就像是没有摩擦力的理想平面，而现实限制（度）则是各种粘滞阻尼。人机研讨时，AI 经常给出理论上完美的推导方案（数），你觉得人类作为‘度’的掌控者，最重要的任务是什么？",
+                choices: [
+                    { text: "1. 严格质询 AI 方案的现实边界条件，进行‘度’的安全防线审计。", next: 6 },
+                    { text: "2. 完全相信 AI 的逻辑，并在现实中全力以赴去推进落实。", next: 7 }
+                ]
+            },
+            4: {
+                user: "偶然因素如虫害或灾害也是现实边界的一部分。",
+                agent: "是的，但更本质的是常态化的物理约束。比如土壤肥力与水。当这些常态化约束（度）无法支撑高额度逻辑推导时，就会产生逻辑虚脱。让我们回到人机研讨：当 AI 给出完美的逻辑推理时，人该如何扮演‘度’的把关者？",
+                choices: [
+                    { text: "1. 严格校准和审计方案的现实瓶颈与实施边界条件。", next: 6 },
+                    { text: "2. 直接签字，让项目去现实中试错。", next: 7 }
+                ]
+            },
+            5: {
+                user: "作物品种基因本身的耐受负荷也是天然边界。",
+                agent: "对！生物细胞在超负荷光合作用下，自身机制会自我截断保护，这也属于现实中‘度’的自我限制。现在，既然我们明白了‘度与数’的差别，作为人类，在面对 AI 的高密逻辑输出时，我们的终极使命应该是什么？",
+                choices: [
+                    { text: "1. 扮演‘度’和‘美’的守护者，在 Ingest Auditor 审计界面中进行直觉落锁校准。", next: 6 },
+                    { text: "2. 扮演数据录入员，继续为 AI 提供大规模的数据量。", next: 8 }
+                ]
+            },
+            6: {
+                user: "扮演‘度’的审计把关者，利用直觉审美和边界经验进行落锁校准。",
+                agent: "💡 恭喜你，认知焊接成功！这就是我们 Ingest Auditor 审计舱的核心宪法：AI 负责高速输出逻辑草案（数），人类利用直觉美感和边界把握（度）在审计舱进行质询和手控落锁（Carbon lock），从而达成定性与定量大成智慧的结合！",
+                choices: []
+            },
+            7: {
+                user: "直接盲目跟从 AI 逻辑推演，并在现实中强力落实。",
+                agent: "这正是我们想极力避免的‘逻辑偏离现实’的灾难。忽视了‘度’的限制，强推方案只会导致物理性溃败，甚至造成不可控的系统性风险。请重新思考我们人类专家的主权和责任。",
+                choices: [
+                    { text: "重新选择：扮演‘度’的守护者，在 Ingest Auditor 中对手控进行质询与落锁。", next: 6 }
+                ]
+            },
+            8: {
+                user: "扮演数据录入员，提供更多训练语料。",
+                agent: "只做数据录入员是把人类降维成了低效的外部存储，没有发挥出碳基‘性智’和‘直觉’的优势。我们必须作为总设计师，掌控系统的演化方向。请重新选择你的终极定位。",
+                choices: [
+                    { text: "重新选择：扮演‘度’的守护者，在 Ingest Auditor 中对手控进行质询与落锁。", next: 6 }
+                ]
+            }
+        };
+
+        function selectChoice(nextId) {
+            const data = script[nextId];
+            if (!data) return;
+
+            // 1. Append User Message
+            appendMsg('USER', data.user);
+
+            // Disable buttons temporarily
+            choicesBox.innerHTML = '';
+
+            // Scroll down
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // 2. Append Agent typing animation and then response after 800ms
+            setTimeout(() => {
+                appendMsg('ANTIGRAVITY_TUTOR', data.agent);
+                chatBody.scrollTop = chatBody.scrollHeight;
+
+                // 3. Render next choices
+                if (data.choices && data.choices.length > 0) {
+                    data.choices.forEach(ch => {
+                        const btn = document.createElement('button');
+                        btn.className = 'choice-btn';
+                        btn.textContent = ch.text;
+                        btn.onclick = () => selectChoice(ch.next);
+                        choicesBox.appendChild(btn);
+                    });
+                } else {
+                    choicesBox.innerHTML = '<div style="font-size: 0.8rem; color: var(--accent-emerald); text-align: center; font-weight: bold; width: 100%;">🎉 启发研讨圆满完成！(Socratic Dialogue Completed)</div>';
+                }
+            }, 800);
+        }
+
+        function appendMsg(role, text) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `msg ${role === 'USER' ? 'user-msg' : 'agent-msg'}`;
+            
+            const roleSpan = document.createElement('span');
+            roleSpan.className = 'msg-role';
+            roleSpan.textContent = role === 'USER' ? 'HUMAN_EXPERT' : 'ANTIGRAVITY_TUTOR';
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'msg-content';
+            contentDiv.textContent = text;
+            
+            msgDiv.appendChild(roleSpan);
+            msgDiv.appendChild(contentDiv);
+            chatBody.appendChild(msgDiv);
+        }
+    </script>
+</body>
+</html>

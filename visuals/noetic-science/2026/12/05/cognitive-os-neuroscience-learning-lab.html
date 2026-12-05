@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>碳硅协同认知 OS 交互学习实验室 · 2026-12-05 高负荷原典精研</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-grid: rgba(56, 189, 248, 0.045);
+    --surface: rgba(15, 23, 42, 0.82);
+    --surface-solid: #0f172a;
+    --surface-2: rgba(30, 41, 59, 0.65);
+    --border: rgba(148, 163, 184, 0.16);
+    --border-strong: rgba(148, 163, 184, 0.34);
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --text-dim: #64748b;
+    --cyan: #38bdf8;
+    --cyan-soft: rgba(56, 189, 248, 0.14);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.14);
+    --emerald: #34d399;
+    --emerald-soft: rgba(52, 211, 153, 0.14);
+    --rose: #fb7185;
+    --rose-soft: rgba(251, 113, 133, 0.14);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, 0.14);
+    --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+    --radius: 14px;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f8fb;
+    --bg-grid: rgba(15, 23, 42, 0.04);
+    --surface: rgba(255, 255, 255, 0.94);
+    --surface-solid: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(15, 23, 42, 0.24);
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-dim: #64748b;
+    --cyan: #0284c7;
+    --cyan-soft: rgba(2, 132, 199, 0.10);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.10);
+    --emerald: #059669;
+    --emerald-soft: rgba(5, 150, 105, 0.10);
+    --rose: #e11d48;
+    --rose-soft: rgba(225, 29, 72, 0.10);
+    --violet: #7c3aed;
+    --violet-soft: rgba(124, 58, 237, 0.10);
+    --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  }
+
+  [data-theme="light"] .master-btn {
+    background: #ffffff;
+    color: #334155;
+    border-color: rgba(15, 23, 42, 0.22);
+  }
+  [data-theme="light"] .quiz-opt,
+  [data-theme="light"] .seg-btn {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: rgba(15, 23, 42, 0.18);
+  }
+  [data-theme="light"] .svg-wrap text {
+    fill: #334155;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    background-image:
+      linear-gradient(var(--bg-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 84px;
+  }
+
+  /* Sticky Topbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--cyan);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--cyan-soft);
+    background: var(--cyan-soft);
+    transition: all 0.18s ease;
+  }
+  .back-link:hover { border-color: var(--cyan); transform: translateY(-1px); }
+  .nav-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .nav-pill {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 5px 9px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+  }
+  .nav-pill:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+  .progress-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--emerald-soft);
+    color: var(--emerald);
+    border: 1px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+    font-weight: 600;
+  }
+  .theme-btn {
+    cursor: pointer;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    transition: all 0.18s ease;
+  }
+  .theme-btn:hover { border-color: var(--cyan); }
+
+  /* Layout */
+  .container { max-width: 1160px; margin: 0 auto; padding: 28px 20px 0; }
+  .hero {
+    background: linear-gradient(135deg, color-mix(in srgb, var(--cyan) 12%, var(--surface-solid)), color-mix(in srgb, var(--violet) 10%, var(--surface-solid)));
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    padding: 28px 30px;
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    margin-bottom: 10px;
+  }
+  .hero h1 { font-size: clamp(22px, 3vw, 31px); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+  .hero p { color: var(--text-muted); font-size: 14.5px; max-width: 860px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .kpi-val { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--cyan); }
+  .kpi-lbl { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Lab Cards */
+  .lab {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px 26px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 68px;
+  }
+  .lab-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .lab-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--cyan-soft);
+    color: var(--cyan);
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .lab-title { font-size: 20px; font-weight: 750; }
+  .lab-sub { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .master-btn {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .master-btn.done {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--emerald);
+  }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+  .panel {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 16px 18px;
+  }
+  .panel h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+  .hint { font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px; }
+
+  /* Controls */
+  .btn-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+  .seg-btn {
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text-muted);
+    transition: all 0.16s ease;
+  }
+  .seg-btn:hover { border-color: var(--cyan); color: var(--text); }
+  .seg-btn.active { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+  .seg-btn.warn.active { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+  .seg-btn.good.active { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); }
+
+  .slider-row { margin-bottom: 11px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
+  .slider-val { font-family: var(--font-mono); color: var(--cyan); font-weight: 700; }
+  input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+  .toggle-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin: 8px 0; cursor: pointer; user-select: none; }
+  .toggle-row input { accent-color: var(--amber); width: 15px; height: 15px; cursor: pointer; }
+
+  /* Callouts & Badges */
+  .insight-box {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border-left: 3px solid var(--violet);
+    background: var(--violet-soft);
+    font-size: 13px;
+  }
+  .insight-box strong { color: var(--violet); }
+  .os-map {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px dashed color-mix(in srgb, var(--emerald) 45%, transparent);
+    background: var(--emerald-soft);
+    font-size: 12.5px;
+  }
+  .os-map strong { color: var(--emerald); }
+  .mono { font-family: var(--font-mono); }
+
+  /* Lab 1 specific */
+  .bit-stream {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 12px;
+  }
+  .chunk-chip {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-solid);
+    transition: all 0.2s ease;
+  }
+  .chunk-chip.ok { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+  .chunk-chip.warn { border-color: var(--amber); background: var(--amber-soft); color: var(--amber); }
+  .chunk-chip.overflow { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); opacity: 0.72; }
+
+  .meter-bar {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+    margin: 6px 0;
+  }
+  .meter-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease, background-color 0.25s ease; }
+
+  .bar-chart { display: flex; align-items: flex-end; gap: 14px; height: 140px; padding: 10px 8px 4px; border-bottom: 1px solid var(--border); }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px; height: 100%; justify-content: flex-end; }
+  .bar-rect { width: 100%; max-width: 58px; border-radius: 7px 7px 0 0; transition: height 0.25s ease, background 0.25s ease; position: relative; }
+  .bar-num { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; }
+  .bar-lbl { font-size: 11.5px; color: var(--text-muted); text-align: center; }
+
+  /* SVG containers */
+  .svg-wrap {
+    width: 100%;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px;
+    overflow: hidden;
+  }
+  svg { width: 100%; height: auto; display: block; }
+
+  /* Tables */
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .mini-table th, .mini-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  .mini-table th { color: var(--text-muted); font-weight: 600; font-size: 11.5px; }
+
+  /* Quiz Cards */
+  .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 14px; }
+  .quiz-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quiz-q { font-size: 13.5px; font-weight: 650; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+  .quiz-opt {
+    cursor: pointer;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text);
+    transition: all 0.16s ease;
+  }
+  .quiz-opt:hover { border-color: var(--cyan); }
+  .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); font-weight: 650; }
+  .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+  .quiz-exp {
+    display: none;
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: var(--surface-solid);
+    border-left: 3px solid var(--cyan);
+  }
+  .quiz-exp.show { display: block; }
+
+  .tag-chip {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface-solid);
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <a class="back-link" href="../../../../wiki/syntheses/noetic-science/cognitive-psychology-neuroscience-os-mapping.md" title="返回源 L3 综述">← 返回源综述</a>
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#lab1">1. 工作记忆与重编码</a>
+      <a class="nav-pill" href="#lab2">2. 双系统与前景理论</a>
+      <a class="nav-pill" href="#lab3">3. 五大注意网络</a>
+      <a class="nav-pill" href="#lab4">4. 自由能与预测编码</a>
+      <a class="nav-pill" href="#lab5">5. 情景×语义双轨试金石</a>
+      <a class="nav-pill" href="#lab6">6. 苏格拉底提取自检</a>
+    </nav>
+  </div>
+  <div class="topbar-right">
+    <span class="progress-pill" id="progressPill">已掌握 0 / 6 模块</span>
+    <button class="theme-btn" id="themeToggle">☀️ 切换浅色</button>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-kicker">🧠 Heart Universe Neural Artifact · 2026-12-05 周度高认知负荷原典精研实验室</div>
+    <h1>用可操纵的模型学会本周最硬核的 7 篇原典：认知心理 × 神经科学 × 认知 OS</h1>
+    <p>
+      本学习材料专为卸载高认知负荷而建（遵循 Bret Victor <em>Explorable Explanations</em> 与 Sweller 认知负荷原则）：不堆砌枯燥段落，而是把本周新摄取的 <strong>Miller 1956、Cowan 2010、Baddeley 2024、Kahneman 2002、Petersen &amp; Posner 2012、Renoult et al. 2019、Friston &amp; Stephan 2007</strong> 拆成 <strong>6 个可拖拽、可扰动、可反驳的交互实验台</strong>，并直接映射回你的 <strong>Cognitive OS v2.1</strong>。
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-val">3–5 组块</div>
+        <div class="kpi-lbl">Cowan (2010) 去策略中央上限 · 对应 L2 原子数</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">2.0–2.5×</div>
+        <div class="kpi-lbl">Kahneman (2002) 损失厌恶斜率 · 怀疑专属 System 2</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">5 大注意网</div>
+        <div class="kpi-lbl">Petersen &amp; Posner (2012) · NE/ACh 药理双分离</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">F = -ln p + D<sub>KL</sub></div>
+        <div class="kpi-lbl">Friston (2007) 变分自由能 · 注意力 = 精度 Π</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LAB 1 ==================== -->
+  <section class="lab" id="lab1">
+    <div class="lab-head">
+      <div>
+        <span class="lab-num">LAB 01 · MILLER 1956 × COWAN 2010 × HITCH, ALLEN, &amp; BADDELEY 2024</span>
+        <h2 class="lab-title">工作记忆窄窗、重编码扩容与情景缓冲器“零和陷阱”</h2>
+        <p class="lab-sub">核心直觉：绝对判断卡在 <strong>2.6 bits</strong>，即时记忆卡在 <strong>3–5 个组块</strong>；不扩槽位也能借<strong>重编码</strong>扩容，但高优聚焦会带来<strong>后缀侵入副作用</strong>。</p>
+      </div>
+      <button class="master-btn" data-lab="lab1">○ 标记已掌握</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- Sim 1A -->
+      <div class="panel">
+        <h3>🧩 实验台 A：比特 vs. 组块重编码（Miller 1956 × Cowan 2010）</h3>
+        <p class="hint">同一串 <strong>18 位二进制流</strong>（<span class="mono">101000100111001110</span>），切换重编码比率，观察中央工作记忆（Cowan 3–5 槽）是否溢出：</p>
+        <div class="btn-group" id="recodeBtns">
+          <button class="seg-btn active" data-ratio="1">原始二进制 (1:1)</button>
+          <button class="seg-btn" data-ratio="2">四进制重编码 (2:1)</button>
+          <button class="seg-btn" data-ratio="3">八进制重编码 (3:1)</button>
+          <button class="seg-btn" data-ratio="6">语义组块 (6:1)</button>
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="cowanMaskToggle" checked />
+          <span>开启 Cowan (2010) 边界条件：阻断默读复述 + 视听掩蔽（上限锁定 <strong>4 组块</strong>，关闭后含语音环路约 7 项）</span>
+        </label>
+        <div class="bit-stream" id="bitStream"></div>
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-top:6px;">
+          <span>当前占用：<strong class="mono" id="chunkCountLbl">18 组块</strong></span>
+          <span>每块信息量：<strong class="mono" id="bitsPerChunkLbl">1 bit/块</strong></span>
+          <span id="capacityStatus" class="mono" style="font-weight:700;"></span>
+        </div>
+        <div class="meter-bar"><div class="meter-fill" id="wmMeter"></div></div>
+        <div class="insight-box" id="recodeInsight"></div>
+      </div>
+
+      <!-- Sim 1B -->
+      <div class="panel">
+        <h3>⚖️ 实验台 B：情景缓冲器零和优先级与后缀侵入（Baddeley 2024）</h3>
+        <p class="hint">拖动“第 1 项奖励优先级”，观察 4 项序列总回忆量是否守恒；再勾选“投入同特征空间后缀干扰”，看反直觉的侵入效应：</p>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>赋予序列第 1 项的高奖励优先级</span>
+            <span class="slider-val" id="prioVal">0%（均等）</span>
+          </div>
+          <input type="range" id="prioSlider" min="0" max="100" value="0" />
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="suffixToggle" />
+          <span>投入同特征空间后缀刺激（Suffix Intrusion — 如 Hu et al. 2014 / Baddeley 2024）</span>
+        </label>
+        <div class="bar-chart" id="bufferBars"></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);margin-top:8px;">
+          <span>总留存容量：<strong class="mono" id="totalRecallVal">2.40 项</strong></span>
+          <span id="suffixAlert" style="color:var(--rose);font-weight:600;"></span>
+        </div>
+        <div class="insight-box">
+          <strong>反直觉发现：</strong> 编码期特征绑定高度自动，但<strong>维持期依赖中央执行器刷新</strong>；把第 1 项拉进情景缓冲器（注意焦点）虽提升其回忆率，却以牺牲中间项为代价（零和权衡），并使第 1 项像末项一样<strong>对同特征后缀干扰变得脆弱</strong>！
+        </div>
+      </div>
+    </div>
+
+    <div class="os-map">
+      <strong>🧬 映射到 Heart Universe Cognitive OS：</strong>
+      每篇 L2 摘要强制提炼 <strong>3–5 条预测原子</strong>（卡在 Cowan 3–5 组块与 3.5 项最优检索点）＋长文顶部 <code>## Current picture</code>，就是为碳基工作记忆做“自动化重编码”；而马斯克强调“建立相关性”，本质正是把零散比特压成语义组块。
+    </div>
+  </section>
+
+  <!-- ==================== LAB 2 ==================== -->
+  <section class="lab" id="lab2">
+    <div class="lab-head">
+      <div>
+        <span class="lab-num">LAB 02 · KAHNEMAN 2002 诺贝尔演讲（MAPS OF BOUNDED RATIONALITY）</span>
+        <h2 class="lab-title">前景理论参照点折曲 &amp; System 2 惰性监控压力台</h2>
+        <p class="lab-sub">核心直觉：直觉（System 1）像知觉一样自动压制歧义，<strong>“怀疑”是 System 2 的专属功能</strong>；损失厌恶源于参照点变化，换入总财富框架即趋于中性。</p>
+      </div>
+      <button class="master-btn" data-lab="lab2">○ 标记已掌握</button>
+    </div>
+
+    <div class="grid-2">
+      <!-- Sim 2A: Prospect Theory -->
+      <div class="panel">
+        <h3>📉 实验台 A：前景理论价值函数 vs. 总财富框架</h3>
+        <p class="hint">拖拽损益变化 Δx 与损失厌恶斜率 λ（Kahneman 实证约 <strong>2.0–2.5×</strong>），对比“变化框架”与“总财富框架”：</p>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>相对参照点的损益变化 Δx</span>
+            <span class="slider-val" id="dxVal">-$100（损失）</span>
+          </div>
+          <input type="range" id="dxSlider" min="-200" max="200" step="10" value="-100" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>损失厌恶系数 λ（损失侧斜率倍率）</span>
+            <span class="slider-val" id="lambdaVal">2.25×</span>
+          </div>
+          <input type="range" id="lambdaSlider" min="1.0" max="3.0" step="0.05" value="2.25" />
+        </div>
+        <label class="toggle-row">
+          <input type="checkbox" id="wealthFrameToggle" />
+          <span>切换至 <strong>总财富框架（Wealth Frame, W = $100,000）</strong>— 去除“损失”措辞并按总资产缩放</span>
+        </label>
+        <div class="svg-wrap">
+          <svg id="prospectSvg" viewBox="0 0 420 220"></svg>
+        </div>
+        <div class="insight-box" id="prospectInsight"></div>
+      </div>
+
+      <!-- Sim 2B: System 2 Monitoring -->
+      <div class="panel">
+        <h3>🚦 实验台 B：System 2 监控失灵与“弱线索智力调制”</h3>
+        <p class="hint">点击叠加 Kahneman (2002) 列出的 <strong>4 大 System 2 干扰因子</strong>，并切换纠偏线索强度，观察直觉误答率变化：</p>
+        <div class="btn-group" id="disruptorBtns">
+          <button class="seg-btn warn" data-d="time">⏱️ 时间压力</button>
+          <button class="seg-btn warn" data-d="load">🔢 并发记数字负荷</button>
+          <button class="seg-btn warn" data-d="circadian">🌙 昼夜节律失配</button>
+          <button class="seg-btn warn" data-d="mood">😊 轻松好心情</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>外部纠偏线索强度（无提示 → 弱线索 → 强联合评估）</span>
+            <span class="slider-val" id="cueVal">无提示（被试间）</span>
+          </div>
+          <input type="range" id="cueSlider" min="0" max="2" step="1" value="0" />
+        </div>
+        <table class="mini-table">
+          <thead>
+            <tr><th>经典范式（原文实证基线）</th><th>直觉替代机制</th><th>预估错误率</th></tr>
+          </thead>
+          <tbody id="sys2Table"></tbody>
+        </table>
+        <div class="insight-box" id="sys2Insight"></div>
+      </div>
+    </div>
+
+    <div class="os-map">
+      <strong>🧬 映射到 Heart Universe Cognitive OS：</strong>
+      为什么 Visual Ingest Auditor v4.0 坚持做 <strong>Split Diff + 原文并排联合评估</strong>？因为在无提示单页阅读下，人类 System 2 会默认背书流畅的 AI 幻觉；只有显式把新旧差异和 <code>CONFLICT:</code> 摆到一起（强线索联合评估），才能激活碳基 System 2 的“怀疑门控”。
+    </div>
+  </section>
+
+  <!-- ==================== LAB 3 ==================== -->
+  <section class="lab" id="lab3">
+    <div class="lab-head">
+      <div>
+        <span class="lab-num">LAB 03 · PETERSEN &amp; POSNER 2012（THE ATTENTION SYSTEM: 20 YEARS AFTER）</span>
+        <h2 class="lab-title">五大注意网络解剖图 &amp; 药理/损毁双重分离模拟器</h2>
+        <p class="lab-sub">核心直觉：注意系统与感觉加工系统解剖分离，遵循“五指法则”分为 5 套相对独立网络；<strong>去甲肾上腺素（NE）管何时警觉，乙酰胆碱（ACh）管何处定向</strong>；执行控制拆分为“额顶实时切换”与“扣带-岛盖稳态维持”。</p>
+      </div>
+      <button class="master-btn" data-lab="lab3">○ 标记已掌握</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>🧪 选择虚拟药理 / 临床损毁实验（观察双重分离）</h3>
+        <div class="btn-group" id="perturbBtns">
+          <button class="seg-btn good active" data-p="normal">✅ 健康基线（5 网协同）</button>
+          <button class="seg-btn warn" data-p="ne">💉 可乐定/胍法辛（阻断 NE）</button>
+          <button class="seg-btn warn" data-p="ach">💉 顶内区东莨菪碱（阻断 ACh）</button>
+          <button class="seg-btn warn" data-p="dlpfc">🧠 损毁 DLPFC（Rossi 2007）</button>
+          <button class="seg-btn warn" data-p="acc">🧠 损毁 dACC/额叶中线</button>
+          <button class="seg-btn warn" data-p="tpj">🧠 损毁右侧 TPJ</button>
+        </div>
+        <div class="svg-wrap">
+          <svg id="brainSvg" viewBox="0 0 460 250"></svg>
+        </div>
+        <div class="insight-box" id="perturbInsight"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🗺️ 五大网络功能 × 认知 OS 架构一一对照</h3>
+        <table class="mini-table">
+          <thead>
+            <tr><th>注意网络</th><th>调质 / 核心区</th><th>当前实验状态</th><th>Cognitive OS 映射</th></tr>
+          </thead>
+          <tbody id="attnNetTable"></tbody>
+        </table>
+        <div class="os-map" style="margin-top:14px;">
+          <strong>🧬 关键洞察（双执行网解耦）：</strong>
+          很多人把“执行控制”当成一个铁板，但 Dosenbach / Petersen &amp; Posner 证明它分两套独立系统——<strong>扣带-岛盖网（富集 Von Economo 神经元）</strong>管跨试次稳态任务集（对应锁定只读的 <code>GEMINI.md</code> 宪法），<strong>额顶网（DLPFC）</strong>管试次内实时切换调节（对应会话内的 <code>memory-hot.md</code> 与工具调度）。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LAB 4 ==================== -->
+  <section class="lab" id="lab4">
+    <div class="lab-head">
+      <div>
+        <span class="lab-num">LAB 04 · FRISTON &amp; STEPHAN 2007（FREE-ENERGY AND THE BRAIN）</span>
+        <h2 class="lab-title">变分自由能分解与皮层预测编码动态调音台</h2>
+        <p class="lab-sub">核心直觉：生物体最小化条件惊讶的上界 <strong><em>F</em></strong>；<strong>感知实为服务行动</strong>；皮层解剖上<strong>前向连接只传精度加权的预测误差，才是真正的“反馈”</strong>，而注意力就是调节精度矩阵 <strong>Π(μ<sub>γ</sub>)</strong>。</p>
+      </div>
+      <button class="master-btn" data-lab="lab4">○ 标记已掌握</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>🎛️ 调参：精度权重 Π(μ<sub>γ</sub>) 与感知/行动最小化模式</h3>
+        <div class="btn-group" id="fepModeBtns">
+          <button class="seg-btn active" data-m="perception">👁️ 模式 1：感知推理（更新内部状态 μ<sub>u</sub>）</button>
+          <button class="seg-btn" data-m="action">🦾 模式 2：主动行动（改变 α 重采样环境）</button>
+          <button class="seg-btn good" data-m="learning">🔁 模式 3：运行 8 试次重复抑制（盲反卷积）</button>
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>环境感官突变强度（实际刺激 y 偏离先验程度）</span>
+            <span class="slider-val" id="stimVal">70%</span>
+          </div>
+          <input type="range" id="stimSlider" min="10" max="100" value="70" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>感官精度增益 Π(μ<sub>γ</sub>)（注意力 / 乙酰胆碱调制）</span>
+            <span class="slider-val" id="precVal">65%</span>
+          </div>
+          <input type="range" id="precSlider" min="10" max="100" value="65" />
+        </div>
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;">
+            <span>变分自由能 <strong>F</strong>（总上界）</span>
+            <span class="mono" id="fTotalLbl" style="color:var(--rose);font-weight:700;"></span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="fTotalBar"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;">
+            <span>= 条件惊讶 <strong>-ln p(y|α)</strong> + 近似误差 <strong>D<sub>KL</sub>(q‖p)</strong></span>
+            <span class="mono" id="fSplitLbl" style="color:var(--cyan);"></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;">
+            <span>浅层锥体细胞 EEG 误差信号（MMN / N2 幅度）</span>
+            <span class="mono" id="eegLbl" style="color:var(--amber);font-weight:700;"></span>
+          </div>
+          <div class="meter-bar"><div class="meter-fill" id="eegBar"></div></div>
+        </div>
+        <div class="insight-box" id="fepInsight"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🧬 皮层层状反转回路 &amp; 8 试次重复抑制曲线</h3>
+        <div class="svg-wrap">
+          <svg id="fepSvg" viewBox="0 0 460 255"></svg>
+        </div>
+        <div class="os-map">
+          <strong>🧬 映射到 Heart Universe Cognitive OS：</strong>
+          不要把可预测的常规噪音反复推给碳基审查！高层 Schema（<code>GEMINI.md</code> + L3 综述）向下“减去”常规预期，前向审计台与 <code>lint.py</code> <strong>只把高精度预测误差（断链、<code>CONFLICT:</code>、数据反常、Split Diff 变更）上传给碳基</strong>。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LAB 5 ==================== -->
+  <section class="lab" id="lab5">
+    <div class="lab-head">
+      <div>
+        <span class="lab-num">LAB 05 · HASSABIS 2007 × RENOULT ET AL. 2019 × CLS 1995/2016</span>
+        <h2 class="lab-title">情景×语义双轨记忆 &amp; AI 记忆架构的“双重临床试金石”</h2>
+        <p class="lab-sub">核心直觉：仅有语义碎片缺空间骨架会得<strong>海马遗忘症（纯向量 RAG）</strong>；仅有近期细节缺概念图式会得<strong>语义痴呆（无编译流水账）</strong>；痕迹转化理论（TTT）证明<strong>双轨并存</strong>才是最优解。</p>
+      </div>
+      <button class="master-btn" data-lab="lab5">○ 标记已掌握</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>🏥 双重临床试金石：切换 4 种大脑 / AI 记忆架构</h3>
+        <div class="btn-group" id="memArchBtns">
+          <button class="seg-btn good active" data-a="ttt">✅ 健康双轨 / 编译型 Wiki (TTT)</button>
+          <button class="seg-btn warn" data-a="amnesia">🧩 海马遗忘症 / 纯向量 RAG</button>
+          <button class="seg-btn warn" data-a="sd">📚 语义痴呆(ATL) / 纯流水日志</button>
+          <button class="seg-btn warn" data-a="ft">🔥 暴力覆盖微调 / 无交错 CLS</button>
+        </div>
+        <div style="background:var(--surface-solid);border:1px solid var(--border);border-radius:10px;padding:13px 15px;font-size:13px;" id="memSimOutput"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;" id="memScores"></div>
+      </div>
+
+      <div class="panel">
+        <h3>⏳ 巩固时间轴：标准巩固 vs. CLS 1995 vs. 痕迹转化理论（TTT）</h3>
+        <p class="hint">拖动记忆流逝时间，看海马细节痕迹与新皮层 vmPFC 图式痕迹在 <strong>TTT</strong> 下如何<strong>长期并存交互</strong>（而非相互覆盖）：</p>
+        <div class="slider-row">
+          <div class="slider-head">
+            <span>记忆经历时间（编码后）</span>
+            <span class="slider-val" id="timeVal">第 1 天（刚编码）</span>
+          </div>
+          <input type="range" id="timeSlider" min="0" max="100" value="5" />
+        </div>
+        <div class="svg-wrap">
+          <svg id="tttSvg" viewBox="0 0 440 190"></svg>
+        </div>
+        <div class="insight-box" id="tttInsight"></div>
+      </div>
+    </div>
+
+    <div class="os-map">
+      <strong>🧬 映射到 Heart Universe Cognitive OS v2.1 + Google Knowledge Compiler 协同：</strong>
+      <code>raw/</code> + <code>log.md</code> + L2 原子留住高保真海马情景痕迹（永不删除），<code>concepts/</code> + <code>syntheses/</code> 沉淀 vmPFC 语义图式脚手架，<code>skill-impact.md</code> 负向知识账本保留失败根因，<code>fact_sweep.py</code> 三态 CAS 严格保护历史日志逐字节不可变——这正是生物 TTT 架构的工程化身。
+    </div>
+  </section>
+
+  <!-- ==================== LAB 6 ==================== -->
+  <section class="lab" id="lab6">
+    <div class="lab-head">
+      <div>
+        <span class="lab-num">LAB 06 · 破除“听懂错觉” · 柏拉图 85c–d × PADESKY 引导式提取自检</span>
+        <h2 class="lab-title">苏格拉底主动提取自检台（把“如梦真意见”系缚为稳固知识）</h2>
+        <p class="lab-sub">每题直击一篇本周原典里最反直觉的核心机制。先独立选答再看因果解析（<em>aitias logismos</em>）——拒绝流畅度假象！当前得分：<strong class="mono" id="quizScore" style="color:var(--emerald);">0 / 6</strong></p>
+      </div>
+      <button class="master-btn" data-lab="lab6">○ 标记已掌握</button>
+    </div>
+
+    <div class="quiz-grid" id="quizGrid"></div>
+  </section>
+
+  <p class="footer-note">
+    Heart Universe Cognitive OS v2.1 · Zero-Dependency Neural Artifact · 100% Grounded in Physical <code>raw/papers/</code> Primaries (2026-12-05)
+  </p>
+</main>
+
+<script>
+// ================= Theme & Mastery State =================
+const themeBtn = document.getElementById('themeToggle');
+themeBtn.addEventListener('click', () => {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  themeBtn.textContent = next === 'dark' ? '☀️ 切换浅色' : '🌙 切换深色';
+});
+
+const mastered = new Set();
+const progressPill = document.getElementById('progressPill');
+document.querySelectorAll('.master-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.lab;
+    if (mastered.has(id)) {
+      mastered.delete(id);
+      btn.classList.remove('done');
+      btn.textContent = '○ 标记已掌握';
+    } else {
+      mastered.add(id);
+      btn.classList.add('done');
+      btn.textContent = '✓ 已掌握';
+    }
+    progressPill.textContent = `已掌握 ${mastered.size} / 6 模块`;
+  });
+});
+
+// ================= LAB 1A: Miller & Cowan Recoding =================
+const rawBits = '101000100111001110'; // 18 bits from Miller 1956 example!
+const semLabels = ['[头部协议]', '[状态标志]', '[校验尾段]'];
+let recodeRatio = 1;
+
+function renderRecoding() {
+  const masked = document.getElementById('cowanMaskToggle').checked;
+  const limit = masked ? 4 : 7;
+  const chunks = [];
+  for (let i = 0; i < rawBits.length; i += recodeRatio) {
+    const seg = rawBits.slice(i, i + recodeRatio);
+    let label = seg;
+    if (recodeRatio === 2) label = `${seg}→${parseInt(seg, 2)}`;
+    else if (recodeRatio === 3) label = `${seg}→${parseInt(seg, 2)}`;
+    else if (recodeRatio === 6) label = semLabels[i / 6] || seg;
+    chunks.push(label);
+  }
+  const n = chunks.length;
+  const wrap = document.getElementById('bitStream');
+  wrap.innerHTML = chunks.map((c, idx) => {
+    const cls = idx < limit ? 'ok' : (idx === limit ? 'warn' : 'overflow');
+    return `<span class="chunk-chip ${cls}">${c}</span>`;
+  }).join('');
+
+  document.getElementById('chunkCountLbl').textContent = `${n} 组块`;
+  document.getElementById('bitsPerChunkLbl').textContent = `${recodeRatio} bit/块`;
+  const statusEl = document.getElementById('capacityStatus');
+  const pct = Math.min(100, (n / limit) * 100);
+  const meter = document.getElementById('wmMeter');
+  meter.style.width = `${pct}%`;
+
+  if (n <= limit) {
+    statusEl.textContent = `✅ 安全容纳（上限 ${limit}）`;
+    statusEl.style.color = 'var(--emerald)';
+    meter.style.backgroundColor = 'var(--emerald)';
+  } else if (n <= limit + 2) {
+    statusEl.textContent = `⚠️ 边缘超载（溢出 ${n - limit} 块）`;
+    statusEl.style.color = 'var(--amber)';
+    meter.style.backgroundColor = 'var(--amber)';
+  } else {
+    statusEl.textContent = `🚨 严重溢出（丢失 ${n - limit} 块）`;
+    statusEl.style.color = 'var(--rose)';
+    meter.style.backgroundColor = 'var(--rose)';
+  }
+
+  const notes = {
+    1: '<strong>原始二进制（18 块）：</strong> 远超 4 块中央上限与 7 块语音广度，几乎必然崩溃——但总信息量其实只有 18 bits。',
+    2: '<strong>四进制 2:1 重编码（9 块）：</strong> 组块数减半，在允许默读复述时接近极限，但在 Cowan 4 块掩蔽条件下仍溢出 5 块。',
+    3: '<strong>八进制 3:1 重编码（6 块）：</strong> 对应 Miller (1956) Sidney Smith 经典方案——自动化练习后可将 12 位八进制扩至 36–40 位二进制无错复述！',
+    6: '<strong>语义组块 6:1（3 块）：</strong> 仅占 3 个槽位，完美落入 Cowan (2010) <strong>3–5 组块</strong>中央安全区与 3.5 项最优检索区！'
+  };
+  document.getElementById('recodeInsight').innerHTML = notes[recodeRatio];
+}
+
+document.querySelectorAll('#recodeBtns .seg-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#recodeBtns .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    recodeRatio = Number(b.dataset.ratio);
+    renderRecoding();
+  });
+});
+document.getElementById('cowanMaskToggle').addEventListener('change', renderRecoding);
+renderRecoding();
+
+// ================= LAB 1B: Baddeley Episodic Buffer =================
+function renderBuffer() {
+  const p = Number(document.getElementById('prioSlider').value) / 100;
+  const suffix = document.getElementById('suffixToggle').checked;
+  document.getElementById('prioVal').textContent = p === 0 ? '0%（均等）' : `${Math.round(p * 100)}%（高奖励第 1 项）`;
+
+  // Baseline serial recall curve (recency dominant, total ~2.40 items)
+  let r = [0.54, 0.46, 0.54, 0.86];
+  // Zero-sum shift toward Item 1
+  const boost = p * 0.30;
+  r[0] += boost;
+  r[1] -= boost * 0.48;
+  r[2] -= boost * 0.42;
+  r[3] -= boost * 0.10;
+
+  let suffixMsg = '';
+  if (suffix) {
+    // Suffix selectively hits Item 4 (recency) AND Item 1 proportionally to its buffer occupancy (p)!
+    const hit4 = 0.24;
+    const hit1 = 0.03 + p * 0.20;
+    r[3] -= hit4;
+    r[0] -= hit1;
+    r[1] -= 0.03;
+    r[2] -= 0.04;
+    suffixMsg = p > 0.35
+      ? '⚡ 后缀同时重创第 1 项与末项（双双占据情景缓冲器！）'
+      : '⚡ 后缀优先击穿末项（最新项位于情景缓冲器）';
+  }
+  r = r.map(v => Math.max(0.12, Math.min(0.96, v)));
+  const total = r.reduce((a, b) => a + b, 0);
+
+  const labels = ['第 1 项<br>(优先靶)', '第 2 项<br>(中段)', '第 3 项<br>(中段)', '第 4 项<br>(末项近因)'];
+  document.getElementById('bufferBars').innerHTML = r.map((v, i) => {
+    const h = Math.round(v * 110);
+    const col = (suffix && (i === 3 || (i === 0 && p > 0.35)))
+      ? 'var(--rose)'
+      : (i === 0 && p > 0.2 ? 'var(--amber)' : (i === 3 ? 'var(--cyan)' : 'var(--violet)'));
+    return `<div class="bar-col">
+      <div class="bar-num" style="color:${col}">${Math.round(v * 100)}%</div>
+      <div class="bar-rect" style="height:${h}px;background:${col};"></div>
+      <div class="bar-lbl">${labels[i]}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('totalRecallVal').textContent = `${total.toFixed(2)} 项` + (suffix ? '（后缀干扰损耗）' : '（零和守恒）');
+  document.getElementById('suffixAlert').textContent = suffixMsg;
+}
+document.getElementById('prioSlider').addEventListener('input', renderBuffer);
+document.getElementById('suffixToggle').addEventListener('change', renderBuffer);
+renderBuffer();
+
+// ================= LAB 2A: Prospect Theory =================
+function renderProspect() {
+  const dx = Number(document.getElementById('dxSlider').value);
+  const lam = Number(document.getElementById('lambdaSlider').value);
+  const wf = document.getElementById('wealthFrameToggle').checked;
+
+  document.getElementById('dxVal').textContent = dx === 0 ? '$0（参照点）' : (dx > 0 ? `+$${dx}（收益）` : `-$${Math.abs(dx)}（损失）`);
+  document.getElementById('lambdaVal').textContent = `${lam.toFixed(2)}×`;
+
+  const alpha = 0.72;
+  const effLam = wf ? 1.04 : lam;
+  const effAlpha = wf ? 0.96 : alpha;
+  const val = x => x >= 0 ? Math.pow(x / 200, effAlpha) : -effLam * Math.pow(-x / 200, effAlpha);
+
+  const cx = 210, cy = 96, sx = 180, sy = 44;
+  let pts = [];
+  for (let x = -200; x <= 200; x += 5) {
+    const px = cx + (x / 200) * sx;
+    const py = cy - val(x) * sy;
+    pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+  }
+  const curX = cx + (dx / 200) * sx;
+  const curY = cy - val(dx) * sy;
+  const curV = val(dx);
+
+  document.getElementById('prospectSvg').innerHTML = `
+    <line x1="20" y1="${cy}" x2="400" y2="${cy}" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 3"/>
+    <line x1="${cx}" y1="12" x2="${cx}" y2="210" stroke="rgba(148,163,184,0.35)" stroke-dasharray="4 3"/>
+    <text x="348" y="${cy - 6}" fill="#94a3b8" font-size="10">收益 (+Δx)</text>
+    <text x="24" y="${cy - 6}" fill="#94a3b8" font-size="10">损失 (-Δx)</text>
+    <text x="${cx + 6}" y="22" fill="#94a3b8" font-size="10">主观价值 v(Δx)</text>
+    <polyline fill="none" stroke="${wf ? '#34d399' : '#38bdf8'}" stroke-width="3" points="${pts.join(' ')}" />
+    <line x1="${curX}" y1="${cy}" x2="${curX}" y2="${curY}" stroke="${dx < 0 ? '#fb7185' : '#34d399'}" stroke-dasharray="3 2" />
+    <circle cx="${curX}" cy="${curY}" r="6" fill="${dx < 0 ? '#fb7185' : '#34d399'}" stroke="#0f172a" stroke-width="2"/>
+    <text x="${curX + (dx >= 0 ? -75 : 10)}" y="${Math.max(24, Math.min(202, curY - 10))}" fill="${dx < 0 ? '#fb7185' : '#34d399'}" font-size="11" font-weight="700" font-family="monospace">v = ${(curV * 100).toFixed(0)}</text>
+  `;
+
+  const gain100 = val(100) * 100;
+  const loss100 = Math.abs(val(-100) * 100);
+  document.getElementById('prospectInsight').innerHTML = wf
+    ? `<strong>总财富框架效应（Kahneman 2002 Problem 4）：</strong> 把 $100 损益放入 W=$100,000 总资产视角后，曲线在参照点附近几乎拉直（-$100 痛感 <code>${loss100.toFixed(0)}</code> vs +$100 快感 <code>${gain100.toFixed(0)}</code>），决策趋向风险中性——说明前景理论受<strong>框架通达性</strong>严格调制！`
+    : `<strong>参照点折曲（Kahneman 2002 Fig. 6）：</strong> 损失 $100 的主观痛感（<code>${loss100.toFixed(0)}</code>）是获得 $100 快感（<code>${gain100.toFixed(0)}</code>）的 <strong>${(loss100 / gain100).toFixed(2)} 倍</strong>；因此 50/50 赌注通常需要潜在收益 ≥ 2 倍损失才会有人接盘。`;
+}
+document.getElementById('dxSlider').addEventListener('input', renderProspect);
+document.getElementById('lambdaSlider').addEventListener('input', renderProspect);
+document.getElementById('wealthFrameToggle').addEventListener('change', renderProspect);
+renderProspect();
+
+// ================= LAB 2B: System 2 Monitoring =================
+const activeDisruptors = new Set();
+function renderSys2() {
+  const cue = Number(document.getElementById('cueSlider').value);
+  const cueLabels = ['无提示（被试间）', '弱线索（智力与训练分化区）', '强联合评估（显著暴露规则）'];
+  document.getElementById('cueVal').textContent = cueLabels[cue];
+
+  const dPenalty = activeDisruptors.size * 9;
+  const cueRelief = [0, 22, 48][cue];
+  const clamp = v => Math.max(6, Math.min(96, Math.round(v)));
+
+  const cases = [
+    { name: '球拍与球（$1.10 / 差 $1）', mech: '高通达性直觉 "10¢" 直接放行', err: clamp(53 + dPenalty - cueRelief) },
+    { name: 'Linda 银行出纳（合取谬误）', mech: '代表性替代概率（r = .99）', err: clamp(89 + dPenalty * 0.5 - cueRelief * 1.1) },
+    { name: '救鸟 WTP（2k/20k/200k）', mech: '原型均值替代外延加总', err: clamp(82 + dPenalty * 0.6 - cueRelief * 1.15) },
+  ];
+  document.getElementById('sys2Table').innerHTML = cases.map(c => {
+    const col = c.err >= 65 ? 'var(--rose)' : (c.err >= 35 ? 'var(--amber)' : 'var(--emerald)');
+    return `<tr><td><strong>${c.name}</strong></td><td>${c.mech}</td><td class="mono" style="color:${col};font-weight:700;">~${c.err}%</td></tr>`;
+  }).join('');
+
+  document.getElementById('sys2Insight').innerHTML = activeDisruptors.size > 0
+    ? `<strong>监控瘫痪警告：</strong> 已叠加 <strong>${activeDisruptors.size}</strong> 项 System 2 干扰因子，监控资源被抽干，即使高智力个体也会放行直觉偏误。`
+    : (cue === 1
+      ? `<strong>弱线索分化定律（Kahneman p.482）：</strong> 只有在此区间，高智力与统计学训练才与纠偏显著正相关；无提示时都易中招，强联合评估时中等智力者也能纠偏。`
+      : (cue === 2
+        ? `<strong>联合评估破局：</strong> 并排呈现两项方案（如 Hsee 餐具 A/B 联合评估、Auditor Split Diff）直接暴露占优/外延关系，唤醒 System 2 怀疑！`
+        : `<strong>默认惰性背书：</strong> 在无提示的被试间单次评估中，System 1 静默完成属性替代且自信极高，System 2 根本没有怀疑的触发器。`));
+}
+document.querySelectorAll('#disruptorBtns .seg-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    const k = b.dataset.d;
+    if (activeDisruptors.has(k)) { activeDisruptors.delete(k); b.classList.remove('active'); }
+    else { activeDisruptors.add(k); b.classList.add('active'); }
+    renderSys2();
+  });
+});
+document.getElementById('cueSlider').addEventListener('input', renderSys2);
+renderSys2();
+
+// ================= LAB 3: 5 Attention Networks =================
+const networks = [
+  { id: 'alert', name: '1. 警觉网 (Alerting)', mod: 'NE / 蓝斑核+右半球', os: '唤醒与异常告警触发', x: 105, y: 185, color: '#f59e0b' },
+  { id: 'dorsal', name: '2. 背侧定向 (Dorsal)', mod: 'ACh / FEF + IPS', os: '主动检索与按图索骥', x: 245, y: 68, color: '#38bdf8' },
+  { id: 'ventral', name: '3. 腹侧定向 (Ventral)', mod: '右 TPJ + 腹侧额叶', os: '异常中断与上下文切换', x: 175, y: 132, color: '#a78bfa' },
+  { id: 'fp', name: '4. 额顶执行 (Frontoparietal)', mod: 'DLPFC + 外侧顶叶', os: 'memory-hot 试次内实时调节', x: 342, y: 92, color: '#34d399' },
+  { id: 'co', name: '5. 扣带-岛盖 (Cingulo-opercular)', mod: 'dACC + 前脑岛 (VEN)', os: '锁定 GEMINI.md 跨试次稳态任务集', x: 295, y: 152, color: '#fb7185' },
+];
+const perturbs = {
+  normal: { down: [], text: '<strong>健康五网协同：</strong> 警觉（何时）、背腹定向（何处/中断）、额顶实时切换与扣带-岛盖稳态维持各司其职，且个体得分在 ANT 测试中高度独立。' },
+  ne: { down: ['alert'], text: '<strong>NE 阻断（可乐定/胍法辛）：</strong> 预警线索加速效应消失、CNV 减弱，但<strong>空间定向完好无损</strong>——证实警觉与定向的药理双重分离！' },
+  ach: { down: ['dorsal'], text: '<strong>顶内区东莨菪碱（阻断 ACh）：</strong> 隐蔽空间注意转移严重受损，但<strong>预警警觉效应完好无损</strong>——与 NE 阻断构成经典药理双重分离！' },
+  dlpfc: { down: ['fp'], text: '<strong>单侧 DLPFC 损毁（Rossi et al. 2007）：</strong> 表现为<strong>任务切换固着（perseveration）</strong>，无法按起始线索实时换轨，但维持既有稳态任务集的能力依然完好！' },
+  acc: { down: ['co'], text: '<strong>额叶中线 / 扣带-岛盖损毁：</strong> 诱发<strong>无动性缄默（akinetic mutism）</strong>——虽保留局部执行能力，却丧失跨试次稳定目标维持与自发后果监控。' },
+  tpj: { down: ['ventral'], text: '<strong>右侧 TPJ 损毁：</strong> 丧失意外刺激引发的中断重定向信号，临床表现为典型的<strong>单侧空间忽视症（neglect syndrome）</strong>。' },
+};
+
+function renderAttn(pKey) {
+  const p = perturbs[pKey];
+  const down = new Set(p.down);
+
+  // Stylized brain contour + 5 interactive network nodes
+  const edges = [['alert','dorsal'],['dorsal','ventral'],['dorsal','fp'],['fp','co'],['ventral','co']];
+  const nodeMap = Object.fromEntries(networks.map(n => [n.id, n]));
+  const edgeSvg = edges.map(([a, b]) => {
+    const na = nodeMap[a], nb = nodeMap[b];
+    const broken = down.has(a) || down.has(b);
+    return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="${broken ? 'rgba(251,113,133,0.35)' : 'rgba(148,163,184,0.35)'}" stroke-width="2" ${broken ? 'stroke-dasharray="4 4"' : ''}/>`;
+  }).join('');
+
+  const nodeSvg = networks.map(n => {
+    const isDown = down.has(n.id);
+    const fill = isDown ? '#fb7185' : n.color;
+    return `
+      <g opacity="${isDown ? 0.45 : 1}">
+        <circle cx="${n.x}" cy="${n.y}" r="${isDown ? 18 : 22}" fill="${fill}" fill-opacity="0.22" stroke="${fill}" stroke-width="2.5" ${isDown ? 'stroke-dasharray="4 3"' : ''}/>
+        <circle cx="${n.x}" cy="${n.y}" r="6" fill="${fill}"/>
+        <text x="${n.x}" y="${n.y + 34}" text-anchor="middle" fill="${isDown ? '#fb7185' : '#cbd5e1'}" font-size="10.5" font-weight="700">${n.name.split(' ')[1]}</text>
+        ${isDown ? `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">✕</text>` : ''}
+      </g>`;
+  }).join('');
+
+  document.getElementById('brainSvg').innerHTML = `
+    <path d="M 85 170 C 55 120, 95 35, 225 32 C 350 30, 415 80, 408 142 C 402 185, 345 205, 265 198 C 215 195, 165 215, 115 210 Z"
+          fill="rgba(56,189,248,0.06)" stroke="rgba(148,163,184,0.32)" stroke-width="2"/>
+    <text x="444" y="45" text-anchor="end" fill="#64748b" font-size="10">前额叶 (Anterior) →</text>
+    <text x="16" y="45" text-anchor="start" fill="#64748b" font-size="10">← 枕顶/脑干 (Posterior)</text>
+    ${edgeSvg}
+    ${nodeSvg}
+  `;
+
+  document.getElementById('attnNetTable').innerHTML = networks.map(n => {
+    const isDown = down.has(n.id);
+    return `<tr>
+      <td><strong>${n.name}</strong></td>
+      <td style="font-size:11.5px;">${n.mod}</td>
+      <td class="mono" style="color:${isDown ? 'var(--rose)' : 'var(--emerald)'};font-weight:700;">${isDown ? '✕ 受损/阻断' : '● 正常'}</td>
+      <td style="font-size:11.5px;color:var(--text-muted);">${n.os}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('perturbInsight').innerHTML = p.text;
+}
+document.querySelectorAll('#perturbBtns .seg-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#perturbBtns .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderAttn(b.dataset.p);
+  });
+});
+renderAttn('normal');
+
+// ================= LAB 4: Free-Energy & Predictive Coding =================
+let fepMode = 'perception';
+function renderFep() {
+  const stim = Number(document.getElementById('stimSlider').value); // 10..100
+  const prec = Number(document.getElementById('precSlider').value); // 10..100
+  document.getElementById('stimVal').textContent = `${stim}%`;
+  document.getElementById('precVal').textContent = `${prec}%`;
+
+  let surprise = stim * 0.72;
+  let kl = stim * 0.45;
+  let eeg = (stim * prec) / 100;
+
+  if (fepMode === 'perception') {
+    kl = kl * (1 - 0.55 * (prec / 100)); // Updating internal state slashes KL divergence
+    eeg = Math.min(100, (stim * prec) / 92);
+  } else if (fepMode === 'action') {
+    surprise = surprise * 0.28; // Active sampling brings sensory input y in line with prior!
+    kl = kl * 0.35;
+    eeg = eeg * 0.25;
+  } else {
+    // Trial 8 blind deconvolution / repetition suppression
+    surprise = surprise * 0.22;
+    kl = kl * 0.14;
+    eeg = eeg * 0.12;
+  }
+  const fTotal = Math.min(100, surprise + kl);
+
+  document.getElementById('fTotalLbl').textContent = fTotal.toFixed(1);
+  document.getElementById('fTotalBar').style.width = `${fTotal}%`;
+  document.getElementById('fTotalBar').style.backgroundColor = fTotal > 65 ? 'var(--rose)' : (fTotal > 35 ? 'var(--amber)' : 'var(--emerald)');
+  document.getElementById('fSplitLbl').textContent = `${surprise.toFixed(1)} + ${kl.toFixed(1)}`;
+  document.getElementById('eegLbl').textContent = `${eeg.toFixed(0)} μV (相对)`;
+  document.getElementById('eegBar').style.width = `${Math.min(100, eeg)}%`;
+  document.getElementById('eegBar').style.backgroundColor = 'var(--amber)';
+
+  // Build 8-trial curve (for learning mode highlight trial 8, else trial 1)
+  const trials = [1,2,3,4,5,6,7,8].map(t => {
+    const decay = Math.exp(-0.38 * (t - 1));
+    return { t, err: Math.max(4, (stim * prec / 100) * decay) };
+  });
+  const curvePts = trials.map((d, i) => `${260 + i * 24},${225 - d.err * 1.25}`).join(' ');
+  const activeIdx = fepMode === 'learning' ? 7 : 0;
+
+  const predThick = Math.max(1.5, 4.5 - (prec / 40));
+  const errThick = Math.max(1.2, (eeg / 18));
+
+  document.getElementById('fepSvg').innerHTML = `
+    <!-- Left: Cortical Laminar Circuit -->
+    <rect x="14" y="18" width="215" height="62" rx="10" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="1.8"/>
+    <text x="121" y="42" text-anchor="middle" fill="#a78bfa" font-size="11.5" font-weight="700">高层皮层（LOC / 前额叶）</text>
+    <text x="121" y="60" text-anchor="middle" fill="#94a3b8" font-size="10">深层锥体细胞：编码生成模型与先验</text>
+
+    <rect x="14" y="162" width="215" height="68" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="121" y="186" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="700">低层皮层（V1 / 感官区）</text>
+    <text x="121" y="204" text-anchor="middle" fill="#94a3b8" font-size="10">浅层锥体细胞：误差单元（EEG 主来源）</text>
+    <text x="121" y="220" text-anchor="middle" fill="#f59e0b" font-size="9.5">侧向连接调控精度 Π = ${prec}%</text>
+
+    <!-- Backward prediction arrow (Top-down) -->
+    <line x1="72" y1="80" x2="72" y2="156" stroke="#a78bfa" stroke-width="${predThick.toFixed(1)}"/>
+    <polygon points="66,152 78,152 72,162" fill="#a78bfa"/>
+    <text x="20" y="122" fill="#a78bfa" font-size="10" font-weight="600">后向预测</text>
+    <text x="16" y="135" fill="#94a3b8" font-size="9">(NMDA 非线性)</text>
+
+    <!-- Forward error arrow (Bottom-up feedback!) -->
+    <line x1="170" y1="162" x2="170" y2="86" stroke="#f59e0b" stroke-width="${errThick.toFixed(1)}"/>
+    <polygon points="164,90 176,90 170,80" fill="#f59e0b"/>
+    <text x="178" y="118" fill="#f59e0b" font-size="10" font-weight="700">前向反馈</text>
+    <text x="178" y="131" fill="#94a3b8" font-size="9">精度加权误差 ε</text>
+
+    <!-- Right: 8-Trial Repetition Suppression -->
+    <rect x="245" y="18" width="202" height="212" rx="10" fill="rgba(15,23,42,0.55)" stroke="rgba(148,163,184,0.22)"/>
+    <text x="346" y="38" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">盲反卷积与重复抑制（8 试次）</text>
+    <line x1="260" y1="225" x2="432" y2="225" stroke="rgba(148,163,184,0.35)"/>
+    <polyline fill="none" stroke="#34d399" stroke-width="2.5" points="${curvePts}"/>
+    ${trials.map((d, i) => {
+      const cx = 260 + i * 24, cy = 225 - d.err * 1.25;
+      const isAct = i === activeIdx;
+      return `<circle cx="${cx}" cy="${cy}" r="${isAct ? 5.5 : 3}" fill="${isAct ? '#f59e0b' : '#34d399'}"/>
+              <text x="${cx}" y="241" text-anchor="middle" fill="#64748b" font-size="9">T${d.t}</text>`;
+    }).join('')}
+    <text x="346" y="60" text-anchor="middle" fill="#94a3b8" font-size="9.5">${fepMode === 'learning' ? '第 8 试次：μ_θ 已收敛，误差趋零！' : '第 1 试次：高误差诱发 MMN / N2'}</text>
+  `;
+
+  const msgs = {
+    perception: `<strong>感知推理（优化 μ<sub>u</sub>）：</strong> 仅缩小近似后验与真实后验的 KL 散度，无法直接消除环境本身带来的条件惊讶；提高注意力精度 Π 会放大浅层误差信号，迫使高层更新信念。`,
+    action: `<strong>主动行动（优化 α）：</strong> 改变身体/眼动/环境采样使真实感官输入 y 贴合预期，直接拉低条件惊讶 <code>-ln p(y|α)</code>——证明 <strong>“感知实为收紧上界以服务行动”</strong>！`,
+    learning: `<strong>经验贝叶斯盲反卷积（优化突触 μ<sub>θ</sub>）：</strong> 经 8 次重复暴露，突触连接按 STDP 学会环境因果结构，浅层预测误差骤降——统一解释重复抑制、MMN 与 Murray (2002) LOC 升而 V1 降！`
+  };
+  document.getElementById('fepInsight').innerHTML = msgs[fepMode];
+}
+document.querySelectorAll('#fepModeBtns .seg-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#fepModeBtns .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    fepMode = b.dataset.m;
+    renderFep();
+  });
+});
+document.getElementById('stimSlider').addEventListener('input', renderFep);
+document.getElementById('precSlider').addEventListener('input', renderFep);
+renderFep();
+
+// ================= LAB 5: Episodic x Semantic & TTT =================
+const memModes = {
+  ttt: {
+    html: `<strong>✅ 健康双轨架构 / Heart Universe 编译型 Wiki：</strong><br/>
+      面对跨文档规划任务，系统同时调取 <strong>海马空间骨架（<code>wiki/</code> 裸双链拓扑与 <code>raw/</code> 细节痕迹）</strong> 与 <strong>ATL/vmPFC 语义图式（L1 概念 + L3 综述）</strong>——既能精确溯源原始数字，又能构造连贯、可证伪的新方案。`,
+    scores: [
+      { lbl: '空间连贯性', val: '+3.68', col: 'var(--emerald)' },
+      { lbl: '未来模拟力', val: '94 / 100', col: 'var(--emerald)' },
+      { lbl: '抗遗忘保真', val: '双轨并存', col: 'var(--cyan)' },
+    ]
+  },
+  amnesia: {
+    html: `<strong>🧩 海马遗忘症（Hassabis 2007 P03）/ 纯向量 RAG：</strong><br/>
+      系统能检索出零散语义碎片（“海浪声、白沙、汽笛” / Top-K 孤立文本块），但<strong>空间连贯骨架彻底坍塌</strong>，无法把多篇文档的因果冲突组织为连贯全景，长程规划碎片化。`,
+    scores: [
+      { lbl: '空间连贯性', val: '+0.10 (崩塌)', col: 'var(--rose)' },
+      { lbl: '未来模拟力', val: '27.5 / 60', col: 'var(--rose)' },
+      { lbl: '孤立语义词', val: '部分保留', col: 'var(--amber)' },
+    ]
+  },
+  sd: {
+    html: `<strong>📚 语义痴呆（Renoult 2019 ATL 退变）/ 纯流水账无编译日志：</strong><br/>
+      近期琐碎日志与局部感知细节清晰可读，但缺乏跨事件抽象出的<strong>语义脚手架</strong>——一旦要求对陌生未来场景做推演，系统只能整段复述旧事件（时间延伸情景），无法泛化创新！`,
+    scores: [
+      { lbl: '近期细节', val: '保留', col: 'var(--emerald)' },
+      { lbl: '语义脚手架', val: '缺失', col: 'var(--rose)' },
+      { lbl: '新颖未来推演', val: '重度受损', col: 'var(--rose)' },
+    ]
+  },
+  ft: {
+    html: `<strong>🔥 暴力在线微调 / 无交错 CLS 1995：</strong><br/>
+      跳过海马稀疏缓冲直接大步长改写共享新皮层权重——如同 McCloskey &amp; Cohen (1989) AB–AC 仿真，在 AC 刚学会之前旧知识 AB 即跌至 <strong>0%</strong>，引发灾难性干扰！`,
+    scores: [
+      { lbl: '旧知识留存', val: '0% (崩毁)', col: 'var(--rose)' },
+      { lbl: '泛化稳定性', val: '破坏', col: 'var(--rose)' },
+      { lbl: '可审计溯源', val: '黑盒丢失', col: 'var(--rose)' },
+    ]
+  }
+};
+function renderMemArch(k) {
+  const m = memModes[k];
+  document.getElementById('memSimOutput').innerHTML = m.html;
+  document.getElementById('memScores').innerHTML = m.scores.map(s => `
+    <div style="background:var(--surface-solid);border:1px solid var(--border);border-radius:9px;padding:8px 10px;text-align:center;">
+      <div class="mono" style="font-size:15px;font-weight:800;color:${s.col}">${s.val}</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${s.lbl}</div>
+    </div>`).join('');
+}
+document.querySelectorAll('#memArchBtns .seg-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('#memArchBtns .seg-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    renderMemArch(b.dataset.a);
+  });
+});
+renderMemArch('ttt');
+
+function renderTtt() {
+  const t = Number(document.getElementById('timeSlider').value); // 0..100
+  const stage = t < 15 ? `第 ${Math.max(1, Math.round(t / 2))} 天（刚编码）`
+    : (t < 50 ? `第 ${Math.round(t / 6)} 周（巩固窗口）` : `第 ${Math.round((t - 40) / 10)} 年（遥远记忆）`);
+  document.getElementById('timeVal').textContent = stage;
+
+  const xs = [];
+  for (let i = 0; i <= 100; i += 4) xs.push(i);
+  const px = i => 36 + i * 3.8;
+  // TTT: Hippocampal detailed trace decays moderately then plateaus (co-exists!), vmPFC schema rises steadily
+  const hippoY = i => 155 - (110 * (0.42 + 0.58 * Math.exp(-i / 35)));
+  const schemaY = i => 155 - (108 * (1 - 0.85 * Math.exp(-i / 28)));
+  // CLS 1995 / Standard: hippo drops near 0
+  const oldHippoY = i => 155 - (110 * Math.exp(-i / 25));
+
+  const pHippo = xs.map(i => `${px(i).toFixed(1)},${hippoY(i).toFixed(1)}`).join(' ');
+  const pSchema = xs.map(i => `${px(i).toFixed(1)},${schemaY(i).toFixed(1)}`).join(' ');
+  const pOld = xs.map(i => `${px(i).toFixed(1)},${oldHippoY(i).toFixed(1)}`).join(' ');
+  const curX = px(t);
+
+  document.getElementById('tttSvg').innerHTML = `
+    <line x1="36" y1="155" x2="420" y2="155" stroke="rgba(148,163,184,0.35)"/>
+    <line x1="36" y1="20" x2="36" y2="155" stroke="rgba(148,163,184,0.35)"/>
+    <polyline fill="none" stroke="rgba(251,113,133,0.45)" stroke-width="1.8" stroke-dasharray="5 4" points="${pOld}"/>
+    <polyline fill="none" stroke="#38bdf8" stroke-width="3" points="${pHippo}"/>
+    <polyline fill="none" stroke="#34d399" stroke-width="3" points="${pSchema}"/>
+    <line x1="${curX}" y1="22" x2="${curX}" y2="155" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="3 2"/>
+    <circle cx="${curX}" cy="${hippoY(t)}" r="5" fill="#38bdf8"/>
+    <circle cx="${curX}" cy="${schemaY(t)}" r="5" fill="#34d399"/>
+    <text x="44" y="34" fill="#38bdf8" font-size="10" font-weight="700">● TTT 海马细节痕迹（长期保留）</text>
+    <text x="225" y="34" fill="#34d399" font-size="10" font-weight="700">● vmPFC 语义图式（持续增强）</text>
+    <text x="44" y="174" fill="#fb7185" font-size="9.5">-- 虚线：旧标准模型假设海马痕迹最终清零（已被 TTT 修正）</text>
+  `;
+  document.getElementById('tttInsight').innerHTML = t < 20
+    ? '<strong>编码初期：</strong> 海马细节痕迹主导，原始语境鲜活；vmPFC 图式尚未完全抽象。'
+    : (t < 60
+      ? '<strong>转化窗口期：</strong> 反复重演同时强化新皮层要旨/图式（vmPFC 爬升），而海马细节并未被强制擦除。'
+      : '<strong>长期双轨并存（TTT 核心）：</strong> 即使数年后，只要细节未被遗忘，海马细节痕迹与新皮层语义图式仍<strong>同时存在并按任务需求灵活切换</strong>！');
+}
+document.getElementById('timeSlider').addEventListener('input', renderTtt);
+renderTtt();
+
+// ================= LAB 6: Socratic Active Recall Quiz =================
+const quizData = [
+  {
+    tag: 'Miller 1956 × Cowan 2010',
+    q: '1. 为什么在 Cowan (2010) 的视听双通道掩蔽实验中，同时看彩色方块和听数字的总记忆量依然卡在 ~4 项，而撤掉掩蔽时双通道却优于单通道？',
+    opts: [
+      'A. 因为视觉与听觉共用同一条耳蜗神经',
+      'B. 撤掉掩蔽时可以利用模态特异的感觉记忆补充；加上视听混合掩蔽擦除感觉暂存后，暴露出跨模态共享的中央存储上限（3–5 组块）',
+      'C. 因为人类的绝对判断上限恒等于 7 bits'
+    ],
+    ans: 1,
+    exp: 'Saults & Cowan (2007) 正是借“视听混合掩蔽”区分了“广义容量（含感觉暂存）”与“中央容量（抽象跨模态工作记忆，恒约 4 项）”。'
+  },
+  {
+    tag: 'Hitch, Allen, & Baddeley 2024',
+    q: '2. 按 Baddeley 2024 五十周年最新模型，当你高奖励优先关注 4 项序列里的“第 1 项”时，会发生什么反直觉现象？',
+    opts: [
+      'A. 第 1 项不仅记得更牢，而且彻底免疫外界后缀干扰',
+      'B. 4 项总存储量大幅增加，因为大脑被奖励扩容了',
+      'C. 总存储量不变（零和权衡），且第 1 项因占据情景缓冲器反而对同特征空间后缀干扰变得更敏感'
+    ],
+    ans: 2,
+    exp: '情景缓冲器位于内源控制与外源输入的交界处：把第 1 项拉入注意焦点（缓冲器）虽提升回忆率，却挤出其他项目，并使其暴露于同特征后缀侵入（Hu et al. 2014/2016）。'
+  },
+  {
+    tag: 'Kahneman 2002 Nobel Lecture',
+    q: '3. 在 Kahneman 看来，高智商与统计学训练在什么情境下最能显著拉开“抗直觉偏误”的差距？',
+    opts: [
+      'A. 存在“弱线索”情境下（无提示时都易中招，强提示时中等智力者也能纠偏）',
+      'B. 只要学过统计学，在任何无提示的日常场景都能根除启发式偏误',
+      'C. 只有在时间紧迫且心情极好时最有效'
+    ],
+    ans: 0,
+    exp: 'Kahneman (2002, p.482–483) 明确提出“线索调制智力律”：统计训练无法根除直觉启发式，高智力/训练只在弱线索条件下发挥显著纠偏优势。'
+  },
+  {
+    tag: 'Petersen & Posner 2012',
+    q: '4. 依据 Petersen & Posner (2012) 的双执行网络模型，为什么损毁 DLPFC 与损毁 dACC/额叶中线会产生截然不同的临床症状？',
+    opts: [
+      'A. 因为 DLPFC 只管听觉，dACC 只管视觉',
+      'B. 额顶网（DLPFC）负责试次内起始切换（损毁→固着）；扣带-岛盖网（dACC/前脑岛）负责跨试次稳态任务集维持（损毁→无动性缄默）',
+      'C. 两者完全串联，没有独立分工'
+    ],
+    ans: 1,
+    exp: 'Dosenbach 等 (2006–2008) 与 Rossi (2007) 猕猴实验证明两大执行网相对独立：前者管实时切换，后者富集 Von Economo 神经元管稳态维持与后果监控。'
+  },
+  {
+    tag: 'Friston & Stephan 2007',
+    q: '5. 在 Friston 的皮层预测编码框架里，为什么说解剖学上的“前向连接（低层→高层）”在功能上反而是真正的“反馈（feedback）”？',
+    opts: [
+      'A. 因为低层浅层锥体细胞只向上传递精度加权的“预测误差”，用来修正高层向下发送的生成预测',
+      'B. 因为前向连接传导速度比后向连接慢十倍',
+      'C. 因为前向连接不受注意力影响'
+    ],
+    ans: 0,
+    exp: '深层锥体细胞经后向连接向下发送预测（生成模型），浅层锥体细胞经前向连接只向上回传残余误差（EEG 主来源），而注意力通过调控误差精度矩阵 Π 决定哪些误差能改写高层信念。'
+  },
+  {
+    tag: 'Renoult et al. 2019',
+    q: '6. 双侧前颞叶（ATL）退变的“语义痴呆”患者早期仍保有近期感知情景记忆，却严重丧失“想象新颖未来事件”的能力，这证实了什么？',
+    opts: [
+      'A. 未来想象只需要海马体，与语义知识无关',
+      'B. 语义脚手架假说：即便有感知细节，缺少概念/图式语义框架依然无法组织新颖未来模拟',
+      'C. 情景记忆完全等同于外显记忆'
+    ],
+    ans: 1,
+    exp: 'Renoult et al. (2019) 汇总语义痴呆实证，直接支撑语义脚手架假说（Semantic Scaffolding），并与海马遗忘症（缺空间脚手架）构成检验 AI 记忆系统的双重试金石！'
+  }
+];
+
+let solved = new Set();
+let correctSet = new Set();
+const quizGrid = document.getElementById('quizGrid');
+quizData.forEach((item, idx) => {
+  const card = document.createElement('div');
+  card.className = 'quiz-card';
+  card.innerHTML = `
+    <div><span class="tag-chip">${item.tag}</span></div>
+    <div class="quiz-q">${item.q}</div>
+    <div class="quiz-opts">
+      ${item.opts.map((o, oi) => `<button class="quiz-opt" data-q="${idx}" data-o="${oi}">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-exp" id="qexp-${idx}"><strong>因果系缚解析：</strong>${item.exp}</div>
+  `;
+  quizGrid.appendChild(card);
+});
+
+quizGrid.addEventListener('click', e => {
+  const btn = e.target.closest('.quiz-opt');
+  if (!btn) return;
+  const qi = Number(btn.dataset.q), oi = Number(btn.dataset.o);
+  const item = quizData[qi];
+  const opts = btn.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach((b, i) => {
+    b.classList.remove('correct', 'wrong');
+    if (i === item.ans) b.classList.add('correct');
+    else if (i === oi && oi !== item.ans) b.classList.add('wrong');
+  });
+  document.getElementById(`qexp-${qi}`).classList.add('show');
+  solved.add(qi);
+  if (oi === item.ans) correctSet.add(qi);
+  document.getElementById('quizScore').textContent = `${correctSet.size} / ${quizData.length}`;
+});
+</script>
+</body>
+</html>

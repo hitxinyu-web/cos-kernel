@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { align-items: flex-start; justify-content: center; }
+        .ref-list {
+            border-left: 3px solid var(--accent-purple);
+            padding: 15px 25px;
+            margin-top: 20px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        .ref-list li { margin-bottom: 8px; list-style: disc; margin-left: 20px; }
+        .decor-glow {
+            position: absolute; right: 10%; top: 25%; width: 450px; height: 450px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, rgba(156, 39, 176, 0.06) 40%, transparent 70%);
+            border-radius: 50%; pointer-events: none; z-index: 0;
+            filter: blur(40px);
+            animation: slowRotate 20s linear infinite;
+        }
+        @keyframes slowRotate {
+            from { transform: rotate(0deg) translate(0, 0); }
+            50% { transform: rotate(180deg) translate(20px, -20px); }
+            to { transform: rotate(360deg) translate(0, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="decor-glow"></div>
+    <div class="slide">
+        <div class="anim-1 mono text-muted" style="font-size: 0.95rem; letter-spacing: 3px; margin-bottom: 20px;">
+            TEAM SHARING / NOETIC ENGINEERING
+        </div>
+        <h1 class="anim-2"><span class="grad-metasynthesis">大成智慧</span>与<span class="grad-aesthetics">以美启真</span></h1>
+        <p class="subtitle anim-3">
+            钱学森思维科学 (Noetic Science) 与李泽厚度数哲学的认知整合，<br>
+            构筑人机协同总体设计部 (HWME) 的“外脑海马体”宪法。
+        </p>
+        
+        <div class="ref-list anim-4">
+            <div style="font-size: 0.8rem; color: var(--accent-purple); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; font-family: 'JetBrains Mono', monospace;">Theoretical Pillars & Mappings:</div>
+            <ul>
+                <li><strong>钱学森 (Qian Xuesen)</strong> — 思维科学体系 (Noetic Science) & 综合集成研讨厅 (HWME)</li>
+                <li><strong>李泽厚 (Li Zehou)</strong> — 以美启真 (Aesthetics Revealing Truth) & 度与数 (Measure vs. Logic)</li>
+                <li><strong>人机协同 (Human-Agent Symbiosis)</strong> — 碳基直觉性智与硅基计算量智的交融</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

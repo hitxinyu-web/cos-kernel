@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roadmap</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .agenda { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; flex: 1; min-height: 0; }
+        .track { display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+        .item {
+            display: grid;
+            grid-template-columns: 64px 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03);
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .item:hover { border-color: rgba(0,240,255,0.35); }
+        .item .t { font-family: 'JetBrains Mono', monospace; color: var(--cyan); font-size: 0.8rem; }
+        .item .title { font-weight: 600; font-size: 0.95rem; }
+        .item .desc { color: var(--muted); font-size: 0.78rem; }
+        .item .min { font-family: 'JetBrains Mono', monospace; color: var(--muted); font-size: 0.75rem; }
+        .side .glass { height: 100%; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+        .chain {
+            display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+        }
+        .chain span {
+            padding: 6px 10px; border-radius: 8px;
+            border: 1px solid rgba(0,240,255,0.25);
+            background: rgba(0,240,255,0.06); color: var(--cyan);
+        }
+        .chain i { color: var(--muted); font-style: normal; }
+        .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .modes .card h3 { font-size: 0.95rem; color: var(--green); }
+        .modes .card.warn h3 { color: var(--amber); }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <a class="wiki-link" href="../../../../../../../wiki/syntheses/behavioral-science/agent-fundamentals-training.md" target="_parent">wiki hub</a>
+        <div class="tag">01 · ROADMAP · 时间盒</div>
+        <h2>培训地图：<span class="grad">从原子到系统</span></h2>
+        <p class="sub">点击条目可高亮对应模块。短版 60′ 砍掉标 ★ 的加餐；长版 90′ 全开 + 两轮沙盘。</p>
+
+        <div class="agenda">
+            <div class="track" id="track"></div>
+            <div class="side">
+                <div class="glass">
+                    <div class="chip on">因果链（背这一句就够）</div>
+                    <div class="chain" style="margin-top:8px">
+                        <span>Token</span><i>→</i>
+                        <span>Attention Budget</span><i>→</i>
+                        <span>Context Rot</span><i>→</i>
+                        <span>Lost-in-Middle</span><i>→</i>
+                        <span>Context Eng.</span><i>→</i>
+                        <span>ReAct / Loop</span><i>→</i>
+                        <span>Harness</span><i>→</i>
+                        <span>Verify</span>
+                    </div>
+                    <div class="modes">
+                        <div class="card">
+                            <h3>原则层（必讲）</h3>
+                            <p>机制、失效模式、设计动作。厂商无关，季度可复用。</p>
+                        </div>
+                        <div class="card warn">
+                            <h3>案例层（脚注）</h3>
+                            <p>窗口数字、compaction 阈值、某模型 3-Agent 分工 → 会变，不当考纲。</p>
+                        </div>
+                    </div>
+                    <div class="insight">
+                        <strong>教学目标</strong>：学员能画出「一次 Agent 回合」里 token 都花在哪，并说出至少 3 个防 rot / 防幻觉的工程动作。
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="footer-hint">时间建议 · 60′ 紧 / 90′ 含交互</p>
+    </div>
+    <script>
+        const items = [
+            { t: '02', title: 'Token 计量 (Ch1)', desc: '原子单位、词表选择与成本机制', min: '6–8′' },
+            { t: '03', title: '注意力预算 & Context Rot (Ch1)', desc: 'Softmax稀释与RoPE衰减物理极限', min: '8–10′' },
+            { t: '04', title: 'Lost-in-the-Middle ★ (Ch2)', desc: 'U 形检索曲线与首尾偏误机理', min: '8–12′' },
+            { t: '05', title: 'Context Engineering (Ch2)', desc: '紧上下文、渐进披露与整窗策展', min: '8–10′' },
+            { t: '06', title: '运行与编排导览 (Ch3)', desc: '微观动作、线程防御与系统装配线', min: '4–5′' },
+            { t: '07', title: 'ReAct 最小闭环 (Ch3)', desc: 'Thought–Action–Observation 真实对接', min: '10–12′' },
+            { t: '08', title: 'Loop Engineering (Ch3)', desc: '循环防御、停止条件与硬性熔断', min: '8–10′' },
+            { t: '09', title: 'Agent Harness ★ (Ch3)', desc: 'Reset/Compact与对抗性Evaluator', min: '8–12′' },
+            { t: '10', title: '幻觉与不确定校准 (Ch4)', desc: 'IIV数学定理、考试套利与置信校准', min: '8–10′' },
+            { t: '11', title: '不变清单与信源 (End)', desc: '可带走检查表与在线文献索引', min: '5′' }
+        ];
+        const track = document.getElementById('track');
+        items.forEach((it, i) => {
+            const el = document.createElement('div');
+            el.className = 'item';
+            el.innerHTML = `<div class="t">${it.t}</div>
+                <div><div class="title">${it.title}</div><div class="desc">${it.desc}</div></div>
+                <div class="min">${it.min}</div>`;
+            el.addEventListener('click', () => {
+                document.querySelectorAll('.item').forEach(x => x.style.borderColor = '');
+                el.style.borderColor = 'rgba(0,240,255,0.55)';
+            });
+            track.appendChild(el);
+        });
+    </script>
+</body>
+</html>

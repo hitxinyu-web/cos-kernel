@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>钱学森与思维科学 — 碳硅双脑协同审计舱</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b5bd6' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Ccircle cx='5' cy='6' r='2'/%3E%3Ccircle cx='19' cy='6' r='2'/%3E%3Ccircle cx='5' cy='18' r='2'/%3E%3Ccircle cx='19' cy='18' r='2'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css?v=4.0">
+</head>
+<body>
+    <!-- Top Brand & Mode Bar -->
+    <header class="topbar">
+        <div class="topbar-brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <circle cx="5" cy="6" r="2"></circle>
+                    <circle cx="19" cy="6" r="2"></circle>
+                    <circle cx="5" cy="18" r="2"></circle>
+                    <circle cx="19" cy="18" r="2"></circle>
+                    <path d="M6.8 7.3 9.7 9.9M17.2 7.3 14.3 9.9M6.8 16.7 9.7 14.1M17.2 16.7 14.3 14.1"></path>
+                </svg>
+            </div>
+            <div class="brand-titles">
+                <h1 class="brand-title" id="dashboard-title">钱学森与思维科学 — 碳硅双脑协同审计舱</h1>
+                <p class="brand-subtitle" id="dashboard-subtitle">正在载入审计清单…</p>
+            </div>
+        </div>
+
+        <div class="topbar-controls">
+            <div class="segmented" role="tablist" aria-label="工作空间视图">
+                <button class="seg-btn active" id="mode-review" role="tab" aria-selected="true" title="审阅视口 (G 切换)">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+                    <span>审阅视口</span>
+                </button>
+                <button class="seg-btn" id="mode-graph" role="tab" aria-selected="false" title="全屏突触图谱 (G)">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.9 15.7 7.1M8.3 13.1 15.7 16.9"/></svg>
+                    <span>全局突触图</span>
+                    <kbd>G</kbd>
+                </button>
+            </div>
+
+            <button class="icon-btn" id="btn-theme" title="切换浅色 / 暗色主题 (T)" aria-label="切换主题">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+
+            <button class="icon-btn" id="btn-manual" title="审计守则与快捷键 (?)" aria-label="审计指南与快捷键">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Immune Telemetry & Review Progress Strip -->
+    <div class="telemetry-bar" id="telemetry-bar">
+        <div class="telemetry-left">
+            <div class="progress-group" title="当前批次碳基审阅进度（非阻断，可随时落锁）">
+                <span class="progress-label" id="progress-label">已审 0 / 0</span>
+                <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+                <span class="flagged-pill hidden" id="flagged-pill">⚑ 0 待修订</span>
+            </div>
+            <span class="meta-chip" id="meta-range">WORKING_TREE</span>
+            <span class="meta-chip subtle" id="meta-date">—</span>
+        </div>
+        <div class="telemetry-right" id="telemetry-pills">
+            <!-- Populated by app.js from manifest.metadata.telemetry -->
+        </div>
+    </div>
+
+    <!-- Main Workspace: Review Mode -->
+    <div class="workspace" id="review-workspace">
+        <!-- Left Triage Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="file-search" placeholder="筛选文件、标题或学科… (/)" autocomplete="off">
+                </div>
+                <div class="filter-pills" id="filter-pills">
+                    <button class="filter-pill active" data-filter="all">全部</button>
+                    <button class="filter-pill" data-filter="unreviewed">未审</button>
+                    <button class="filter-pill" data-filter="added">新增</button>
+                    <button class="filter-pill" data-filter="modified">修改</button>
+                    <button class="filter-pill" data-filter="flagged">标红</button>
+                </div>
+            </div>
+            <div class="sidebar-scroll" id="sidebar-container">
+                <!-- Dynamic file groups -->
+            </div>
+        </aside>
+
+        <!-- Central Reading & Diff Viewport -->
+        <main class="viewport" id="viewport">
+            <div class="viewport-header">
+                <div class="vp-left">
+                    <button class="rail-toggle" id="btn-toggle-left" title="折叠/展开左侧列表 ([)">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+                    </button>
+                    <div class="current-path" id="viewport-path">
+                        <span>wiki</span>
+                    </div>
+                </div>
+
+                <div class="vp-right">
+                    <div class="rep-tabs" id="rep-tabs" role="tablist">
+                        <button class="rep-btn active" data-mode="rendered" id="btn-mode-rendered">渲染阅读</button>
+                        <button class="rep-btn" data-mode="diff-unified" id="btn-mode-diff-unified">Unified Diff</button>
+                        <button class="rep-btn" data-mode="diff-split" id="btn-mode-diff-split">Split Diff</button>
+                        <button class="rep-btn" data-mode="source-split" id="btn-mode-source-split" title="原件与 L2 并排回读核验 (S)">对照原件 <kbd>S</kbd></button>
+                        <button class="rep-btn" data-mode="raw" id="btn-mode-raw">源码</button>
+                    </div>
+
+                    <div class="quick-judge">
+                        <button class="judge-btn" id="btn-quick-approve" title="标记当前文件已审并跳至下一未审 (R)">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            <span>已审</span>
+                            <kbd>R</kbd>
+                        </button>
+                        <button class="judge-btn flag" id="btn-quick-flag" title="标红待修订并聚焦批注 (F)">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+                            <span>标红</span>
+                            <kbd>F</kbd>
+                        </button>
+                        <button class="rail-toggle" id="btn-toggle-right" title="折叠/展开右侧焦点面板 (])">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Optional in-document TOC strip -->
+            <div class="doc-toc hidden" id="doc-toc"></div>
+
+            <!-- Main Content Container -->
+            <div class="viewport-body" id="viewport-content">
+                <div class="empty-state">
+                    <h3>正在初始化碳硅协同审计舱…</h3>
+                    <p>正在读取 <code>manifest.json</code> 清单与免疫遥测数据。</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Focus Drawer -->
+        <aside class="focus-drawer" id="focus-drawer">
+            <!-- Block 1: 1-Hop Ego-Graph -->
+            <section class="drawer-section">
+                <div class="section-head">
+                    <h2 class="section-title">1-Hop 局部突触焦点</h2>
+                    <button class="text-btn" id="btn-expand-graph" title="展开全屏分层突触图谱 (G)">全屏图谱 →</button>
+                </div>
+                <div class="ego-graph-box">
+                    <svg class="ego-svg" id="ego-svg" viewBox="0 0 300 210" aria-label="1-Hop 局部突触图"></svg>
+                </div>
+                <div class="ego-caption" id="ego-caption">点击节点直接跳转，悬停边查看突触语义。</div>
+            </section>
+
+            <!-- Block 2: Per-File Carbon Annotation -->
+            <section class="drawer-section">
+                <div class="section-head">
+                    <h2 class="section-title">当前文件原位批注</h2>
+                    <span class="file-status-tag" id="current-file-status">未审</span>
+                </div>
+                <p class="active-file-hint" id="active-file-hint">—</p>
+                <textarea class="note-input" id="file-note-input" rows="3" placeholder="记录本文件的错字、出处疑问或概念偏转（自动绑定当前文件路径）…"></textarea>
+            </section>
+
+            <!-- Block 3: Batch Carbon Sign-Off -->
+            <section class="drawer-section signoff-section">
+                <div class="section-head">
+                    <h2 class="section-title">批次落锁 (Carbon Sign-Off)</h2>
+                    <span class="summary-counter" id="signoff-counter">0 批注</span>
+                </div>
+                <textarea class="note-input" id="carbon-input" rows="3" placeholder="可选：全局直觉校正、宏观学科归类建议或后续 /wiki-dream 方向…"></textarea>
+                <div class="signoff-actions">
+                    <button class="btn-primary" id="btn-approve">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <span>签字落锁通过 (Approve)</span>
+                    </button>
+                    <button class="btn-secondary" id="btn-request-changes" title="写入 changes_requested 反馈以便继续修订">
+                        <span>⚑ 退回修订</span>
+                    </button>
+                </div>
+            </section>
+        </aside>
+    </div>
+
+    <!-- Full-Canvas Interactive Synapse Map Mode -->
+    <div class="graph-workspace hidden" id="graph-workspace">
+        <div class="graph-toolbar">
+            <div class="graph-toolbar-left">
+                <div class="segmented small">
+                    <button class="seg-btn active" id="graph-layout-layered">分层流向 (L3→L1)</button>
+                    <button class="seg-btn" id="graph-layout-force">力导星图</button>
+                </div>
+                <div class="graph-role-filters" id="graph-role-filters">
+                    <button class="role-chip active" data-role="synthesis"><span class="dot l3"></span>L3 综述</button>
+                    <button class="role-chip active" data-role="summary"><span class="dot l2"></span>L2 概述</button>
+                    <button class="role-chip active" data-role="concept"><span class="dot concept"></span>L1 概念</button>
+                    <button class="role-chip active" data-role="entity"><span class="dot entity"></span>L1 实体</button>
+                    <button class="role-chip active" data-role="external"><span class="dot external"></span>既有锚点</button>
+                </div>
+            </div>
+            <div class="graph-toolbar-right">
+                <input type="text" class="graph-search" id="graph-search" placeholder="定位节点…" autocomplete="off">
+                <button class="icon-btn" id="graph-zoom-out" title="缩小">−</button>
+                <button class="icon-btn" id="graph-zoom-fit" title="适配画布">适配</button>
+                <button class="icon-btn" id="graph-zoom-in" title="放大">+</button>
+            </div>
+        </div>
+
+        <div class="graph-stage" id="graph-stage">
+            <svg class="full-svg" id="full-svg"></svg>
+            <div class="graph-legend" id="graph-legend">
+                <span>滚轮缩放 · 拖拽平移 · 悬停任意节点开启 1-Hop 聚光灯 · 双击进入审阅</span>
+            </div>
+            <!-- Floating Node Peek Drawer -->
+            <div class="node-peek hidden" id="node-peek">
+                <div class="peek-head">
+                    <span class="tier-badge" id="peek-tier">L2</span>
+                    <button class="icon-btn small" id="peek-close" aria-label="关闭">✕</button>
+                </div>
+                <h3 class="peek-title" id="peek-title">—</h3>
+                <p class="peek-path" id="peek-path">—</p>
+                <p class="peek-excerpt" id="peek-excerpt">—</p>
+                <div class="peek-edges" id="peek-edges"></div>
+                <button class="btn-primary full" id="peek-open-btn">进入深度审阅 →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contextual Hover Popover for [[wikilinks]] -->
+    <div class="wikilink-popover hidden" id="wikilink-popover" role="tooltip">
+        <div class="pop-head">
+            <span class="tier-badge" id="pop-tier">L1</span>
+            <span class="pop-dept" id="pop-dept">—</span>
+        </div>
+        <div class="pop-title" id="pop-title">—</div>
+        <div class="pop-excerpt" id="pop-excerpt">—</div>
+        <div class="pop-foot" id="pop-foot">点击跳转到该节点</div>
+    </div>
+
+    <!-- Calm Sign-Off Confirmation Modal -->
+    <div class="modal-backdrop hidden" id="signoff-modal">
+        <div class="modal-card">
+            <div class="modal-badge" id="signoff-modal-badge">✓ 落锁成功</div>
+            <h2 class="modal-title" id="signoff-modal-title">碳基审阅反馈已物理落锁</h2>
+            <p class="modal-desc" id="signoff-modal-desc">—</p>
+            <div class="modal-summary-box" id="signoff-modal-summary"></div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="btn-close-signoff">返回审计舱</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manual & Keyboard Shortcuts Modal -->
+    <div class="modal-backdrop hidden" id="manual-modal">
+        <div class="modal-card wide">
+            <div class="modal-head-row">
+                <h2 class="modal-title">碳硅协同审计守则与高带宽快捷键</h2>
+                <button class="icon-btn" id="btn-close-manual" aria-label="关闭">✕</button>
+            </div>
+            <div class="manual-grid">
+                <div>
+                    <h3>📌 核心守则</h3>
+                    <ul class="manual-list">
+                        <li><strong>直觉落锁</strong>：所有 Ingest / Dream 变更经本地视觉审阅后，结构化写入 <code>wiki/maintenance/audit_feedback.json</code>。</li>
+                        <li><strong>非对称大成共生</strong>：硅基负责零件匹配、断链检查与索引同步；碳基负责形象直觉校正与学科边界裁定。</li>
+                        <li><strong>原件回读核验</strong>：审阅 L2 Summary 时按 <kbd>S</kbd> 可左右对照 <code>raw/</code> 原始信源，零上下文切换核查数字与引文。</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>⌨️ 单手快审快捷键</h3>
+                    <div class="shortcut-list">
+                        <div><kbd>J</kbd> / <kbd>↓</kbd><span>下一个文件</span></div>
+                        <div><kbd>K</kbd> / <kbd>↑</kbd><span>上一个文件</span></div>
+                        <div><kbd>R</kbd><span>标记已审并跳至下一未审</span></div>
+                        <div><kbd>F</kbd><span>标红待修订并聚焦批注</span></div>
+                        <div><kbd>G</kbd><span>切换审阅视口 / 全屏突触图</span></div>
+                        <div><kbd>S</kbd><span>切换对照原件 / Split Diff</span></div>
+                        <div><kbd>T</kbd><span>切换 Oklab 浅色 / 暗色主题</span></div>
+                        <div><kbd>[</kbd> / <kbd>]</kbd><span>折叠左侧列表 / 右侧面板</span></div>
+                        <div><kbd>/</kbd><span>聚焦文件搜索框</span></div>
+                        <div><kbd>?</kbd><span>打开 / 关闭本面板</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zero-Dependency Modular Scripts (Cache-Busted) -->
+    <script src="js/diff.js?v=4.0"></script>
+    <script src="js/parser.js?v=4.0"></script>
+    <script src="js/topology.js?v=4.0"></script>
+    <script src="js/app.js?v=4.0"></script>
+</body>
+</html>

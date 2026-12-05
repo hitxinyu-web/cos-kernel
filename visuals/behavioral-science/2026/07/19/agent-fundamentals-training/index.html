@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent 基础培训 · 不变原理 (60–90 min)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;800&family=Noto+Sans+SC:wght@400;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050508;
+            --text: #f0f0f5;
+            --cyan: #00f0ff;
+            --purple: #8a2be2;
+            --border: rgba(255,255,255,0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Noto Sans SC', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 18px; height: 54px;
+            background: rgba(5, 5, 8, 0.88);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            gap: 12px;
+        }
+        .logo {
+            font-family: 'Outfit', sans-serif; font-weight: 800;
+            font-size: 0.95rem; letter-spacing: 2px; white-space: nowrap;
+        }
+        .logo span { color: var(--cyan); }
+        .nav-scroll {
+            flex: 1; overflow-x: auto; display: flex; gap: 4px;
+            scrollbar-width: none;
+        }
+        .nav-scroll::-webkit-scrollbar { display: none; }
+        .nav-link {
+            padding: 7px 10px; font-size: 0.72rem; white-space: nowrap;
+            color: rgba(255,255,255,0.4); cursor: pointer;
+            border-radius: 6px; transition: 0.2s;
+            font-family: 'JetBrains Mono', monospace;
+            border: 1px solid transparent;
+        }
+        .nav-link:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.05); }
+        .nav-link.active {
+            color: var(--cyan);
+            background: rgba(0, 240, 255, 0.08);
+            border-color: rgba(0, 240, 255, 0.22);
+        }
+        .wiki-nav {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.4);
+            text-decoration: none;
+            white-space: nowrap;
+            border-bottom: 1px dashed rgba(255,255,255,0.2);
+        }
+        .wiki-nav:hover { color: var(--cyan); }
+        #slide-frame {
+            flex: 1; width: 100%; border: none; margin-top: 54px;
+        }
+        #progress-bar {
+            position: fixed; bottom: 0; left: 0; height: 3px; z-index: 100;
+            background: linear-gradient(90deg, var(--cyan), var(--purple));
+            transition: width 0.35s ease;
+        }
+        #page-counter, #key-hint {
+            position: fixed; bottom: 10px; z-index: 100;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: rgba(255,255,255,0.28);
+        }
+        #page-counter { right: 22px; letter-spacing: 2px; }
+        #key-hint { left: 22px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">AGENT <span>101</span></div>
+        <div class="nav-scroll" id="nav-links"></div>
+        <a class="wiki-nav" href="../../../../../../wiki/syntheses/behavioral-science/agent-fundamentals-training.md" title="Wiki hub">↗ wiki</a>
+    </nav>
+
+    <iframe id="slide-frame" title="Training slides" src="slides/00-cover.html"></iframe>
+    <div id="progress-bar" style="width: 0%"></div>
+    <div id="page-counter">01 / 11</div>
+    <div id="key-hint">← → 翻页 · 1–9 跳转 · ESC 封面</div>
+
+    <script>
+        const slides = [
+            { file: 'slides/00-cover.html', label: '00 封面' },
+            { file: 'slides/01-roadmap.html', label: '01 课程地图' },
+            { file: 'slides/02-tokens.html', label: '02 Token (Ch1)' },
+            { file: 'slides/03-attention-budget.html', label: '03 预算 (Ch1)' },
+            { file: 'slides/04-lost-in-middle.html', label: '04 中间丢失 (Ch2)' },
+            { file: 'slides/07-context-engineering.html', label: '05 上下文 (Ch2)' },
+            { file: 'slides/05b-ch3-intro.html', label: '06 编排导览 (Ch3)' },
+            { file: 'slides/05-react.html', label: '07 ReAct (Ch3)' },
+            { file: 'slides/06-loops.html', label: '08 循环 (Ch3)' },
+            { file: 'slides/08-harness.html', label: '09 Harness (Ch3)' },
+            { file: 'slides/09-hallucination.html', label: '10 幻觉 (Ch4)' },
+            { file: 'slides/10-checklist.html', label: '11 清单 (End)' }
+        ];
+
+        let current = 0;
+        const frame = document.getElementById('slide-frame');
+        const progressBar = document.getElementById('progress-bar');
+        const pageCounter = document.getElementById('page-counter');
+        const navRoot = document.getElementById('nav-links');
+
+        slides.forEach((s, i) => {
+            const el = document.createElement('div');
+            el.className = 'nav-link' + (i === 0 ? ' active' : '');
+            el.textContent = s.label;
+            el.dataset.index = i;
+            el.addEventListener('click', () => go(i));
+            navRoot.appendChild(el);
+        });
+
+        function go(i) {
+            current = Math.max(0, Math.min(slides.length - 1, i));
+            frame.src = slides[current].file;
+            progressBar.style.width = ((current) / (slides.length - 1) * 100) + '%';
+            pageCounter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+            document.querySelectorAll('.nav-link').forEach((n, idx) => {
+                n.classList.toggle('active', idx === current);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                e.preventDefault();
+                go(current + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                e.preventDefault();
+                go(current - 1);
+            } else if (e.key === 'Escape') {
+                go(0);
+            } else if (e.key === 'Home') {
+                go(0);
+            } else if (e.key === 'End') {
+                go(slides.length - 1);
+            } else if (e.key >= '1' && e.key <= '9') {
+                go(parseInt(e.key, 10));
+            }
+        });
+
+        window.addEventListener('message', (ev) => {
+            if (ev.data === 'next') go(current + 1);
+            if (ev.data === 'prev') go(current - 1);
+        });
+
+        go(0);
+    </script>
+</body>
+</html>

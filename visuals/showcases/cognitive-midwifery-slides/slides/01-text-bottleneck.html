@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { align-items: flex-start; }
+        .markdown-view {
+            height: 380px; overflow-y: auto; border-radius: 12px;
+            border: 1px solid var(--border-color); background: #0a0a0a;
+            padding: 20px; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem; color: #a5d6ff; line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        .html-view {
+            height: 380px; overflow-y: auto; border-radius: 12px;
+            border: 1px solid var(--border-color); background: #111;
+            padding: 20px; display: flex; flex-direction: column; gap: 15px;
+        }
+        .html-card {
+            background: rgba(255,255,255,0.05); padding: 15px;
+            border-radius: 8px; border-left: 4px solid var(--accent-purple);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .html-btn {
+            padding: 8px 16px; background: var(--accent-purple);
+            border: none; color: white; border-radius: 4px; cursor: pointer;
+        }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .anim { animation: fadeUp 0.6s ease forwards; }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <span class="section-tag">01. TEXT BOTTLENECK</span>
+        <h2><span class="gradient-text">文本瓶颈</span>的物理极限</h2>
+        <p class="subtitle">Markdown 是人脑的"单车道乡间小路"，而视觉是"10车道高速公路"。三分之一的大脑皮层专门用于视觉处理。</p>
+
+        <div class="comparison-grid anim" style="max-width: 1100px;">
+            <div>
+                <div style="font-family: 'JetBrains Mono'; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 10px; letter-spacing: 2px;">MARKDOWN OUTPUT</div>
+                <div class="markdown-view">## CIELAB Color Analysis Report
+
+### Summary
+- Total samples: 1,247
+- Mean ΔE: 3.42
+- Outliers (ΔE > 5): 23 samples (1.8%)
+
+### Color Distribution
+| Channel | Min   | Max   | Mean  |
+|---------|-------|-------|-------|
+| L*      | 12.3  | 98.1  | 54.2  |
+| a*      | -42.1 | 67.8  | 3.4   |
+| b*      | -61.2 | 72.3  | -8.7  |
+
+### Recommendations
+1. Recalibrate sensor for L* < 20
+2. Check b* drift in Zone 3
+3. Apply perceptual weighting...
+
+⚠️ 你能从这段文字中"感受"到
+   颜色的差异吗？
+   数字无法触发视觉皮层。</div>
+            </div>
+            <div>
+                <div style="font-family: 'JetBrains Mono'; font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 10px; letter-spacing: 2px;">HTML NEURAL ARTIFACT</div>
+                <div class="html-view">
+                    <div class="html-card">
+                        <div>
+                            <div style="font-weight: bold;">3D CIELAB 感知空间</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">拖拽旋转 · 滑块操控 · 实时色域反馈</div>
+                        </div>
+                        <button class="html-btn">启动 ▶</button>
+                    </div>
+                    <div class="html-card">
+                        <div>
+                            <div style="font-weight: bold;">苏格拉底式对话交互</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">逐步推进 · 制造认知困境 · 触发顿悟</div>
+                        </div>
+                        <button class="html-btn">体验 ▶</button>
+                    </div>
+                    <div class="html-card">
+                        <div>
+                            <div style="font-weight: bold;">几何证明动画</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">分割拼接 · 面积翻倍 · 视觉回忆</div>
+                        </div>
+                        <button class="html-btn">演示 ▶</button>
+                    </div>
+                    <div class="html-card">
+                        <div>
+                            <div style="font-weight: bold;">记忆巩固动画</div>
+                            <div style="font-size: 0.85rem; color: var(--text-secondary);">海马体 → 新皮层 · 粒子迁移</div>
+                        </div>
+                        <button class="html-btn">启动 ▶</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

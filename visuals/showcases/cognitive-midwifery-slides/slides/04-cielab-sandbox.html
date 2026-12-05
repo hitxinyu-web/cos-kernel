@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        body { overflow: hidden; }
+        .slide { padding: 60px 5% 60px 8%; }
+        #cielab-container { position: absolute; right: 0; top: 0; width: 55%; height: 100%; z-index: 0; }
+        .cielab-controls { max-width: 450px; position: relative; z-index: 10; backdrop-filter: blur(10px); }
+        .slider-group { margin-bottom: 25px; }
+        .slider-group label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 10px; color: var(--text-secondary); }
+        input[type=range] { width: 100%; appearance: none; height: 4px; background: #333; border-radius: 2px; outline: none; }
+        input[type=range]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--text-primary); cursor: pointer; transition: 0.2s; }
+        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.3); }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div id="cielab-container"></div>
+        <span class="section-tag">04. GEOMETRIC TRUTH</span>
+        <h2><span class="gradient-text">CIELAB</span> 感知空间模拟器</h2>
+        <p class="subtitle" style="max-width: 420px;">
+            文字无法精确描述颜色的距离。必须通过交互式的视觉空间，才能真正体验何谓"感知均匀性"。
+        </p>
+
+        <div class="glass-panel cielab-controls">
+            <h3 style="margin-bottom: 20px;">色彩参数微调 (Neural Steering)</h3>
+            
+            <div style="margin-bottom: 20px; display: flex; gap: 15px; align-items: center; font-size: 0.9rem;">
+                <span>选择观察视角:</span>
+                <label style="cursor: pointer;"><input type="radio" name="fov" value="2" checked style="margin-right: 5px;"> 2° (小面积/大拇指)</label>
+                <label style="cursor: pointer;"><input type="radio" name="fov" value="10" style="margin-right: 5px;"> 10° (大面积/手掌)</label>
+            </div>
+
+            <div class="slider-group">
+                <label><span>明度 (L)</span> <span id="val-l">50.0</span></label>
+                <input type="range" id="slider-l" min="0" max="100" value="50" step="0.1">
+            </div>
+            <div class="slider-group">
+                <label><span>红绿偏差 (a)</span> <span id="val-a">0.0</span></label>
+                <input type="range" id="slider-a" min="-80" max="80" value="0" step="0.1">
+            </div>
+            <div class="slider-group">
+                <label><span>黄蓝偏差 (b)</span> <span id="val-b">0.0</span></label>
+                <input type="range" id="slider-b" min="-80" max="80" value="0" step="0.1">
+            </div>
+
+            <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 0.85rem; color: var(--text-secondary);">测量值 vs 感知值：</span>
+                <span id="val-deltae" style="font-size: 1.2rem; font-weight: bold; font-family: 'JetBrains Mono'; color: var(--accent-cyan);">ΔE 0.0</span>
+            </div>
+
+            <!-- 新增：非特定目标探索任务 (CLT Nonspecific Goal) -->
+            <div id="mission-panel" style="margin-top: 15px; padding: 15px; background: rgba(255,0,127,0.05); border-radius: 12px; border: 1px solid rgba(255,0,127,0.2); font-size: 0.85rem; line-height: 1.6; transition: all 0.3s ease;">
+                <div style="color: var(--accent-pink); font-weight: bold; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+                    <span style="font-size: 1.1rem; display: inline-block;" id="mission-rocket">🔭</span> 边界探索任务 (Nonspecific Goal)
+                </div>
+                <div style="color: #eee;">
+                    切换为 <strong>10° 视场</strong>，将明度 (L) 设为 <strong>50.0</strong>，尝试拖动 <strong>a</strong> 或 <strong>b</strong> 轴。观察系统在何处最快触发 <strong>[sRGB色域外截断]</strong>！
+                </div>
+            </div>
+
+            <!-- 新增：HK 效应互动对比面板 -->
+            <div id="hk-demo-panel" style="margin-top: 12px; padding: 12px; background: rgba(0,240,255,0.04); border-radius: 12px; border: 1px solid rgba(0,240,255,0.15); font-size: 0.8rem; line-height: 1.5;">
+                <div style="color: var(--accent-cyan); font-weight: bold; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                    <span style="font-size: 1rem;">🎨</span> 赫姆霍兹-科尔劳施 (Helmholtz-Kohlrausch / HK) 效应互动对比
+                </div>
+                <div style="color: #bbb; margin-bottom: 8px;">
+                    两边的<strong>物理明度 (L*) 相同</strong>。拖动下方滑块，直到你觉得灰色与左侧“一样亮”：
+                </div>
+                
+                <div style="display: flex; gap: 12px; margin-bottom: 8px;">
+                    <div style="flex: 1; text-align: center;">
+                        <div id="swatch-sat" style="height: 40px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); transition: background-color 0.1s;"></div>
+                        <span style="font-size: 0.7rem; color: var(--text-secondary); display: block; margin-top: 4px;">饱和色 (L*=<span id="sat-l-val">50.0</span>)</span>
+                    </div>
+                    <div style="flex: 1; text-align: center;">
+                        <div id="swatch-gray" style="height: 40px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); transition: background-color 0.1s;"></div>
+                        <span style="font-size: 0.7rem; color: var(--text-secondary); display: block; margin-top: 4px;">中性灰 (L*=<span id="gray-l-val">50.0</span>)</span>
+                    </div>
+                </div>
+
+                <div class="slider-group" style="margin-bottom: 5px;">
+                    <label style="margin-bottom: 5px; font-size: 0.75rem;"><span>调节灰色明度 (L*) 以匹配：</span> <span id="gray-match-val" style="font-family: 'JetBrains Mono'; color: var(--accent-cyan);">50.0</span></label>
+                    <input type="range" id="slider-gray-match" min="20" max="95" value="50" step="0.5">
+                </div>
+                <div id="hk-result-text" style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 6px; font-style: italic;">
+                    提示：当你感觉两者亮度相等时，灰色 L* 往往比左侧高出 10-25 个单位，这就是 HK 效应！
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('cielab-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const sphere = new THREE.Mesh(new THREE.IcosahedronGeometry(2.5, 4), new THREE.MeshPhysicalMaterial({color: 0x888888, wireframe: true, transparent: true, opacity: 0.8}));
+        scene.add(sphere);
+
+        const coreGeo = new THREE.SphereGeometry(1.5, 32, 32);
+        const coreMat = new THREE.MeshPhongMaterial({ color: 0xffffff });
+        const core = new THREE.Mesh(coreGeo, coreMat);
+        scene.add(core);
+
+        const light = new THREE.DirectionalLight(0xffffff, 1);
+        light.position.set(5, 5, 5);
+        scene.add(light);
+        scene.add(new THREE.AmbientLight(0x404040));
+
+        camera.position.z = 8;
+        camera.position.x = -1;
+
+        const lSlider = document.getElementById('slider-l');
+        const aSlider = document.getElementById('slider-a');
+        const bSlider = document.getElementById('slider-b');
+        const fovRadios = document.querySelectorAll('input[name="fov"]');
+
+        function lab2rgb(l, a, b) {
+            let y = (l + 16) / 116, x = a / 500 + y, z = y - b / 200;
+            [x, y, z] = [x, y, z].map(v => v * v * v > 0.008856 ? v * v * v : (v - 16 / 116) / 7.787);
+            x *= 0.95047; y *= 1.00000; z *= 1.08883;
+            let r = x * 3.2406 + y * -1.5372 + z * -0.4986;
+            let g = x * -0.9689 + y * 1.8758 + z * 0.0415;
+            let bl = x * 0.0557 + y * -0.2040 + z * 1.0570;
+            let outOfGamut = (r < 0 || r > 1 || g < 0 || g > 1 || bl < 0 || bl > 1);
+            [r, g, bl] = [r, g, bl].map(v => Math.max(0, v));
+            [r, g, bl] = [r, g, bl].map(v => v > 0.0031308 ? 1.055 * Math.pow(v, 1/2.4) - 0.055 : 12.92 * v);
+            return {
+                rgb: [Math.max(0, Math.min(255, r * 255)), Math.max(0, Math.min(255, g * 255)), Math.max(0, Math.min(255, bl * 255))],
+                outOfGamut
+            };
+        }
+
+        let updateQueued = false;
+        let warningTween = null;
+        const updateColor = () => {
+            if (updateQueued) return;
+            updateQueued = true;
+            requestAnimationFrame(() => {
+                const l = parseFloat(lSlider.value);
+                const a = parseFloat(aSlider.value);
+                const b = parseFloat(bSlider.value);
+                const is10Deg = document.querySelector('input[name="fov"]:checked').value === "10";
+                document.getElementById('val-l').innerText = l.toFixed(1);
+                document.getElementById('val-a').innerText = a.toFixed(1);
+                document.getElementById('val-b').innerText = b.toFixed(1);
+                const hkBoost = is10Deg ? 1.15 : 1.0;
+                const labResult = lab2rgb(l, a, b);
+                let rgb = labResult.rgb.map(c => Math.min(255, c * hkBoost));
+                gsap.to(core.material.color, { r: rgb[0]/255, g: rgb[1]/255, b: rgb[2]/255, duration: 0.1, ease: "power1.out" });
+                // ΔE*ab = standard CIELAB Euclidean distance from neutral (a=0, b=0)
+                const deltaE_base = Math.sqrt(l*l + a*a + b*b);
+                // HK effect: large-field (10°) viewing amplifies perceived chroma
+                const deltaE_perceived = deltaE_base * hkBoost;
+                let deDisplay = '';
+                if (is10Deg) {
+                    deDisplay = 'ΔE <span style="text-decoration:line-through; opacity:0.5;">' + deltaE_base.toFixed(1) + '</span> → <span style="color:var(--accent-pink); font-weight:900;">' + deltaE_perceived.toFixed(1) + '</span> <span style="font-size:0.7rem; color:var(--accent-pink);">(HK增幅 ×' + hkBoost.toFixed(2) + ')</span>';
+                } else {
+                    deDisplay = 'ΔE ' + deltaE_base.toFixed(1);
+                }
+                
+                if (warningTween) {
+                    warningTween.kill();
+                    warningTween = null;
+                }
+
+                if (labResult.outOfGamut) {
+                    deDisplay += ' <span id="gamut-warning" style="color:var(--accent-pink); font-weight:900; font-size: 0.75rem; display: inline-block;">[sRGB色域外截断]</span>';
+                    requestAnimationFrame(() => {
+                        const warningEl = document.getElementById('gamut-warning');
+                        if (warningEl) {
+                            warningTween = gsap.fromTo(warningEl, { scale: 0.9, opacity: 0.6 }, { scale: 1.1, opacity: 1, repeat: -1, yoyo: true, duration: 0.4, ease: "power1.inOut" });
+                        }
+                    });
+                    gsap.to('#mission-panel', { borderColor: 'rgba(255,0,127,0.8)', background: 'rgba(255,0,127,0.18)', boxShadow: '0 0 15px rgba(255,0,127,0.3)', duration: 0.3 });
+                    gsap.to('#mission-rocket', { rotation: 15, scale: 1.2, duration: 0.2 });
+                } else {
+                    gsap.to('#mission-panel', { borderColor: 'rgba(255,0,127,0.2)', background: 'rgba(255,0,127,0.05)', boxShadow: 'none', duration: 0.3 });
+                    gsap.to('#mission-rocket', { rotation: 0, scale: 1, duration: 0.2 });
+                }
+                document.getElementById('val-deltae').innerHTML = deDisplay;
+                const baseScale = is10Deg ? 1.5 : 0.3;
+                gsap.to(core.scale, { x: baseScale+(l/200), y: baseScale+(l/200), z: baseScale+(l/200), duration: 0.2 });
+                gsap.to(sphere.scale, { x: is10Deg?1:0.4, y: is10Deg?1:0.4, z: is10Deg?1:0.4, duration: 0.2 });
+                updateQueued = false;
+
+                // Update HK Demo swatches
+                const satLab = lab2rgb(l, a, b);
+                const swatchSat = document.getElementById('swatch-sat');
+                if (swatchSat) {
+                    swatchSat.style.backgroundColor = `rgb(${Math.round(satLab.rgb[0])}, ${Math.round(satLab.rgb[1])}, ${Math.round(satLab.rgb[2])})`;
+                    document.getElementById('sat-l-val').innerText = l.toFixed(1);
+                    updateGrayMatch(l);
+                }
+            });
+        };
+
+        const grayMatchSlider = document.getElementById('slider-gray-match');
+        function updateGrayMatch(currentL) {
+            const grayL = parseFloat(grayMatchSlider.value);
+            document.getElementById('gray-l-val').innerText = grayL.toFixed(1);
+            document.getElementById('gray-match-val').innerText = grayL.toFixed(1);
+            const grayLab = lab2rgb(grayL, 0, 0); // a=0, b=0 for neutral gray
+            document.getElementById('swatch-gray').style.backgroundColor = `rgb(${Math.round(grayLab.rgb[0])}, ${Math.round(grayLab.rgb[1])}, ${Math.round(grayLab.rgb[2])})`;
+            
+            // Calculate delta L
+            const diff = grayL - currentL;
+            const resultTextEl = document.getElementById('hk-result-text');
+            if (Math.abs(diff) < 0.5) {
+                resultTextEl.innerHTML = `物理明度完全相等 (ΔL = 0.0)。但在视网膜中，左侧高饱和色看起来会明显更亮！`;
+                resultTextEl.style.color = 'var(--text-secondary)';
+            } else if (diff > 0) {
+                resultTextEl.innerHTML = `感知等价达成！你需要将灰色明度调高 <strong style="color:var(--accent-cyan); font-family:'JetBrains Mono';">${diff.toFixed(1)}</strong> 个单位以平衡高饱和色。这就是 <strong>HK 效应</strong>！`;
+                resultTextEl.style.color = '#fff';
+            } else {
+                resultTextEl.innerHTML = `灰色明度偏低 (ΔL = ${diff.toFixed(1)})。尝试将其调高以匹配左侧的高饱和色。`;
+                resultTextEl.style.color = 'var(--text-secondary)';
+            }
+        }
+        
+        if (grayMatchSlider) {
+            grayMatchSlider.addEventListener('input', () => {
+                const l = parseFloat(lSlider.value);
+                updateGrayMatch(l);
+            });
+        }
+
+        [lSlider, aSlider, bSlider].forEach(el => el.addEventListener('input', updateColor));
+        fovRadios.forEach(radio => radio.addEventListener('change', updateColor));
+        updateColor();
+
+        const animate = () => {
+            requestAnimationFrame(animate);
+            sphere.rotation.y += 0.002;
+            sphere.rotation.x += 0.001;
+            core.rotation.y -= 0.005;
+            renderer.render(scene, camera);
+        };
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        });
+    </script>
+</body>
+</html>

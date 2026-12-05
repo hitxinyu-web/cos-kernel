@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tokens</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .lab {
+            display: grid;
+            grid-template-columns: 1.25fr 0.9fr;
+            gap: 16px;
+            flex: 1;
+            min-height: 0;
+        }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .toolbar-left, .toolbar-right {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        select.enc {
+            appearance: none;
+            background: rgba(0,0,0,0.4);
+            color: var(--cyan);
+            border: 1px solid rgba(0,240,255,0.35);
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            cursor: pointer;
+            outline: none;
+        }
+        select.enc:focus {
+            box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.1);
+        }
+        #input {
+            min-height: 96px;
+            max-height: 140px;
+            line-height: 1.5;
+        }
+        .viz-wrap {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .viz-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .viz {
+            flex: 1;
+            min-height: 120px;
+            max-height: 180px;
+            overflow: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            align-content: flex-start;
+            padding: 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.28);
+        }
+        .tok {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 3px 7px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            white-space: pre;
+            cursor: default;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+            line-height: 1.45;
+        }
+        .tok:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+            z-index: 1;
+        }
+        .tok .ws {
+            opacity: 0.55;
+        }
+        .ids-box {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+            max-height: 72px;
+            overflow: auto;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.28);
+            word-break: break-all;
+            line-height: 1.5;
+        }
+        .ids-box strong {
+            color: var(--cyan);
+            font-weight: 500;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .stat {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(0,0,0,0.25);
+        }
+        .stat .k {
+            font-size: 0.72rem;
+            color: var(--muted);
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.04em;
+        }
+        .status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--muted);
+        }
+        .status.ok { color: var(--green); }
+        .status.err { color: var(--red); }
+        .status.load { color: var(--amber); }
+        .ref-link {
+            color: var(--cyan);
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(0,240,255,0.35);
+            font-size: 0.82rem;
+        }
+        .ref-link:hover { border-bottom-style: solid; }
+        .tip {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            background: rgba(12,12,20,0.95);
+            border: 1px solid rgba(0,240,255,0.35);
+            color: var(--text);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+            display: none;
+            max-width: 280px;
+            white-space: pre-wrap;
+        }
+        @media (max-width: 980px) {
+            .lab { grid-template-columns: 1fr; }
+            .viz { max-height: 160px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <a class="wiki-link" href="../../../../../../../wiki/concepts/behavioral-science/tokens.md" target="_parent">[[tokens]] · [[tiktoken]]</a>
+        <div class="tag">02 · TOKENS · BPE 编码 (Ch1)</div>
+        <h2>Token：模型的<span class="grad">原子货币</span></h2>
+        <p class="sub">
+            与
+            <a class="ref-link" href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">platform.openai.com/tokenizer</a>
+            同源思路：用 <strong>tiktoken 兼容 BPE</strong>（gpt-tokenizer）做真实分词，不是启发式切块。
+        </p>
+
+        <div class="lab">
+            <div class="glass panel stack grow" style="min-height:0">
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <strong style="font-size:0.95rem">沙盘 · 实际分词</strong>
+                        <select class="enc" id="encoding" title="BPE vocabulary">
+                            <option value="cl100k_base" selected>cl100k_base · GPT-4 / 3.5</option>
+                            <option value="o200k_base">o200k_base · GPT-4o / 较新</option>
+                        </select>
+                    </div>
+                    <div class="toolbar-right">
+                        <span class="status load" id="status">loading…</span>
+                    </div>
+                </div>
+
+                <textarea id="input" rows="4" placeholder="粘贴文本，实时按 OpenAI BPE 分词…">Build an agent that reads files, calls tools, and stops when tests pass.</textarea>
+
+                <div class="row">
+                    <button class="btn ghost" id="sample-en">英文样本</button>
+                    <button class="btn ghost" id="sample-zh">中文样本</button>
+                    <button class="btn ghost" id="sample-mix">中英混合</button>
+                    <button class="btn ghost" id="sample-code">代码样本</button>
+                    <button class="btn pink" id="clear">清空</button>
+                </div>
+
+                <div class="viz-wrap">
+                    <div class="viz-label">
+                        <span class="mono tiny muted">TOKEN SURFACE (hover = id)</span>
+                        <span class="chip on" id="enc-chip">cl100k_base</span>
+                    </div>
+                    <div class="viz" id="viz" aria-live="polite"></div>
+                    <div class="viz-label">
+                        <span class="mono tiny muted">TOKEN IDS</span>
+                        <span class="mono tiny muted" id="id-count">0 ids</span>
+                    </div>
+                    <div class="ids-box" id="ids">—</div>
+                </div>
+            </div>
+
+            <div class="stack grow">
+                <div class="stats">
+                    <div class="stat">
+                        <div class="k">TOKENS</div>
+                        <div class="metric" id="n-tok">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">CHARACTERS</div>
+                        <div class="metric sm" id="n-ch" style="color:var(--purple)">0</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">CHARS / TOKEN</div>
+                        <div class="metric sm" id="n-ratio" style="color:var(--green)">—</div>
+                    </div>
+                    <div class="stat">
+                        <div class="k">@ 200k WINDOW</div>
+                        <div class="metric sm" id="n-pct" style="color:var(--amber)">0%</div>
+                    </div>
+                </div>
+
+                <div class="glass panel stack" style="flex: 1; overflow-y: auto; padding: 14px 16px;">
+                    <h3 style="font-size:0.95rem; margin-bottom:4px; color:var(--cyan)">🪙 BPE 编码特征与 Agent 全口径预算 (Token Physics)</h3>
+                    <div class="small" style="line-height:1.5; display:flex; flex-direction:column; gap:8px">
+                        <div>
+                            <strong>1. BPE 算法与 ID 流</strong>：
+                            模型不认识字符，更不理解人类语言。分词器通过字节对编码（Byte Pair Encoding）将文本压缩为唯一的整数（Token ID）。我们必须让学员明确：<strong>Token ID 是 LLM 的最小计算与收费单元</strong>。
+                        </div>
+                        <div>
+                            <strong>2. 编码不对称性与词表演进</strong>：
+                            由于 BPE 依赖统计频率，非英语语料（如中文、少见词）以及代码缩进（空格、Tab）会产生极大开销。GPT-4 的 <code>cl100k_base</code> 词表（100k容量）在中文上常出现 1 字占 2-3 token 的现象；而最新的 <code>o200k_base</code> 词表（200k容量）大幅扩充了多语言和代码标记，使中文和缩进的代码体积缩减了约 30% - 50%。
+                        </div>
+                        <div>
+                            <strong>3. Agent 的全口径预算</strong>：
+                            Agent 是多轮迭代系统。系统提示词（System Prompt）、工具的 JSON Schema 定义、历史对话、以及历史工具执行返回的 Raw Observation，都在<strong>共享同一个当前上下文窗口</strong>。一次推理中，这些全部都要折算成 Token 计费和计算 attention，导致成本二次方增长。
+                        </div>
+                        <div style="margin-top: 4px; padding: 10px; border: 1px dashed rgba(0, 240, 255, 0.25); border-radius: 8px; background: rgba(0,0,0,0.15)">
+                            <strong style="color:var(--cyan); font-size:0.85rem">🧠 BPE 经典测验：</strong>
+                            <p style="font-size:0.78rem; margin: 4px 0 8px 0">在 cl100k_base 词表中，中文『智能体』占用几个 Token？（提示：可用左侧沙盘输入测试）</p>
+                            <div style="display:flex; gap:8px">
+                                <button class="btn ghost small" onclick="checkTokenQuiz(this, false)" style="padding:4px 8px; font-size:0.75rem">A. 1 个 Token</button>
+                                <button class="btn ghost small" onclick="checkTokenQuiz(this, true)" style="padding:4px 8px; font-size:0.75rem">B. 3 个 Token</button>
+                            </div>
+                            <div id="token-quiz-ans" style="font-size:0.75rem; margin-top:6px; min-height:16px; color:var(--muted)"></div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <p class="footer-hint">本地 vendor：gpt-tokenizer@3.4.0 · 与 tiktoken 编码表对齐</p>
+    </div>
+    <div class="tip" id="tip"></div>
+
+    <script>
+        /**
+         * Real OpenAI-compatible BPE via vendored gpt-tokenizer UMD builds.
+         * Encodings mirror https://platform.openai.com/tokenizer
+         *   - cl100k_base: GPT-4 / GPT-3.5
+         *   - o200k_base:  GPT-4o family / newer wide multilingual
+         */
+        const PALETTE = [
+            { bg: 'rgba(0,240,255,0.16)',   bd: 'rgba(0,240,255,0.45)',   fg: '#7ef6ff' },
+            { bg: 'rgba(138,43,226,0.18)',  bd: 'rgba(168,85,247,0.5)',   fg: '#d4b0ff' },
+            { bg: 'rgba(255,45,149,0.16)',  bd: 'rgba(255,45,149,0.45)',  fg: '#ff9fd0' },
+            { bg: 'rgba(0,255,170,0.14)',   bd: 'rgba(0,255,170,0.45)',   fg: '#7dffc9' },
+            { bg: 'rgba(255,176,32,0.16)',  bd: 'rgba(255,176,32,0.5)',   fg: '#ffd27a' },
+            { bg: 'rgba(100,149,255,0.16)', bd: 'rgba(100,149,255,0.5)',  fg: '#a8c4ff' },
+            { bg: 'rgba(255,99,71,0.14)',   bd: 'rgba(255,99,71,0.45)',   fg: '#ffb0a0' },
+            { bg: 'rgba(50,205,50,0.12)',   bd: 'rgba(50,205,50,0.45)',   fg: '#9dff9d' }
+        ];
+
+        const GLOBAL_NAME = {
+            cl100k_base: 'GPTTokenizer_cl100k_base',
+            o200k_base: 'GPTTokenizer_o200k_base'
+        };
+
+        const cache = {};
+        let api = null;
+        let currentEnc = 'cl100k_base';
+        let debounceTimer = null;
+
+        const el = {
+            input: document.getElementById('input'),
+            viz: document.getElementById('viz'),
+            ids: document.getElementById('ids'),
+            status: document.getElementById('status'),
+            encoding: document.getElementById('encoding'),
+            encChip: document.getElementById('enc-chip'),
+            nTok: document.getElementById('n-tok'),
+            nCh: document.getElementById('n-ch'),
+            nRatio: document.getElementById('n-ratio'),
+            nPct: document.getElementById('n-pct'),
+            idCount: document.getElementById('id-count'),
+            tip: document.getElementById('tip')
+        };
+
+        function setStatus(kind, text) {
+            el.status.className = 'status ' + kind;
+            el.status.textContent = text;
+        }
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = src;
+                s.async = true;
+                s.onload = () => resolve();
+                s.onerror = () => reject(new Error('Failed to load ' + src));
+                document.head.appendChild(s);
+            });
+        }
+
+        async function loadEncoding(name) {
+            if (cache[name]) {
+                api = cache[name];
+                currentEnc = name;
+                return api;
+            }
+            setStatus('load', 'loading ' + name + '…');
+            const globalKey = GLOBAL_NAME[name];
+            // Drop previous global if switching (optional)
+            await loadScript('../vendor/gpt-tokenizer/' + name + '.js');
+            const mod = window[globalKey];
+            if (!mod || typeof mod.encode !== 'function') {
+                throw new Error('UMD global missing: ' + globalKey);
+            }
+            cache[name] = mod;
+            api = mod;
+            currentEnc = name;
+            setStatus('ok', name + ' · ready');
+            return api;
+        }
+
+        function escapeVisible(text) {
+            // Show whitespace like OpenAI tokenizer UI (keep layout with pre)
+            return text
+                .replace(/\r\n/g, '\n')
+                .replace(/\n/g, '↵\n')
+                .replace(/\t/g, '→   ')
+                .replace(/ /g, '·');
+        }
+
+        function tokenPieces(ids) {
+            // Decode each id alone so surface forms match BPE pieces
+            return ids.map((id) => {
+                let surface = '';
+                try {
+                    surface = api.decode([id]);
+                } catch (e) {
+                    surface = '�';
+                }
+                return { id, surface };
+            });
+        }
+
+        function render() {
+            if (!api) return;
+            const text = el.input.value;
+            const ids = text.length ? api.encode(text) : [];
+            const pieces = tokenPieces(ids);
+
+            el.viz.innerHTML = '';
+            const limit = 240;
+            pieces.slice(0, limit).forEach((p, i) => {
+                const c = PALETTE[i % PALETTE.length];
+                const span = document.createElement('span');
+                span.className = 'tok';
+                span.style.background = c.bg;
+                span.style.borderColor = c.bd;
+                span.style.color = c.fg;
+                // Prefer raw surface for copy-faithfulness; show visible spaces lightly
+                const show = p.surface.replace(/ /g, (m) => m);
+                span.textContent = show.length ? show : '∅';
+                if (/^\s+$/.test(p.surface) || p.surface.includes(' ')) {
+                    // leave as-is; browser preserves with white-space: pre
+                }
+                span.title = 'id ' + p.id + ' · ' + JSON.stringify(p.surface);
+                span.dataset.id = String(p.id);
+                span.dataset.surface = p.surface;
+                span.addEventListener('mousemove', (ev) => showTip(ev, p));
+                span.addEventListener('mouseleave', hideTip);
+                el.viz.appendChild(span);
+            });
+            if (pieces.length > limit) {
+                const more = document.createElement('span');
+                more.className = 'chip';
+                more.textContent = '+' + (pieces.length - limit) + ' more';
+                el.viz.appendChild(more);
+            }
+
+            if (ids.length === 0) {
+                el.ids.innerHTML = '—';
+            } else {
+                const shown = ids.slice(0, 120).map((id) => '<strong>' + id + '</strong>').join(', ');
+                el.ids.innerHTML = '[' + shown + (ids.length > 120 ? ', …' : '') + ']';
+            }
+            el.idCount.textContent = ids.length + ' ids';
+
+            el.nTok.textContent = ids.length;
+            el.nCh.textContent = text.length;
+            el.nRatio.textContent = ids.length ? (text.length / ids.length).toFixed(2) : '—';
+            el.nPct.textContent = (ids.length / 200000 * 100).toFixed(4) + '%';
+            el.encChip.textContent = currentEnc;
+        }
+
+        function showTip(ev, p) {
+            const tip = el.tip;
+            tip.style.display = 'block';
+            tip.textContent = 'id: ' + p.id + '\n' + JSON.stringify(p.surface);
+            const x = Math.min(ev.clientX + 12, window.innerWidth - 200);
+            const y = Math.min(ev.clientY + 14, window.innerHeight - 60);
+            tip.style.left = x + 'px';
+            tip.style.top = y + 'px';
+        }
+        function hideTip() {
+            el.tip.style.display = 'none';
+        }
+
+        function scheduleRender() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(render, 40);
+        }
+
+        async function switchEncoding(name) {
+            try {
+                await loadEncoding(name);
+                render();
+            } catch (err) {
+                console.error(err);
+                setStatus('err', 'load failed');
+                el.viz.innerHTML = '<span class="chip">无法加载分词器。请确认 vendor/gpt-tokenizer 文件存在。</span>';
+            }
+        }
+
+        el.encoding.addEventListener('change', () => switchEncoding(el.encoding.value));
+        el.input.addEventListener('input', scheduleRender);
+
+        document.getElementById('sample-en').onclick = () => {
+            el.input.value = 'Build an agent that reads files, calls tools, and stops when tests pass.';
+            render();
+        };
+        document.getElementById('sample-zh').onclick = () => {
+            el.input.value = '请设计一个会读文件、调用工具、并在测试通过后停止的智能体。';
+            render();
+        };
+        document.getElementById('sample-mix').onclick = () => {
+            el.input.value = 'Agent 会调用 read_file()，然后把 Observation 写回 context window。';
+            render();
+        };
+        document.getElementById('sample-code').onclick = () => {
+            el.input.value = 'async function run(agent) {\n  const obs = await agent.act({ tool: "bash", cmd: "ls" });\n  return obs;\n}';
+            render();
+        };
+        document.getElementById('clear').onclick = () => {
+            el.input.value = '';
+            render();
+        };
+
+        window.checkTokenQuiz = function(btn, isCorrect) {
+            const ansDiv = document.getElementById('token-quiz-ans');
+            if (isCorrect) {
+                ansDiv.innerHTML = '<span style="color:var(--green)">✓ 恭喜答对！在 cl100k 中，三个中文字「智能体」被切分为 3 个 Token（每个字 1 个）。而在 o200k 中，由于词表扩大，『智能体』被合并为一个更紧凑的整体（仅 2 个 Token），极大提升了编码效率。</span>';
+            } else {
+                ansDiv.innerHTML = '<span style="color:var(--red)">✗ 答错了。每个中文字在 BPE 中需要更多的编码切分。请试着在左侧分词沙盘中粘贴「智能体」并查看结果。</span>';
+            }
+        };
+
+        // boot
+        switchEncoding('cl100k_base');
+    </script>
+</body>
+</html>

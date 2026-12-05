@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checklist</title>
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .wrap { display: grid; grid-template-columns: 1.15fr 0.9fr; gap: 16px; flex: 1; min-height: 0; }
+        .check-item {
+            display: grid; grid-template-columns: 28px 1fr; gap: 10px;
+            padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.03); cursor: pointer; transition: 0.15s;
+            margin-bottom: 8px;
+        }
+        .check-item:hover { border-color: rgba(0,240,255,0.3); }
+        .check-item.done { border-color: rgba(0,255,170,0.4); background: rgba(0,255,170,0.07); }
+        .box {
+            width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.75rem; color: var(--green);
+        }
+        .check-item.done .box { border-color: var(--green); background: rgba(0,255,170,0.15); }
+        .score {
+            font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 800;
+            background: linear-gradient(100deg, var(--cyan), var(--green));
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .next-list { font-size: 0.88rem; color: var(--muted); }
+        .next-list li { margin: 6px 0 6px 1.1em; }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <a class="wiki-link" href="../../../../../../../wiki/syntheses/behavioral-science/agent-fundamentals-training.md" target="_parent">wiki hub</a>
+        <div class="tag">11 · INVARIANT CHECKLIST · 结业清单</div>
+        <h2>不变清单：<span class="grad">设计 Agent 前打勾</span></h2>
+        <p class="sub">点击勾选。培训结束时，全绿 = 原则层达标。缺口会提示进阶补课方向。</p>
+
+        <div class="wrap">
+            <div id="list" class="grow" style="overflow:auto"></div>
+            <div class="stack">
+                <div class="glass panel" style="text-align:center">
+                    <div class="mono tiny muted">READINESS</div>
+                    <div class="score" id="score">0/8</div>
+                    <div class="bar-track" style="margin-top:10px"><div class="bar-fill" id="bar" style="width:0%"></div></div>
+                </div>
+                <div class="glass panel stack" style="flex: 1; overflow-y: auto; padding: 14px 16px;">
+                    <h3 style="font-size:0.95rem; margin-bottom:2px; color:var(--cyan)">📚 深化补课信源材料 (Core References)</h3>
+                    <div class="small" style="line-height:1.55; display:flex; flex-direction:column; gap:6px">
+                        <div>
+                            <strong>1. Token与注意力计算</strong>：
+                            <br>• <a href="https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">OpenAI: Token与计算原理说明</a>
+                            <br>• <a href="https://www.turingpost.com/p/your-ultimate-guide-to-attention-mechanism-qkv-and-kv-cache" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">Turing Post: 注意力与 KV Cache</a>
+                        </div>
+                        <div>
+                            <strong>2. 长上下文与检索性能</strong>：
+                            <br>• <a href="https://arxiv.org/abs/2307.03172" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">Liu et al.: Lost in the Middle 论文</a>
+                            <br>• <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">Anthropic: 上下文工程最佳实践</a>
+                        </div>
+                        <div>
+                            <strong>3. 循环工程与 Harness 架构</strong>：
+                            <br>• <a href="https://arxiv.org/abs/2210.03629" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">Yao et al.: ReAct 奠基论文 (2022)</a>
+                            <br>• <a href="https://claude.com/blog/getting-started-with-loops" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">Anthropic: 智能体循环开发指南</a>
+                            <br>• <a href="https://www.anthropic.com/engineering/harness-design-long-running-apps" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">Anthropic: 长程 Harness 系统设计</a>
+                        </div>
+                        <div>
+                            <strong>4. 幻觉定理与不确定校准</strong>：
+                            <br>• <a href="https://arxiv.org/abs/2309.01219v3" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">腾讯 AI Lab: 幻觉分类与干预综述</a>
+                            <br>• <a href="https://arxiv.org/abs/2509.04664" target="_blank" style="color:var(--green); text-decoration:none; border-bottom:1px dashed rgba(0,255,170,0.3)">OpenAI: 为什么大模型会幻觉 (2025)</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="insight">
+                    <strong>一句话毕业标准</strong>：能解释一次 Agent 回合的 token 流向，并指出至少一处验证门与一处状态外置。
+                </div>
+            </div>
+        </div>
+        <p class="footer-hint">ESC 回封面 · 建议课后打开 wiki hub 复习节点</p>
+    </div>
+    <script>
+        const items = [
+            '我能解释 token 如何计量输入/输出/工具负载',
+            '我理解注意力预算有限，塞满会 context rot',
+            '我知道长上下文存在 lost-in-the-middle，会调整摆放',
+            '我能画出 ReAct：Thought → Action → Observation',
+            '我能为任务选择 loop 类型并写停止条件',
+            '我会做紧上下文 / 渐进披露 / 记忆外置中的至少两项',
+            '我理解 harness：compact vs reset，以及独立 evaluator',
+            '我把验证（测试/引用/拒答）当成闭环一部分，而非事后补救'
+        ];
+        const state = items.map(() => false);
+        const list = document.getElementById('list');
+
+        function render() {
+            list.innerHTML = '';
+            items.forEach((t, i) => {
+                const el = document.createElement('div');
+                el.className = 'check-item' + (state[i] ? ' done' : '');
+                el.innerHTML = `<div class="box">${state[i] ? '✓' : ''}</div><div class="small">${t}</div>`;
+                el.onclick = () => { state[i] = !state[i]; render(); };
+                list.appendChild(el);
+            });
+            const n = state.filter(Boolean).length;
+            document.getElementById('score').textContent = n + '/' + items.length;
+            document.getElementById('bar').style.width = (n / items.length * 100) + '%';
+        }
+        render();
+    </script>
+</body>
+</html>

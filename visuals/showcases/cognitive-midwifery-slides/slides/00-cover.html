@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../shared.css">
+    <style>
+        .slide { align-items: flex-start; }
+        .ref-list {
+            border-left: 3px solid var(--accent-purple);
+            padding: 15px 25px;
+            margin-top: 10px;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+        .ref-list li { margin-bottom: 8px; list-style: disc; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .anim-1 { animation: fadeUp 0.8s ease forwards; }
+        .anim-2 { animation: fadeUp 0.8s ease 0.2s forwards; opacity: 0; }
+        .anim-3 { animation: fadeUp 0.8s ease 0.4s forwards; opacity: 0; }
+        .anim-4 { animation: fadeUp 0.8s ease 0.6s forwards; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="slide">
+        <div class="anim-1" style="font-family: 'JetBrains Mono'; font-size: 0.9rem; color: var(--text-secondary); letter-spacing: 2px; margin-bottom: 15px;">
+            Internal Team Sharing / 2026-05-15
+        </div>
+        <h1 class="anim-2"><span class="gradient-midwifery">认知助产术</span>与<br><span class="gradient-vision">视觉超通路</span></h1>
+        <p class="subtitle anim-3">
+            抛弃"单车道"的文本回答。通过交互式神经工件（Neural Artifacts）重塑团队协作与模型交互的信息密度。
+        </p>
+        <div class="ref-list anim-4">
+            <div style="font-size: 0.8rem; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Based on theoretical mappings from:</div>
+            <ul>
+                <li>Andrej Karpathy — Vision Superhighway (视觉超通路)</li>
+                <li>Claude Team — Unreasonable Effectiveness of HTML</li>
+                <li>McClelland 1995 — Complementary Learning Systems (CLS)</li>
+                <li>柏拉图《美诺篇》 — 苏格拉底式启发导师逻辑</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
