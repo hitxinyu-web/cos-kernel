@@ -1,12 +1,14 @@
 {
-  "schema_version": "1.0",
-  "generated_at": "2026-12-05 15:38:45",
+  "schema_version": "1.1",
+  "generated_at": "2026-12-05 17:18:51",
   "vault": "cos-kernel",
   "vault_tier": "OS",
   "drive_public_root": "COS-RAW/COS-OS-PUBLIC",
+  "drive_public_root_url": "https://drive.google.com/drive/folders/1fzazcZFCreY-OwCbk-rGNdVvJlq_2ZkZ",
   "drive_private_root": "COS-RAW/COS-OS-PRIVATE",
   "counts": {
-    "public_open": 6,
+    "public_open_in_git": 6,
+    "public_open_in_drive": 27,
     "private_personal": 0,
     "local_only": 0
   },
@@ -17,7 +19,12 @@
       "sha256": "b6757fa4c98cacd3676774e2a79364a84abdf69bb6cb645e86f5d477a4a3b5c7",
       "rights_tier": "public_open",
       "notebook_key": "04-coadaptive-compiled-llm-wiki",
-      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dream-cycle-specification.md"
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dream-cycle-specification.md",
+      "drive_file_id": "1bPdf9r1jCcZnoikm6ubQTnm_dhyf4DEt",
+      "drive_url": "https://drive.google.com/file/d/1bPdf9r1jCcZnoikm6ubQTnm_dhyf4DEt/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）",
+      "drive_sha256": "23545d4ec83040473b675912b7a4deaab207c8b4bc51f08f471133306ed6f9b2"
     },
     {
       "path": "raw/axioms/2026/05/15/dual-replay-principle.md",
@@ -25,7 +32,11 @@
       "sha256": "ec3179ff828784411c6b5b1a3a1e076c1baf4d35c5bed0dcb20a23870d11c4a4",
       "rights_tier": "public_open",
       "notebook_key": "04-coadaptive-compiled-llm-wiki",
-      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dual-replay-principle.md"
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dual-replay-principle.md",
+      "drive_file_id": "1oZQvmu1FCzGVdmfXvhTQeRO3_wO8asLI",
+      "drive_url": "https://drive.google.com/file/d/1oZQvmu1FCzGVdmfXvhTQeRO3_wO8asLI/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
     },
     {
       "path": "raw/axioms/2026/05/15/guided-discovery-state-machine.md",
@@ -33,7 +44,11 @@
       "sha256": "a3eefda7a2ae7b29053792bf5bd7b2cf3964a2465219d6a1ceea0d331ec5f964",
       "rights_tier": "public_open",
       "notebook_key": "04-coadaptive-compiled-llm-wiki",
-      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/guided-discovery-state-machine.md"
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/guided-discovery-state-machine.md",
+      "drive_file_id": "1ijab5j-cEURSJRe72V9GEwGwtaZGwOYy",
+      "drive_url": "https://drive.google.com/file/d/1ijab5j-cEURSJRe72V9GEwGwtaZGwOYy/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
     },
     {
       "path": "raw/axioms/2026/05/15/heuristic-tutor-logic-core.md",
@@ -41,7 +56,11 @@
       "sha256": "cfe98342945ba5164b22b19cea4ec203d8c19857418c4261b17500a185a4c3a8",
       "rights_tier": "public_open",
       "notebook_key": "04-coadaptive-compiled-llm-wiki",
-      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/heuristic-tutor-logic-core.md"
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/heuristic-tutor-logic-core.md",
+      "drive_file_id": "1mxTm71Q6onZ9xbyslNEI87xsBncCSSBj",
+      "drive_url": "https://drive.google.com/file/d/1mxTm71Q6onZ9xbyslNEI87xsBncCSSBj/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
     },
     {
       "path": "raw/axioms/2026/05/15/interleaved-interaction-policy.md",
@@ -49,7 +68,11 @@
       "sha256": "294046a025a4fe58cca42cd4c94a8595f2dc2de58d5f5e539f52e7d50ac61327",
       "rights_tier": "public_open",
       "notebook_key": "04-coadaptive-compiled-llm-wiki",
-      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/interleaved-interaction-policy.md"
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/interleaved-interaction-policy.md",
+      "drive_file_id": "1d2ryB4XPqMI9pgZDo5tX021Be7O5LJps",
+      "drive_url": "https://drive.google.com/file/d/1d2ryB4XPqMI9pgZDo5tX021Be7O5LJps/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
     },
     {
       "path": "raw/axioms/2026/11/22/gemini-constitution-v1-archive.md",
@@ -57,7 +80,337 @@
       "sha256": "3ce7b706a705899994d988b4c3327065bb2bf6e8580713f5dc06cd4c8f706b0b",
       "rights_tier": "public_open",
       "notebook_key": "04-coadaptive-compiled-llm-wiki",
-      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/gemini-constitution-v1-archive.md"
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/gemini-constitution-v1-archive.md",
+      "drive_file_id": "1x7wkymegjJwkbE8ap-pgnTlhChRobedK",
+      "drive_url": "https://drive.google.com/file/d/1x7wkymegjJwkbE8ap-pgnTlhChRobedK/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
+    }
+  ],
+  "cloud_public_assets": [
+    {
+      "path": "raw/axioms/2026/04/20/dream-cycle-specification.md",
+      "bytes": 1073,
+      "sha256": "23545d4ec83040473b675912b7a4deaab207c8b4bc51f08f471133306ed6f9b2",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dream-cycle-specification.md",
+      "drive_file_id": "1bPdf9r1jCcZnoikm6ubQTnm_dhyf4DEt",
+      "drive_url": "https://drive.google.com/file/d/1bPdf9r1jCcZnoikm6ubQTnm_dhyf4DEt/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/dual-replay-principle.md",
+      "bytes": 1353,
+      "sha256": "ec3179ff828784411c6b5b1a3a1e076c1baf4d35c5bed0dcb20a23870d11c4a4",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/dual-replay-principle.md",
+      "drive_file_id": "1oZQvmu1FCzGVdmfXvhTQeRO3_wO8asLI",
+      "drive_url": "https://drive.google.com/file/d/1oZQvmu1FCzGVdmfXvhTQeRO3_wO8asLI/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/guided-discovery-state-machine.md",
+      "bytes": 1835,
+      "sha256": "a3eefda7a2ae7b29053792bf5bd7b2cf3964a2465219d6a1ceea0d331ec5f964",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/guided-discovery-state-machine.md",
+      "drive_file_id": "1ijab5j-cEURSJRe72V9GEwGwtaZGwOYy",
+      "drive_url": "https://drive.google.com/file/d/1ijab5j-cEURSJRe72V9GEwGwtaZGwOYy/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/heuristic-tutor-logic-core.md",
+      "bytes": 1877,
+      "sha256": "cfe98342945ba5164b22b19cea4ec203d8c19857418c4261b17500a185a4c3a8",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/heuristic-tutor-logic-core.md",
+      "drive_file_id": "1mxTm71Q6onZ9xbyslNEI87xsBncCSSBj",
+      "drive_url": "https://drive.google.com/file/d/1mxTm71Q6onZ9xbyslNEI87xsBncCSSBj/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
+    },
+    {
+      "path": "raw/axioms/2026/05/15/interleaved-interaction-policy.md",
+      "bytes": 2550,
+      "sha256": "294046a025a4fe58cca42cd4c94a8595f2dc2de58d5f5e539f52e7d50ac61327",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/interleaved-interaction-policy.md",
+      "drive_file_id": "1d2ryB4XPqMI9pgZDo5tX021Be7O5LJps",
+      "drive_url": "https://drive.google.com/file/d/1d2ryB4XPqMI9pgZDo5tX021Be7O5LJps/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
+    },
+    {
+      "path": "raw/axioms/2026/11/22/gemini-constitution-v1-archive.md",
+      "bytes": 24037,
+      "sha256": "3ce7b706a705899994d988b4c3327065bb2bf6e8580713f5dc06cd4c8f706b0b",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/gemini-constitution-v1-archive.md",
+      "drive_file_id": "1x7wkymegjJwkbE8ap-pgnTlhChRobedK",
+      "drive_url": "https://drive.google.com/file/d/1x7wkymegjJwkbE8ap-pgnTlhChRobedK/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "原创公理（已上传）"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/attention.md",
+      "bytes": 88087,
+      "sha256": "c0057f02f5fa933a03bebeab09d5e097df77f6503f7977479b001ac2c432265c",
+      "rights_tier": "public_open",
+      "notebook_key": "01-carbon-cognitive-psychology",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology/attention.md",
+      "drive_file_id": "1oUQ0V-4Mq_5CTX7PP08gpmuM7w-whwkS",
+      "drive_url": "https://drive.google.com/file/d/1oUQ0V-4Mq_5CTX7PP08gpmuM7w-whwkS/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1Jtgb4naqrfR4v0iMU88f2DQa8lMtkktY",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/attentional-control.md",
+      "bytes": 54948,
+      "sha256": "726b8402f263d68aa08ea47b702a9f1e0f879d9d233a69a7d0a78b9afccadc36",
+      "rights_tier": "public_open",
+      "notebook_key": "01-carbon-cognitive-psychology",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology/attentional-control.md",
+      "drive_file_id": "1Nzgk9PvzcmXpXZjkaJizygNb61FRYiuX",
+      "drive_url": "https://drive.google.com/file/d/1Nzgk9PvzcmXpXZjkaJizygNb61FRYiuX/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1Jtgb4naqrfR4v0iMU88f2DQa8lMtkktY",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/attentional-shift.md",
+      "bytes": 31657,
+      "sha256": "65c6d4785033809dc18ee0dc0448f077207e3c113b689fe4d06620636cfe02aa",
+      "rights_tier": "public_open",
+      "notebook_key": "01-carbon-cognitive-psychology",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology/attentional-shift.md",
+      "drive_file_id": "1eJO7xiGU0T71YYmKTdtAhdOGSMirQULb",
+      "drive_url": "https://drive.google.com/file/d/1eJO7xiGU0T71YYmKTdtAhdOGSMirQULb/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1Jtgb4naqrfR4v0iMU88f2DQa8lMtkktY",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/cognitive-neuroscience.md",
+      "bytes": 61951,
+      "sha256": "fbc605a26bb39162ac8294e8dbc2194093db6fa4a1dc12c9e252d6748d6d9e13",
+      "rights_tier": "public_open",
+      "notebook_key": "02-carbon-cognitive-neuroscience",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/02-carbon-cognitive-neuroscience/cognitive-neuroscience.md",
+      "drive_file_id": "17q_qBubHo8rceRSvcmfujEEHq2NpzJ7a",
+      "drive_url": "https://drive.google.com/file/d/17q_qBubHo8rceRSvcmfujEEHq2NpzJ7a/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/19bak2WUSeANnEYAkK-asIDZTH9SaFg8u",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/cognitive-psychology.md",
+      "bytes": 64264,
+      "sha256": "240d045b05a7a01fe8089ae4937bfa4728b94d2c16e408a181967154a23be2be",
+      "rights_tier": "public_open",
+      "notebook_key": "01-carbon-cognitive-psychology",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology/cognitive-psychology.md",
+      "drive_file_id": "1EszUqahSgxqq5WaFJlP8Qx1yGHYTmQ2I",
+      "drive_url": "https://drive.google.com/file/d/1EszUqahSgxqq5WaFJlP8Qx1yGHYTmQ2I/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1Jtgb4naqrfR4v0iMU88f2DQa8lMtkktY",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/emotion.md",
+      "bytes": 152016,
+      "sha256": "3420e1ca9733c027c7758cb586e8e24d2680eed032b86f18c5141e4c56efef4e",
+      "rights_tier": "public_open",
+      "notebook_key": "01-carbon-cognitive-psychology",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology/emotion.md",
+      "drive_file_id": "1YrpPuj5O6XV9uNAqrtJrDO4wLidFliZ3",
+      "drive_url": "https://drive.google.com/file/d/1YrpPuj5O6XV9uNAqrtJrDO4wLidFliZ3/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1Jtgb4naqrfR4v0iMU88f2DQa8lMtkktY",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/neuropsychology.md",
+      "bytes": 63664,
+      "sha256": "3e280713305a420784ab5806ba6e8c4fe92f1a5cfff6a6c5cef36cd89bd328b3",
+      "rights_tier": "public_open",
+      "notebook_key": "02-carbon-cognitive-neuroscience",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/02-carbon-cognitive-neuroscience/neuropsychology.md",
+      "drive_file_id": "1GRamba6BciOHw72SUSNTcTCpdYrJ8YoV",
+      "drive_url": "https://drive.google.com/file/d/1GRamba6BciOHw72SUSNTcTCpdYrJ8YoV/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/19bak2WUSeANnEYAkK-asIDZTH9SaFg8u",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/perceptual-load-theory.md",
+      "bytes": 22572,
+      "sha256": "be4b0ad4ae2a3f163bf18d6b0d7d2e03c204b6eb65f6513ef6c010893519887a",
+      "rights_tier": "public_open",
+      "notebook_key": "01-carbon-cognitive-psychology",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology/perceptual-load-theory.md",
+      "drive_file_id": "1-IO2AkYoFDq5IxrAeSDlpCxLg4U5Rj6l",
+      "drive_url": "https://drive.google.com/file/d/1-IO2AkYoFDq5IxrAeSDlpCxLg4U5Rj6l/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1Jtgb4naqrfR4v0iMU88f2DQa8lMtkktY",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/prefrontal-cortex.md",
+      "bytes": 72621,
+      "sha256": "06aaeeaeb888a3850825ddebc6ec668bb19013b08e76051a1380c67c3f4b1a6a",
+      "rights_tier": "public_open",
+      "notebook_key": "02-carbon-cognitive-neuroscience",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/02-carbon-cognitive-neuroscience/prefrontal-cortex.md",
+      "drive_file_id": "1mVM_AzlmtflI9BU7KgjAsSDqJsrpQ4iL",
+      "drive_url": "https://drive.google.com/file/d/1mVM_AzlmtflI9BU7KgjAsSDqJsrpQ4iL/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/19bak2WUSeANnEYAkK-asIDZTH9SaFg8u",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/clippings/2026/05/19/working-memory.md",
+      "bytes": 165057,
+      "sha256": "cbae3f97d2cc41f7a7cf058a66a307703bc3831a4a72b3d096689838f9bffddf",
+      "rights_tier": "public_open",
+      "notebook_key": "01-carbon-cognitive-psychology",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/01-carbon-cognitive-psychology/working-memory.md",
+      "drive_file_id": "1qhOCiBo--kej-9yPKQ9_sS-8gr3-P_r7",
+      "drive_url": "https://drive.google.com/file/d/1qhOCiBo--kej-9yPKQ9_sS-8gr3-P_r7/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1Jtgb4naqrfR4v0iMU88f2DQa8lMtkktY",
+      "source_note": "Wikipedia CC-BY-SA"
+    },
+    {
+      "path": "raw/papers/2017/06/12/attention-is-all-you-need.md",
+      "bytes": 46835,
+      "sha256": "3276554ee3f450f85ec268a309562386bdddd41c1387c9600a25e8bdf866cad4",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/attention-is-all-you-need.md",
+      "drive_file_id": "1fpO4zueoKe5fFvwSMF7qrShMt2n5czvY",
+      "drive_url": "https://drive.google.com/file/d/1fpO4zueoKe5fFvwSMF7qrShMt2n5czvY/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 1706.03762"
+    },
+    {
+      "path": "raw/papers/2018/03/22/unsupervised-predictive-memory-in-a-goal-directed-agent.md",
+      "bytes": 104738,
+      "sha256": "5b6b1fd9492991c76b030f960027b656839b7f6834a5797d7cec7a3653da7059",
+      "rights_tier": "public_open",
+      "notebook_key": "02-carbon-cognitive-neuroscience",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/02-carbon-cognitive-neuroscience/unsupervised-predictive-memory-in-a-goal-directed-agent.md",
+      "drive_file_id": "1OnE_E2pf9rBTM_cat28PeaPipEoY_Bbj",
+      "drive_url": "https://drive.google.com/file/d/1OnE_E2pf9rBTM_cat28PeaPipEoY_Bbj/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/19bak2WUSeANnEYAkK-asIDZTH9SaFg8u",
+      "source_note": "arXiv 1803.10760 (MERLIN)"
+    },
+    {
+      "path": "raw/papers/2020/01/01/memo-a-deep-network-for-flexible-combination-of-episodic-memories.md",
+      "bytes": 79413,
+      "sha256": "b8d0038236da280c98d4a9ef85998a846fd975810834d237633c660e18a227ca",
+      "rights_tier": "public_open",
+      "notebook_key": "02-carbon-cognitive-neuroscience",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/02-carbon-cognitive-neuroscience/memo-a-deep-network-for-flexible-combination-of-episodic-memories.md",
+      "drive_file_id": "168FOblkPsLk1qX_s5HcEJ1PyaAiKHV42",
+      "drive_url": "https://drive.google.com/file/d/168FOblkPsLk1qX_s5HcEJ1PyaAiKHV42/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/19bak2WUSeANnEYAkK-asIDZTH9SaFg8u",
+      "source_note": "arXiv 2001.10913 (MEMO)"
+    },
+    {
+      "path": "raw/papers/2021/06/17/lora-low-rank-adaptation-of-large-language-models.md",
+      "bytes": 127388,
+      "sha256": "68e81a863916e2bf1beb58e76597c85d7548e286aabeefd35689d4f42e9ec040",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/lora-low-rank-adaptation-of-large-language-models.md",
+      "drive_file_id": "1Yyah43UpeTJ048t20XqkyUEfwCYifp5A",
+      "drive_url": "https://drive.google.com/file/d/1Yyah43UpeTJ048t20XqkyUEfwCYifp5A/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 2106.09685"
+    },
+    {
+      "path": "raw/papers/2022/10/06/react-synergizing-reasoning-and-acting.md",
+      "bytes": 103621,
+      "sha256": "78f3a883453fbeab614f4719aa98c330d4c1f460c472ea9ae7ad91cb68d51b55",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/react-synergizing-reasoning-and-acting.md",
+      "drive_file_id": "1HpVpDUeVjWOf7r2c27AkIviWNmcFP75l",
+      "drive_url": "https://drive.google.com/file/d/1HpVpDUeVjWOf7r2c27AkIviWNmcFP75l/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 2210.03629"
+    },
+    {
+      "path": "raw/papers/2022/12/16/why-can-gpt-learn-in-context.md",
+      "bytes": 51316,
+      "sha256": "79c5c68038f53c5fcf215a5ee16338d931e9263031cf657cdb0d31e92cabfabf",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/why-can-gpt-learn-in-context.md",
+      "drive_file_id": "1UEgNjSo3_VLGJicZDsSth6c9jaNhvs38",
+      "drive_url": "https://drive.google.com/file/d/1UEgNjSo3_VLGJicZDsSth6c9jaNhvs38/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 2212.10559"
+    },
+    {
+      "path": "raw/papers/2023/07/10/lost-in-the-middle-how-language-models-use-long-contexts.md",
+      "bytes": 68080,
+      "sha256": "f033a9336ca23fa184b28d0513a84c33971de884e94674269c718e5e39cc924f",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/lost-in-the-middle-how-language-models-use-long-contexts.md",
+      "drive_file_id": "1wqGJrNyvW6d5qb0vK9OWUKKNSBPTLUHv",
+      "drive_url": "https://drive.google.com/file/d/1wqGJrNyvW6d5qb0vK9OWUKKNSBPTLUHv/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 2307.03172"
+    },
+    {
+      "path": "raw/papers/2023/09/03/sirens-song-llm-hallucination-survey.md",
+      "bytes": 148858,
+      "sha256": "eb816057f6f9db4914b8ed28acb14d6c4b1cf77b315192ca17d49000f7073aa3",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/sirens-song-llm-hallucination-survey.md",
+      "drive_file_id": "1J1ncbQfIYLZ-lMgHqJr8i959XCg7-f0o",
+      "drive_url": "https://drive.google.com/file/d/1J1ncbQfIYLZ-lMgHqJr8i959XCg7-f0o/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 2309.01219"
+    },
+    {
+      "path": "raw/papers/2023/10/01/bridging-the-human-ai-knowledge-gap.md",
+      "bytes": 223238,
+      "sha256": "3c88be39f4adc279ab52256073a7d31d0426971b79ae47518000531ada3f2fd0",
+      "rights_tier": "public_open",
+      "notebook_key": "04-coadaptive-compiled-llm-wiki",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/04-coadaptive-compiled-llm-wiki/bridging-the-human-ai-knowledge-gap.md",
+      "drive_file_id": "12yJn56n0s4OcCjAdZvMW2vECHE-xXkFw",
+      "drive_url": "https://drive.google.com/file/d/12yJn56n0s4OcCjAdZvMW2vECHE-xXkFw/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/13_n69XlKv1pKsqvl-I0hQs9QA2x8o7wv",
+      "source_note": "arXiv 2310.16410"
+    },
+    {
+      "path": "raw/papers/2025/01/01/self-evolving-agents-survey.md",
+      "bytes": 306674,
+      "sha256": "c9534518b6fda51c34ef1b12a2374f0d181fd5ba51600d80c3388a9e19abf208",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/self-evolving-agents-survey.md",
+      "drive_file_id": "1RZ8YuL37FwTNTIaeAGUO-kAKbmd8O_fV",
+      "drive_url": "https://drive.google.com/file/d/1RZ8YuL37FwTNTIaeAGUO-kAKbmd8O_fV/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 2507.21046"
+    },
+    {
+      "path": "raw/papers/2025/09/04/why-language-models-hallucinate.md",
+      "bytes": 116311,
+      "sha256": "f73ad3657323be3f55406a68544e1233e9384e34340374c1f45bbc7319e2a7db",
+      "rights_tier": "public_open",
+      "notebook_key": "05-silicon-agent-architecture",
+      "drive_path": "COS-RAW/COS-OS-PUBLIC/05-silicon-agent-architecture/why-language-models-hallucinate.md",
+      "drive_file_id": "1iyC9O3dwv0FP9Iy20ANdcs2IzWdkKBeS",
+      "drive_url": "https://drive.google.com/file/d/1iyC9O3dwv0FP9Iy20ANdcs2IzWdkKBeS/view",
+      "drive_folder_url": "https://drive.google.com/drive/folders/1WOafBrH4Z6AZFQxkP6aSZENQrY490sNf",
+      "source_note": "arXiv 2509.04664"
     }
   ]
 }
