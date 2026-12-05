@@ -41,4 +41,3 @@ Emotional regulation utilizes a top-down feedback system:
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [emotion-summary](../../summaries/noetic-science/emotion-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

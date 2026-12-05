@@ -55,4 +55,3 @@ Attentional orienting is the movement of focus across space, time, or sensory mo
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [attentional-control-summary](attentional-control-summary.md) | [attentional-shift-summary](attentional-shift-summary.md) | [perceptual-load-theory-summary](perceptual-load-theory-summary.md) | [working-memory-summary](working-memory-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

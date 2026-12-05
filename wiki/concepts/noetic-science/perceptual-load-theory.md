@@ -45,4 +45,3 @@ Perceptual Load Theory complements John Sweller's **[Cognitive Load Theory](cogn
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [perceptual-load-theory-summary](../../summaries/noetic-science/perceptual-load-theory-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

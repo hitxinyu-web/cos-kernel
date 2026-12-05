@@ -103,7 +103,6 @@
       "raw_globs": [],
       "wiki_globs": [
         "wiki/syntheses/system-science/qian-xuesen-noetic-wiki-synthesis.md",
-        "wiki/syntheses/system-science/future-ingestion-roadmap.md",
         "wiki/syntheses/philosophy-epistemology/2026-05-17-human-agent-co-adaptive-noetic-engineering.md",
         "wiki/syntheses/philosophy-epistemology/carbon-silicon-shared-neocortex.md",
         "wiki/summaries/system-science/qian-xuesen-*.md",
@@ -138,7 +137,6 @@
         "wiki/syntheses/behavioral-science/anthropic-vs-heart-universe-wiki-synthesis.md",
         "wiki/syntheses/philosophy-epistemology/llm-wiki-synthesis.md",
         "wiki/syntheses/philosophy-epistemology/2026-04-20-cognitive-os-evolution.md",
-        "wiki/syntheses/philosophy-epistemology/dream-report-*.md",
         "wiki/syntheses/noetic-science/recursive-atomic-refinement.md",
         "wiki/summaries/behavioral-science/claude-knowledge-wiki-quickstart.md",
         "wiki/summaries/behavioral-science/components-of-agent-memory.md",

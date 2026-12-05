@@ -47,4 +47,3 @@ Within the context of **[Cognitive Scaffolding](../../syntheses/noetic-science/d
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [attentional-control-summary](../../summaries/noetic-science/attentional-control-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

@@ -50,4 +50,4 @@ The PFC is divided into four major functional zones:
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [attention-summary](attention-summary.md) | [attentional-control-summary](attentional-control-summary.md) | [attentional-shift-summary](attentional-shift-summary.md) | [working-memory-summary](working-memory-summary.md) | [neuropsychology-summary](neuropsychology-summary.md)
-> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md) | [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
+> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md)

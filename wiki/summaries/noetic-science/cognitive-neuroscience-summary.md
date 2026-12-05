@@ -47,4 +47,4 @@ tags:
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [cognitive-psychology-summary](cognitive-psychology-summary.md) | [neuropsychology-summary](neuropsychology-summary.md) | [prefrontal-cortex-summary](prefrontal-cortex-summary.md) | [working-memory-summary](working-memory-summary.md)
-> - **L3 Syntheses**: [qian-xuesen-noetic-wiki-synthesis](../../syntheses/system-science/qian-xuesen-noetic-wiki-synthesis.md) | [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
+> - **L3 Syntheses**: [qian-xuesen-noetic-wiki-synthesis](../../syntheses/system-science/qian-xuesen-noetic-wiki-synthesis.md)

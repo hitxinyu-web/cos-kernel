@@ -47,4 +47,3 @@ Attention acts as the gatekeeper to **[working memory](working-memory.md)**. By 
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [attention-summary](../../summaries/noetic-science/attention-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

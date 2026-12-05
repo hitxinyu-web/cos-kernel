@@ -38,4 +38,4 @@ Clinical neuropsychology has progressed through the study of individuals with lo
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [cognitive-neuroscience-summary](cognitive-neuroscience-summary.md) | [cognitive-psychology-summary](cognitive-psychology-summary.md) | [prefrontal-cortex-summary](prefrontal-cortex-summary.md) | [working-memory-summary](working-memory-summary.md)
-> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md) | [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
+> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md)

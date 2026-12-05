@@ -46,4 +46,4 @@ tags:
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [prefrontal-cortex-summary](prefrontal-cortex-summary.md) | [attention-summary](attention-summary.md) | [attentional-control-summary](attentional-control-summary.md) | [cognitive-load-during-problem-solving-effects-on-learning](cognitive-load-during-problem-solving-effects-on-learning.md) | [neuropsychology-summary](neuropsychology-summary.md)
-> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md) | [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
+> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md)

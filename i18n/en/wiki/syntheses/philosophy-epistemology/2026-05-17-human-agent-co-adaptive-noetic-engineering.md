@@ -4,7 +4,7 @@ type: "synthesis"
 tier: "L3"
 origin: "dream | 2026-05-17"
 lang: "en"
-source_sha256: "caba6f54ba93"
+source_sha256: "db8f81e5acf3"
 ---
 
 # 🛰️ 2026-05-17 Practical Guide to Human-Agent Metasynthetic Wisdom & Co-Adaptive Noetic Systems Engineering
@@ -75,7 +75,6 @@ To ensure that every concept and synaptic link proposed by silicon remains under
 
 > [!SUMMARY] 📈 Navigation
 > - **Recent Summaries**: [lu-mingsen-open-complex-giant-system-concept-formation](../../../../../wiki/summaries/system-science/lu-mingsen-open-complex-giant-system-concept-formation.md) | [qian-xuesen-open-complex-giant-system-and-methodology](../../../../../wiki/summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md)
-> - **Recent Reports**: [dream-report-2026-05-15](../../../../../wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15.md) | [dream-report-2026-05-15-deep-recall](../../../../../wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15-deep-recall.md)
 
 ### 🧬 Related Knowledge Artifacts
 
@@ -83,4 +82,4 @@ To ensure that every concept and synaptic link proposed by silicon remains under
 > * [cognitive-offloading](../../../../../wiki/concepts/philosophy-epistemology/cognitive-offloading.md) | [noetic-systems-engineering](../../../../../wiki/concepts/system-science/noetic-systems-engineering.md) | [pre-science](../../../../../wiki/concepts/system-science/pre-science.md) | [social-thinking](../../../../../wiki/concepts/system-science/social-thinking.md)
 
 > [!SUMMARY] 📈 Tiers (Vertical Navigation)
-> * [carbon-silicon-shared-neocortex](../../../../../wiki/syntheses/philosophy-epistemology/carbon-silicon-shared-neocortex.md) | [dream-report-2026-05-15-deep-recall](../../../../../wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15-deep-recall.md) | [dream-report-2026-05-15](../../../../../wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15.md) | [heuristic-tutor-architecture](../../../../../wiki/syntheses/noetic-science/heuristic-tutor-architecture.md) | [lu-mingsen-open-complex-giant-system-concept-formation](../../../../../wiki/summaries/system-science/lu-mingsen-open-complex-giant-system-concept-formation.md) | [predictive-episodic-architecture](../../../../../wiki/syntheses/noetic-science/predictive-episodic-architecture.md) | [qian-xuesen-open-complex-giant-system-and-methodology](../../../../../wiki/summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md)
+> * [carbon-silicon-shared-neocortex](../../../../../wiki/syntheses/philosophy-epistemology/carbon-silicon-shared-neocortex.md) | [heuristic-tutor-architecture](../../../../../wiki/syntheses/noetic-science/heuristic-tutor-architecture.md) | [lu-mingsen-open-complex-giant-system-concept-formation](../../../../../wiki/summaries/system-science/lu-mingsen-open-complex-giant-system-concept-formation.md) | [predictive-episodic-architecture](../../../../../wiki/syntheses/noetic-science/predictive-episodic-architecture.md) | [qian-xuesen-open-complex-giant-system-and-methodology](../../../../../wiki/summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md)

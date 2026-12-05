@@ -58,4 +58,3 @@ The level of **perceptual load** (the physical complexity or number of task-rele
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [attention-summary](attention-summary.md) | [attentional-control-summary](attentional-control-summary.md) | [cognitive-load-during-problem-solving-effects-on-learning](cognitive-load-during-problem-solving-effects-on-learning.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

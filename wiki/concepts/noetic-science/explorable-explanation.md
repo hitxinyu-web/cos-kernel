@@ -29,4 +29,3 @@ Explorable explanations lower the effort barrier of active reading. By transform
 
 > [!SUMMARY] 📈 Tiers (纵轴梯度)
 > - **L2 Summaries**: [explorable-explanations-summary](../../summaries/noetic-science/explorable-explanations-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

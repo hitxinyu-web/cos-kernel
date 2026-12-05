@@ -47,4 +47,4 @@ Working memory acts as the high-bandwidth interface to long-term memory:
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [working-memory-summary](../../summaries/noetic-science/working-memory-summary.md)
-> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md) | [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
+> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md)

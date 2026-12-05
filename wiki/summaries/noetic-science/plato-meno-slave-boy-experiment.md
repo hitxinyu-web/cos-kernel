@@ -57,4 +57,4 @@ updated_at: "2026-12-05"
 > - **Concepts**: [aporia](../../concepts/philosophy-epistemology/aporia.md) | [anamnesis](../../concepts/philosophy-epistemology/anamnesis.md)
 
 > [!SUMMARY] 📈 Tiers (纵轴梯度)
-> - **L3 Syntheses**: [heuristic-tutor-architecture](../../syntheses/noetic-science/heuristic-tutor-architecture.md) | [dream-report-2026-05-15-deep-recall](../../syntheses/philosophy-epistemology/dream-report-2026-05-15-deep-recall.md)
+> - **L3 Syntheses**: [heuristic-tutor-architecture](../../syntheses/noetic-science/heuristic-tutor-architecture.md)

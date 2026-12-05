@@ -47,4 +47,3 @@ Shifting attention is not instantaneous or free; it incurs **task-switching cost
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [attentional-shift-summary](../../summaries/noetic-science/attentional-shift-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

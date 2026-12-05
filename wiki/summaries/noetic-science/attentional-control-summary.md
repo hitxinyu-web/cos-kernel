@@ -49,4 +49,3 @@ Formulated by Michael Eysenck, ACT focuses on the relationship between anxiety a
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [attention-summary](attention-summary.md) | [attentional-shift-summary](attentional-shift-summary.md) | [working-memory-summary](working-memory-summary.md) | [perceptual-load-theory-summary](perceptual-load-theory-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

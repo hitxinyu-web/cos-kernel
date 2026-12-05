@@ -54,4 +54,3 @@ ightarrow 	ext{Labeled Emotion}$$
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [prefrontal-cortex-summary](prefrontal-cortex-summary.md) | [cognitive-psychology-summary](cognitive-psychology-summary.md) | [neuropsychology-summary](neuropsychology-summary.md) | [attentional-control-summary](attentional-control-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

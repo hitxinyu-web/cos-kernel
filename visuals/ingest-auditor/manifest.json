@@ -2,20 +2,20 @@
   "version": "4.0",
   "metadata": {
     "date": "2026-12-05",
-    "generatedAt": "2026-12-05 15:38:45",
+    "generatedAt": "2026-12-05 18:18:20",
     "title": "Heart Universe Cognitive OS — Interactive Topology Explorer",
-    "subtitle": "Public Release Showcase · 21 L3 Syntheses · 198 Graph Nodes · 371 Synapses",
+    "subtitle": "Public Release Showcase · 18 L3 Syntheses · 190 Graph Nodes · 335 Synapses",
     "source": "public-cognitive-os-release",
     "commitRange": "Public Static Snapshot (GitHub Pages Read-Only Mode)",
     "fallbackMode": false,
     "counts": {
-      "total": 21,
-      "synthesis": 21,
+      "total": 18,
+      "synthesis": 18,
       "summary": 0,
       "concept": 0,
       "entity": 0,
       "meta": 0,
-      "added": 21,
+      "added": 18,
       "modified": 0
     },
     "telemetry": {
@@ -30,7 +30,7 @@
         "status": "ok"
       },
       "borgesRatio": {
-        "global": 31.702,
+        "global": 30.842,
         "p50": 0.0
       }
     }
@@ -235,24 +235,6 @@
       "isNew": true
     },
     {
-      "key": "synthesis-future-ingestion-roadmap",
-      "path": "wiki/syntheses/system-science/future-ingestion-roadmap.md",
-      "label": "future-ingestion-roadmap",
-      "title": "Future Ingestion Strategic Roadmap: Heart Universe General Design Department",
-      "type": "synthesis",
-      "tier": "L3",
-      "op": "added",
-      "status": "A",
-      "origin": "dream | 2026-05-18",
-      "excerpt": "本报告作为 Heart Universe 总体设计部 (General Design Department - HWME) 的 L3 战略决策级综合集成工件。 基于目前已初具规模的 heart-universe-wiki 认知操作系统（已覆盖钱学森思维科学、CLS 双回路海马体模型、CIELAB 感知色彩沙盒及参数高效微调等维度），我们深入诊断了当前的知识厚度与认识边界，针对未来系统演进的摩擦力，制定了四大亟待摄取（Ingestion…",
-      "stats": {
-        "additions": 135,
-        "deletions": 0
-      },
-      "diff": "",
-      "isNew": true
-    },
-    {
       "key": "synthesis-llm-wiki-synthesis",
       "path": "wiki/syntheses/philosophy-epistemology/llm-wiki-synthesis.md",
       "label": "llm-wiki-synthesis",
@@ -372,43 +354,7 @@
       "origin": "dream | 2026-05-17",
       "excerpt": "本报告是针对 2026-05-17 知识摄入期进行的高阶梦境记忆整合与跨域碰撞报告。本 session 标志着我们在系统科学与思维科学交汇点上取得了重大突破。我们正式将两篇复杂系统奠基文献（Qian 1990 & Lu 2004）融会贯通，完成了海马体缓冲区内三大弱信号的“自适应晋升”，并以“碳硅共生”第一性原理，确立了分布式人机大成智慧系统的工程落地指南。",
       "stats": {
-        "additions": 83,
-        "deletions": 0
-      },
-      "diff": "",
-      "isNew": true
-    },
-    {
-      "key": "synthesis-dream-report-2026-05-15",
-      "path": "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15.md",
-      "label": "dream-report-2026-05-15",
-      "title": "Dream Report: 2026-05-15",
-      "type": "synthesis",
-      "tier": "L3",
-      "op": "added",
-      "status": "A",
-      "origin": "dream | 2026-05-15",
-      "excerpt": "Today's session achieved a critical theoretical breakthrough by connecting disparate technical domains into a unified cognitive model.",
-      "stats": {
-        "additions": 27,
-        "deletions": 0
-      },
-      "diff": "",
-      "isNew": true
-    },
-    {
-      "key": "synthesis-dream-report-2026-05-15-deep-recall",
-      "path": "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15-deep-recall.md",
-      "label": "dream-report-2026-05-15-deep-recall",
-      "title": "Dream Report [2026-05-15]: The Convergence of Vision and Midwifery",
-      "type": "synthesis",
-      "tier": "L3",
-      "op": "added",
-      "status": "A",
-      "origin": "dream | 2026-05-15",
-      "excerpt": "This consolidation session synthesizes the day's high-density breakthroughs: the hippocampal-replay, the heuristic-tutor-architecture, and the html-effectiveness theory. It identifies the Vision Superhighway not just as…",
-      "stats": {
-        "additions": 52,
+        "additions": 82,
         "deletions": 0
       },
       "diff": "",
@@ -1240,14 +1186,6 @@
       "origin": "dream | 2026-04-19",
       "excerpt": "A state where a knowledge base maintains its own structural integrity and coherence through automated sub-routines (Prepare, Ingest, Lint, Dream)."
     },
-    "bhattacharyya-halting-criterion": {
-      "path": "wiki/concepts/philosophy-epistemology/bhattacharyya-halting-criterion.md",
-      "title": "Bhattacharyya Halting Criterion",
-      "type": "concept",
-      "tier": "L1",
-      "origin": "ingest | [[memo-episodic-memory]]",
-      "excerpt": "The Bhattacharyya Halting Criterion is a mathematical threshold used to determine the termination of iterative cognitive processes, specifically the Dream Cycle. It measures the \"Semantic Delta\" (change in meaning) betw…"
-    },
     "catastrophic-interference": {
       "path": "wiki/concepts/philosophy-epistemology/catastrophic-interference.md",
       "title": "Catastrophic Interference",
@@ -1303,14 +1241,6 @@
       "tier": "L1",
       "origin": "ingest | research/cls-theory-updated",
       "excerpt": "The Complementary Learning Systems (CLS) theory is a foundational framework explaining the organization of learning in mammalian brains, originally proposed by McClelland et al. (1995) and updated by Kumaran et al. (201…"
-    },
-    "context-caching": {
-      "path": "wiki/concepts/philosophy-epistemology/context-caching.md",
-      "title": "Context Caching",
-      "type": "concept",
-      "tier": "L1",
-      "origin": "dream | 2026-05-18",
-      "excerpt": "Context caching is a feature in large language models (such as Gemini 1.5) that allows the system to store and reuse the hidden states of a large context prefix (e.g., millions of tokens) across multiple requests."
     },
     "dream-cycle-logic": {
       "path": "wiki/concepts/philosophy-epistemology/dream-cycle-logic.md",
@@ -2062,7 +1992,7 @@
       "type": "meta",
       "tier": "log",
       "origin": "dream | 2026-12-05",
-      "excerpt": "本日志为 Heart Universe Cognitive OS 公开脱敏发行版的基线记录。私有主库的历史工作日志已通过单向编译边界物理隔离。 - Compiled Scope: 21 L3 Syntheses · 58 L2 Summaries · 151 L1 Concepts · 51 Entities · 7 Skill Pipelines · 8 Interactive Visual Artifacts. - Boundar…"
+      "excerpt": "本日志为 Heart Universe Cognitive OS 公开脱敏发行版的基线记录。私有主库的历史工作日志已通过单向编译边界物理隔离。 - Compiled Scope: 18 L3 Syntheses · 58 L2 Summaries · 149 L1 Concepts · 51 Entities · 7 Skill Pipelines · 8 Interactive Visual Artifacts. - Boundar…"
     },
     "memory-hot": {
       "path": "wiki/memory-hot.md",
@@ -2664,22 +2594,6 @@
       "origin": "dream | 2026-05-18",
       "excerpt": "Synthesis Type: Cross-Domain Architectural Mapping Sources: - cls-theory-updated (Neuroscience/AI) - self-improving-reactive-agents (Engineering/Experience Replay) - wiki-architecture (Agentic Systems) - agent-lifelong-…"
     },
-    "dream-report-2026-05-15-deep-recall": {
-      "path": "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15-deep-recall.md",
-      "title": "Dream Report [2026-05-15]: The Convergence of Vision and Midwifery",
-      "type": "synthesis",
-      "tier": "L3",
-      "origin": "dream | 2026-05-15",
-      "excerpt": "This consolidation session synthesizes the day's high-density breakthroughs: the hippocampal-replay, the heuristic-tutor-architecture, and the html-effectiveness theory. It identifies the Vision Superhighway not just as…"
-    },
-    "dream-report-2026-05-15": {
-      "path": "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15.md",
-      "title": "Dream Report: 2026-05-15",
-      "type": "synthesis",
-      "tier": "L3",
-      "origin": "dream | 2026-05-15",
-      "excerpt": "Today's session achieved a critical theoretical breakthrough by connecting disparate technical domains into a unified cognitive model."
-    },
     "llm-wiki-synthesis": {
       "path": "wiki/syntheses/philosophy-epistemology/llm-wiki-synthesis.md",
       "title": "The Compounding Intellect: LLM-Wiki Evolution",
@@ -2687,14 +2601,6 @@
       "tier": "L3",
       "origin": "dream | 2026-05-18",
       "excerpt": "This synthesis integrates vannevar-bush's Memex (1945), Voyager's persistent skill library (2023), and andrej-karpathy's LLM-Wiki pattern (llm-wiki) with empirical lessons from llm-wiki-synthesis-session and self-evolvi…"
-    },
-    "future-ingestion-roadmap": {
-      "path": "wiki/syntheses/system-science/future-ingestion-roadmap.md",
-      "title": "Future Ingestion Strategic Roadmap: Heart Universe General Design Department",
-      "type": "synthesis",
-      "tier": "L3",
-      "origin": "dream | 2026-05-18",
-      "excerpt": "本报告作为 Heart Universe 总体设计部 (General Design Department - HWME) 的 L3 战略决策级综合集成工件。 基于目前已初具规模的 heart-universe-wiki 认知操作系统（已覆盖钱学森思维科学、CLS 双回路海马体模型、CIELAB 感知色彩沙盒及参数高效微调等维度），我们深入诊断了当前的知识厚度与认识边界，针对未来系统演进的摩擦力，制定了四大亟待摄取（Ingestion…"
     },
     "qian-xuesen-noetic-wiki-synthesis": {
       "path": "wiki/syntheses/system-science/qian-xuesen-noetic-wiki-synthesis.md",
@@ -3019,9 +2925,6 @@
     "wiki/concepts/philosophy-epistemology/autonomous-wiki-metabolism.md": {
       "lang": "en"
     },
-    "wiki/concepts/philosophy-epistemology/bhattacharyya-halting-criterion.md": {
-      "lang": "en"
-    },
     "wiki/concepts/philosophy-epistemology/catastrophic-interference.md": {
       "lang": "en"
     },
@@ -3041,9 +2944,6 @@
       "lang": "en"
     },
     "wiki/concepts/philosophy-epistemology/complementary-learning-systems.md": {
-      "lang": "en"
-    },
-    "wiki/concepts/philosophy-epistemology/context-caching.md": {
       "lang": "en"
     },
     "wiki/concepts/philosophy-epistemology/dream-cycle-logic.md": {
@@ -3564,18 +3464,8 @@
       "lang": "en",
       "zh": "i18n/zh/wiki/syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md"
     },
-    "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15-deep-recall.md": {
-      "lang": "en"
-    },
-    "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15.md": {
-      "lang": "en"
-    },
     "wiki/syntheses/philosophy-epistemology/llm-wiki-synthesis.md": {
       "lang": "en"
-    },
-    "wiki/syntheses/system-science/future-ingestion-roadmap.md": {
-      "lang": "zh",
-      "en": "i18n/en/wiki/syntheses/system-science/future-ingestion-roadmap.md"
     },
     "wiki/syntheses/system-science/qian-xuesen-noetic-wiki-synthesis.md": {
       "lang": "zh",
@@ -4923,26 +4813,6 @@
         "excerpt": "本报告是针对 2026-05-17 知识摄入期进行的高阶梦境记忆整合与跨域碰撞报告。本 session 标志着我们在系统科学与思维科学交汇点上取得了重大突破。我们正式将两篇复杂系统奠基文献（Qian 1990 & Lu 2004）融会贯通，完成了海马体缓冲区内三大弱信号的“自适应晋升”，并以“碳硅共生”第一性原理，确立了分布式人机大成智慧系统的工程落地指南。"
       },
       {
-        "id": "future-ingestion-roadmap",
-        "label": "future-ingestion-roadmap",
-        "title": "Future Ingestion Strategic Roadmap: Heart Universe General Design Department",
-        "type": "synthesis",
-        "tier": "L3",
-        "path": "wiki/syntheses/system-science/future-ingestion-roadmap.md",
-        "inBatch": true,
-        "excerpt": "本报告作为 Heart Universe 总体设计部 (General Design Department - HWME) 的 L3 战略决策级综合集成工件。 基于目前已初具规模的 heart-universe-wiki 认知操作系统（已覆盖钱学森思维科学、CLS 双回路海马体模型、CIELAB 感知色彩沙盒及参数高效微调等维度），我们深入诊断了当前的知识厚度与认识边界，针对未来系统演进的摩擦力，制定了四大亟待摄取（Ingestion…"
-      },
-      {
-        "id": "epistemic-homeostasis",
-        "label": "epistemic-homeostasis",
-        "title": "Epistemic Homeostasis: Maintaining Knowledge Integrity",
-        "type": "concept",
-        "tier": "L1",
-        "path": "wiki/concepts/philosophy-epistemology/epistemic-homeostasis.md",
-        "inBatch": false,
-        "excerpt": "The active process of maintaining a stable state of internal knowledge coherence, balancing the influx of new, chaotic information with the structural constraints of the existing wiki."
-      },
-      {
         "id": "vannevar-bush",
         "label": "vannevar-bush",
         "title": "Vannevar Bush",
@@ -5463,6 +5333,16 @@
         "excerpt": "The process of optimizing the search strategy itself. In the LLM-Wiki, this translates to using the Dream Cycle to refine the very rules (GEMINI.md) and tools (Wiki-Ops) we use to build knowledge."
       },
       {
+        "id": "epistemic-homeostasis",
+        "label": "epistemic-homeostasis",
+        "title": "Epistemic Homeostasis: Maintaining Knowledge Integrity",
+        "type": "concept",
+        "tier": "L1",
+        "path": "wiki/concepts/philosophy-epistemology/epistemic-homeostasis.md",
+        "inBatch": false,
+        "excerpt": "The active process of maintaining a stable state of internal knowledge coherence, balancing the influx of new, chaotic information with the structural constraints of the existing wiki."
+      },
+      {
         "id": "cognitive-resilience",
         "label": "cognitive-resilience",
         "title": "Cognitive Resilience: Adapting Under Constraints",
@@ -5511,76 +5391,6 @@
         "path": "wiki/concepts/system-science/noetic-systems-engineering.md",
         "inBatch": false,
         "excerpt": "思维系统工程 (Noetic Systems Engineering) 是系统科学方法论在思维科学（Noetic Science）中的最高阶工程学应用。旨在通过构建以人为主、人机深度结合的综合集成体系，组织并开动大规模开放性思维巨系统，从而在保障人类主权的前提下实现群体高阶智能决策与大成智慧的涌现。"
-      },
-      {
-        "id": "dream-report-2026-05-15",
-        "label": "dream-report-2026-05-15",
-        "title": "Dream Report: 2026-05-15",
-        "type": "synthesis",
-        "tier": "L3",
-        "path": "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15.md",
-        "inBatch": true,
-        "excerpt": "Today's session achieved a critical theoretical breakthrough by connecting disparate technical domains into a unified cognitive model."
-      },
-      {
-        "id": "dream-report-2026-05-15-deep-recall",
-        "label": "dream-report-2026-05-15-deep-recall",
-        "title": "Dream Report [2026-05-15]: The Convergence of Vision and Midwifery",
-        "type": "synthesis",
-        "tier": "L3",
-        "path": "wiki/syntheses/philosophy-epistemology/dream-report-2026-05-15-deep-recall.md",
-        "inBatch": true,
-        "excerpt": "This consolidation session synthesizes the day's high-density breakthroughs: the hippocampal-replay, the heuristic-tutor-architecture, and the html-effectiveness theory. It identifies the Vision Superhighway not just as…"
-      },
-      {
-        "id": "implicit-fine-tuning",
-        "label": "implicit-fine-tuning",
-        "title": "Implicit Fine-Tuning",
-        "type": "concept",
-        "tier": "L1",
-        "path": "wiki/concepts/behavioral-science/implicit-fine-tuning.md",
-        "inBatch": false,
-        "excerpt": "Implicit fine-tuning refers to the process where a large language model adapts its behavior to a specific task during inference (In-Context Learning), without any physical update to its stored weights."
-      },
-      {
-        "id": "context-caching",
-        "label": "context-caching",
-        "title": "Context Caching",
-        "type": "concept",
-        "tier": "L1",
-        "path": "wiki/concepts/philosophy-epistemology/context-caching.md",
-        "inBatch": false,
-        "excerpt": "Context caching is a feature in large language models (such as Gemini 1.5) that allows the system to store and reuse the hidden states of a large context prefix (e.g., millions of tokens) across multiple requests."
-      },
-      {
-        "id": "meta-optimization",
-        "label": "meta-optimization",
-        "title": "Meta-Optimization",
-        "type": "concept",
-        "tier": "L1",
-        "path": "wiki/concepts/behavioral-science/meta-optimization.md",
-        "inBatch": false,
-        "excerpt": "Meta-optimization is the process by which a model uses its own forward computation layers to perform an optimization task on itself or on provided data."
-      },
-      {
-        "id": "why-can-gpt-learn-in-context",
-        "label": "why-can-gpt-learn-in-context",
-        "title": "Why Can GPT Learn In-Context? Language Models Secretly Perform Gradient Descent as Meta-Optimizers",
-        "type": "summary",
-        "tier": "L2",
-        "path": "wiki/summaries/behavioral-science/why-can-gpt-learn-in-context.md",
-        "inBatch": false,
-        "excerpt": "This paper provides a theoretical explanation for In-Context Learning (ICL), arguing that it is mathematically equivalent to explicit fine-tuning. The authors demonstrate that the Transformer's attention mechanism acts …"
-      },
-      {
-        "id": "bhattacharyya-halting-criterion",
-        "label": "bhattacharyya-halting-criterion",
-        "title": "Bhattacharyya Halting Criterion",
-        "type": "concept",
-        "tier": "L1",
-        "path": "wiki/concepts/philosophy-epistemology/bhattacharyya-halting-criterion.md",
-        "inBatch": false,
-        "excerpt": "The Bhattacharyya Halting Criterion is a mathematical threshold used to determine the termination of iterative cognitive processes, specifically the Dream Cycle. It measures the \"Semantic Delta\" (change in meaning) betw…"
       }
     ],
     "edges": [
@@ -6575,51 +6385,6 @@
         "kind": "reference"
       },
       {
-        "source": "future-ingestion-roadmap",
-        "target": "qian-xuesen",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "hall-of-workshop-for-meta-synthetic-engineering",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "pre-science",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "social-thinking",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "2026-05-17-human-agent-co-adaptive-noetic-engineering",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "heuristic-tutor-architecture",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "wiki-architecture",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "lineage-purity",
-        "kind": "reference"
-      },
-      {
-        "source": "future-ingestion-roadmap",
-        "target": "epistemic-homeostasis",
-        "kind": "reference"
-      },
-      {
         "source": "llm-wiki-synthesis",
         "target": "vannevar-bush",
         "kind": "reference"
@@ -7302,141 +7067,6 @@
       {
         "source": "2026-05-17-human-agent-co-adaptive-noetic-engineering",
         "target": "qian-xuesen-open-complex-giant-system-and-methodology",
-        "kind": "reference"
-      },
-      {
-        "source": "2026-05-17-human-agent-co-adaptive-noetic-engineering",
-        "target": "dream-report-2026-05-15",
-        "kind": "reference"
-      },
-      {
-        "source": "2026-05-17-human-agent-co-adaptive-noetic-engineering",
-        "target": "dream-report-2026-05-15-deep-recall",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "html-effectiveness",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "vision-superhighway",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "lora",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "complementary-learning-systems",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "implicit-fine-tuning",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "context-caching",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "neural-interface-as-hippocampal-adapter",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15",
-        "target": "meta-optimization",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "hippocampal-replay",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "heuristic-tutor-architecture",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "html-effectiveness",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "vision-superhighway",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "anamnesis",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "plato-meno-slave-boy-experiment",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "aporia",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "complementary-learning-systems",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "guided-discovery",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "catastrophic-interference",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "why-can-gpt-learn-in-context",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "neural-interface-as-hippocampal-adapter",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "meta-optimization",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "bhattacharyya-halting-criterion",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "epistemic-homeostasis",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "implicit-fine-tuning",
-        "kind": "reference"
-      },
-      {
-        "source": "dream-report-2026-05-15-deep-recall",
-        "target": "socratic-questioning-padesky-guided-discovery",
         "kind": "reference"
       }
     ]

@@ -27,4 +27,3 @@ According to Bret Victor in **[explorable-explanation](explorable-explanation.md
 
 > [!SUMMARY] 📈 Tiers (纵轴梯度)
 > - **L2 Summaries**: [explorable-explanations-summary](../../summaries/noetic-science/explorable-explanations-summary.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)

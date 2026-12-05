@@ -35,4 +35,4 @@ The double dissociations discovered in neuropsychology between the hippocampus (
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [neuropsychology-summary](../../summaries/noetic-science/neuropsychology-summary.md)
-> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md) | [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
+> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md)

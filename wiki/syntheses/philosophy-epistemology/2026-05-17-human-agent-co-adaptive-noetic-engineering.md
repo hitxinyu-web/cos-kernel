@@ -72,7 +72,6 @@ origin: "dream | 2026-05-17"
 
 > [!SUMMARY] 📈 导航
 > - **Recent Summaries**: [lu-mingsen-open-complex-giant-system-concept-formation](../../summaries/system-science/lu-mingsen-open-complex-giant-system-concept-formation.md) | [qian-xuesen-open-complex-giant-system-and-methodology](../../summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md)
-> - **Recent Reports**: [dream-report-2026-05-15](dream-report-2026-05-15.md) | [dream-report-2026-05-15-deep-recall](dream-report-2026-05-15-deep-recall.md)
 
 ### 🧬 Related Knowledge Artifacts
 
@@ -80,4 +79,4 @@ origin: "dream | 2026-05-17"
 > * [cognitive-offloading](../../concepts/philosophy-epistemology/cognitive-offloading.md) | [noetic-systems-engineering](../../concepts/system-science/noetic-systems-engineering.md) | [pre-science](../../concepts/system-science/pre-science.md) | [social-thinking](../../concepts/system-science/social-thinking.md)
 
 > [!SUMMARY] 📈 Tiers (纵轴导航)
-> * [carbon-silicon-shared-neocortex](carbon-silicon-shared-neocortex.md) | [dream-report-2026-05-15-deep-recall](dream-report-2026-05-15-deep-recall.md) | [dream-report-2026-05-15](dream-report-2026-05-15.md) | [heuristic-tutor-architecture](../noetic-science/heuristic-tutor-architecture.md) | [lu-mingsen-open-complex-giant-system-concept-formation](../../summaries/system-science/lu-mingsen-open-complex-giant-system-concept-formation.md) | [predictive-episodic-architecture](../noetic-science/predictive-episodic-architecture.md) | [qian-xuesen-open-complex-giant-system-and-methodology](../../summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md)
+> * [carbon-silicon-shared-neocortex](carbon-silicon-shared-neocortex.md) | [heuristic-tutor-architecture](../noetic-science/heuristic-tutor-architecture.md) | [lu-mingsen-open-complex-giant-system-concept-formation](../../summaries/system-science/lu-mingsen-open-complex-giant-system-concept-formation.md) | [predictive-episodic-architecture](../noetic-science/predictive-episodic-architecture.md) | [qian-xuesen-open-complex-giant-system-and-methodology](../../summaries/system-science/qian-xuesen-open-complex-giant-system-and-methodology.md)

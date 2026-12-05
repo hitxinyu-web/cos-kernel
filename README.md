@@ -24,9 +24,9 @@ flowchart LR
 
 本公开版通过 **单向编译导出 + Fail-Closed DLP 门禁** 从私有主库脱敏投影而来：内部保持裸 `[[slug]]` 低摩擦写作，外部边界确定性编译为 **RFC 3986 相对 `.md` 链接**，同时兼容 GitHub 网页直点与 Obsidian 本地漫游。
 
-- **L3 跨源综合综述**：21 篇（认知心理×神经科学、CLS 演化、编译型 LLM-Wiki 三极碰撞、钱学森 HWME、碳硅协同治理、历史 Dream 报告）
+- **L3 跨源综合综述**：18 篇（认知心理×神经科学、CLS 演化、编译型 LLM-Wiki 三极碰撞、钱学森 HWME、碳硅协同治理、历史 Dream 报告）
 - **L2 学术原典摘要**：58 篇（Miller、Cowan、Baddeley、Kahneman、Posner、Friston、Sweller、Maguire、Bret Victor、McClelland、Karpathy、Anthropic、Google Knowledge Compiler、钱学森等）
-- **L1 原子概念与实体**：151 个概念 + 51 个实体
+- **L1 原子概念与实体**：149 个概念 + 51 个实体
 - **Agent 技能与工具链**：7 套完整 Skill（`.agents/skills/wiki-*`）+ 23 项零依赖免疫校验脚本 `lint.py` + 三态 CAS 事实纠偏 `fact_sweep.py`
 
 ## 🎨 在线交互式视觉画廊（GitHub Pages）

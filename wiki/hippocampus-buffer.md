@@ -16,7 +16,7 @@ origin: dream | 2026-05-18
 
 ## 📅 衰减监控 (Decay Tracker)
 - [2026-04-20] 初始化缓冲区。
-- [2026-05-15] **Promoted**: [bhattacharyya-halting-criterion](concepts/philosophy-epistemology/bhattacharyya-halting-criterion.md) (moved to Concept layer).
+- [2026-05-15] **Promoted**: bhattacharyya-halting-criterion (moved to Concept layer).
 - [2026-05-17] **Promoted**: [social-thinking](concepts/system-science/social-thinking.md), [noetic-systems-engineering](concepts/system-science/noetic-systems-engineering.md), [pre-science](concepts/system-science/pre-science.md) (consolidated and integrated into Systems Science Concept layer during Dream Cycle).
 - [2026-05-18] **Promoted**: [contextual-information](concepts/noetic-science/contextual-information.md), [dynamicland](concepts/noetic-science/dynamicland.md) (consolidated and welded to Sweller's CLT in L3 Synthesis [dynamic-cognitive-scaffolding](syntheses/noetic-science/dynamic-cognitive-scaffolding.md) during Dream Cycle).
 - [2026-11-22] **Promoted & Consolidated**: [borges-map-trap](concepts/behavioral-science/borges-map-trap.md), [salience-steering-paradox](concepts/behavioral-science/salience-steering-paradox.md) promoted to Behavioral Science Concept layer; *Shared-Page Contention vs. Isolation Trade-off* consolidated into L3 Synthesis [anthropic-vs-heart-universe-wiki-synthesis](syntheses/behavioral-science/anthropic-vs-heart-universe-wiki-synthesis.md).

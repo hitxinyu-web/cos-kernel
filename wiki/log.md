@@ -11,7 +11,7 @@ origin: "dream | 2026-12-05"
 > 本日志为 **Heart Universe Cognitive OS** 公开脱敏发行版的基线记录。私有主库的历史工作日志已通过单向编译边界物理隔离。
 
 ## [2026-12-05] Public Release Bootstrap | Cognitive OS v2.1
-- **Compiled Scope**: 21 L3 Syntheses · 58 L2 Summaries · 151 L1 Concepts · 51 Entities · 7 Skill Pipelines · 8 Interactive Visual Artifacts.
+- **Compiled Scope**: 18 L3 Syntheses · 58 L2 Summaries · 149 L1 Concepts · 51 Entities · 7 Skill Pipelines · 8 Interactive Visual Artifacts.
 - **Boundary Projection**: Projected all internal bare `[[slug]]` wikilinks into RFC 3986 relative `.md` links for native GitHub & Obsidian interoperability (per [compiled-wiki-tri-pole-architecture-synthesis](syntheses/behavioral-science/compiled-wiki-tri-pole-architecture-synthesis.md)).
 - **Core Pillars Included**:
   - Cognitive Psychology × Cognitive Neuroscience × OS Mapping ([cognitive-psychology-neuroscience-os-mapping](syntheses/noetic-science/cognitive-psychology-neuroscience-os-mapping.md), [cls-wiki-architecture-mapping](syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md))

@@ -44,4 +44,4 @@ The PFC maintains the goal template ("active rule") and sends persistent excitat
 
 > [!SUMMARY] 📈 Tiers
 > - **L2 Summaries**: [prefrontal-cortex-summary](../../summaries/noetic-science/prefrontal-cortex-summary.md)
-> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md) | [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
+> - **L3 Syntheses**: [cls-wiki-architecture-mapping](../../syntheses/philosophy-epistemology/cls-wiki-architecture-mapping.md)

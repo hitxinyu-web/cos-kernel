@@ -30,4 +30,3 @@ In his landmark 1988 paper **[cognitive-load-during-problem-solving-effects-on-l
 
 > [!SUMMARY] 📈 Tiers (纵轴梯度)
 > - **L2 Summaries**: [cognitive-load-during-problem-solving-effects-on-learning](../../summaries/noetic-science/cognitive-load-during-problem-solving-effects-on-learning.md)
-> - **L3 Syntheses**: [future-ingestion-roadmap](../../syntheses/system-science/future-ingestion-roadmap.md)
