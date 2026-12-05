@@ -293,8 +293,19 @@ def build_vault_portal_html(vault: Path, cfg: dict, counts: dict, featured: list
         for nb in nlm_cfg["notebooks"]:
             d_pub = nb.get("drive_public_folder") or ""
             d_priv = nb.get("drive_private_folder") or ""
+            d_url = nb.get("drive_public_url") or ""
+            nb_url = nb.get("public_url") or ""
             nb_title_zh = nb.get("title", nb["key"])
             nb_title_en = nb.get("title_en", nb_title_zh)
+            links = []
+            if d_url:
+                links.append(f'<a class="cta" href="{esc(d_url)}" target="_blank" rel="noopener" data-zh="☁️ Drive 公开目录 ↗" data-en="☁️ Public Drive ↗">☁️ Drive 公开目录 ↗</a>')
+            if nb_url:
+                links.append(f'<a class="cta" href="{esc(nb_url)}" target="_blank" rel="noopener" data-zh="🎙️ NotebookLM 对话 ↗" data-en="🎙️ NotebookLM Chat ↗">🎙️ NotebookLM 对话 ↗</a>')
+            link_html = (
+                f'<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;">{" ".join(links)}</div>'
+                if links else ""
+            )
             nb_cards.append(f"""
             <div class="card eco-card">
               <span class="pill">{esc(nlm_cfg.get('prefix', 'COS:PUB'))}</span>
@@ -303,6 +314,7 @@ def build_vault_portal_html(vault: Path, cfg: dict, counts: dict, featured: list
                 {f'<div>🌐 Drive PUBLIC: <code>{esc(d_pub)}</code></div>' if d_pub else ''}
                 {f'<div>🔒 Drive PRIVATE: <code>{esc(d_priv)}</code></div>' if d_priv else ''}
               </div>
+              {link_html}
             </div>""")
         eco_section = f"""
     <h2 data-zh="☁️ Google Drive (COS-RAW) × NotebookLM 云端原典生态" data-en="☁️ Google Drive (COS-RAW) × NotebookLM Cloud Ecosystem">☁️ Google Drive (COS-RAW) × NotebookLM 云端原典生态</h2>
